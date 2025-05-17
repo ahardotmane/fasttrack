@@ -1,0 +1,79 @@
+import CategoryIcon from "@/components/icons/sidebar/CategoryIcon.vue";
+import CopyRightIcon from "@/components/icons/sidebar/CopyRightIcon.vue";
+import KeyIcon from "@/components/icons/sidebar/KeyIcon.vue";
+import CustomerIcon from "@/components/icons/sidebar/CustomerIcon.vue";
+import DashboardIcon from "@/components/icons/sidebar/DashboardIcon.vue";
+import EuroIcon from "@/components/icons/sidebar/EuroIcon.vue";
+import TableIcon from "@/components/icons/sidebar/TableIcon.vue";
+import LocalisationIcon from "@/components/icons/sidebar/LocalisationIcon.vue";
+import ScreenShootIcon from "@/components/icons/sidebar/ScreenShootIcon.vue";
+import SelfServiceIcon from "@/components/icons/sidebar/SelfServiceIcon.vue";
+import TicketingIcon from "@/components/icons/sidebar/TicketingIcon.vue";
+import ToolIcon from "@/components/icons/sidebar/ToolIcon.vue";
+import CameraIcon from "@/components/icons/sidebar/CameraIcon.vue";
+import InfoIcon from "@/components/icons/sidebar/InfoIcon.vue";
+import ServerErrorIcon from "@/components/icons/sidebar/ServerErrorIcon.vue";
+import StarIcon from "@/components/icons/common/StarIcon.vue";
+import LargeLogo from "@/components/icons/common/LargeLogo.vue";
+import VmlLogo from '@/components/icons/common/VmlLogo.vue';
+import NotFoundSvg from '@/components/icons/common/NotFoundSvg.vue';
+import CommerceStudioIcon from '@/components/icons/sidebar/CommerceStudioIcon.vue';
+import CheckIcon from '@/components/icons/common/CheckIcon.vue';
+import FaCameraRetroComponent from "@/components/icons/sidebar/FaCameraRetroComponent.vue";
+import FaHomeComponent from "@/components/icons/sidebar/FaHomeComponent.vue";
+import FaCameraComponent from "@/components/icons/sidebar/FaCameraComponent.vue";
+import FaProductHuntComponent from "@/components/icons/sidebar/FaProductHuntComponent.vue";
+import FaPictureOComponent from "@/components/icons/sidebar/FaPictureOComponent.vue";
+import ListOIcon from "@/components/icons/sidebar/ListOIcon.vue";
+import BellRingIcon from "@/components/icons/sidebar/BellRingIcon.vue";
+import BoxesPackingIcon from "@/components/icons/sidebar/BoxesPackingIcon.vue";
+import TelescopeIcon from "@/components/icons/sidebar/TelescopeIcon.vue";
+import LifecycleIcon from "@/components/icons/sidebar/LifecycleIcon.vue";
+import ContentAmazonIcon from "@/components/icons/sidebar/ContentAmazonIcon.vue";
+import SitemapIcon from '@/components/icons/sidebar/SitemapIcon.vue';
+import CogsIcon from '@/components/icons/sidebar/CogsIcon.vue';
+import CogsIcon1 from '@/components/icons/sidebar/CogsIcon1.vue';
+import PotentialAnalysisIcon from "@/components/icons/sidebar/PotentialAnalysisIcon.vue";
+import SentAnalysisIcon from "@/components/icons/sidebar/SentAnalysisIcon.vue";
+import ContentInOnIcon from "@/components/icons/sidebar/ContentInOnIcon.vue";
+
+export default [
+    {name: 'SitemapIcon', component: SitemapIcon},
+    {name: 'CogsIcon', component: CogsIcon},
+    {name: 'CogsIcon1', component: CogsIcon1},
+    {name: 'BellRingIcon', component: BellRingIcon},
+    {name: 'BoxesPackingIcon', component: BoxesPackingIcon},
+    {name: 'TelescopeIcon', component: TelescopeIcon},
+    {name: 'ToolIcon', component: ToolIcon},
+    {name: 'NotFoundSvg', component: NotFoundSvg},
+    {name: 'ScreenShootIcon', component: ScreenShootIcon},
+    {name: 'SelfServiceIcon', component: SelfServiceIcon},
+    {name: 'EuroIcon', component: EuroIcon},
+    {name: 'TableIcon', component: TableIcon},
+    {name: 'CategoryIcon', component: CategoryIcon},
+    {name: 'CopyRightIcon', component: CopyRightIcon},
+    {name: 'KeyIcon', component: KeyIcon},
+    {name: 'TicketingIcon', component: TicketingIcon},
+    {name: 'CustomerIcon', component: CustomerIcon},
+    {name: 'LocalisationIcon', component: LocalisationIcon},
+    {name: 'DashboardIcon', component: DashboardIcon},
+    {name: 'CameraIcon', component: CameraIcon},
+    {name: 'InfoIcon', component: InfoIcon},
+    {name: 'ListOIcon', component: ListOIcon},
+    {name: 'ServerErrorIcon', component: ServerErrorIcon},
+    {name: 'LargeLogo', component: LargeLogo},
+    {name: "StarIcon", component: StarIcon},
+    {name: "VmlLogo", component: VmlLogo},
+    {name: "CommerceStudioIcon", component: CommerceStudioIcon},
+    {name: "CheckIcon", component: CheckIcon},
+    {name: "FaCameraRetroComponent", component: FaCameraRetroComponent},
+    {name: "FaHomeComponent", component: FaHomeComponent},
+    {name: "FaCameraComponent", component: FaCameraComponent},
+    {name: "FaProductHuntComponent", component: FaProductHuntComponent},
+    {name: "FaPictureOComponent", component: FaPictureOComponent},
+    {name: "LifecycleIcon", component: LifecycleIcon},
+    {name: "ContentAmazonIcon", component: ContentAmazonIcon},
+    {name: "PotentialAnalysisIcon", component: PotentialAnalysisIcon},
+    {name: "SentAnalysisIcon", component: SentAnalysisIcon},
+    {name: "ContentInOnIcon", component: ContentInOnIcon}
+]

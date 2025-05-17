@@ -1,0 +1,120 @@
+@import './base.css';
+@import './common.css';
+@import './variables.css';
+@import './animate.css';
+
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'vuetify/dist/vuetify.min.css';
+@import '@fortawesome/fontawesome-free/css/all.css';
+@import '@mdi/font/css/materialdesignicons.css';
+@import 'vue3-toastify/dist/index.css';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+@import 'element-plus/dist/index.css';
+
+@import './override.css';
+
+
+.bg-main{
+  background-color: var(--bg-color);
+}
+
+body::-webkit-scrollbar {
+  width: 0!important;
+}
+
+
+body:has(div#homeSimple)::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+body:has(div#homeSimple)::-webkit-scrollbar-thumb{
+  background: #c4cfd8!important;
+  border-radius: 50px!important;
+}
+body:has(div#homeSimple)::-webkit-scrollbar-track,body:has(div.page-dark)::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+body:has(div#homeSimple)::-webkit-scrollbar, body:has(div.page-dark)::-webkit-scrollbar {
+  width: 8px !important;
+}
+body:has(div#homeSimple)::-webkit-scrollbar-thumb, body:has(div.page-dark)::-webkit-scrollbar-thumb {
+  background: #757575 !important;
+  border-radius: 2px !important;
+}
+
+::-webkit-scrollbar{
+  width: 10px;
+}
+::-webkit-scrollbar-thumb{
+  background: #c4cfd8!important;
+  border-radius: 50px!important;
+}
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+#app {
+  padding: 0;
+  margin: 0;
+  font-family: "latoregular", "Trebuchet MS", Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: #337ab7;
+  transition: 0.4s;
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: #23527c;
+    outline: 0;
+  }
+}
+
+
+.ct-btn{
+  /*min-width: 20px;*/
+  height: 36px;
+  padding: 0 16px;
+  outline: 0;
+  outline-offset: 0;
+  font-weight: bolder;
+}
+
+.icon-btn{
+  border: 1px solid #E0E0E0;
+  box-shadow: 0 0 2px #0000004a;
+  gap: 10px!important;
+  display: flex!important;
+  height:fit-content!important;
+  width: fit-content!important;
+  padding: 0 5px!important;
+  min-height: 35px!important;
+  font-weight: 700!important;
+  border-radius: 8px!important;
+  transition: box-shadow .2s ease-in!important;
+  text-transform: uppercase!important;
+  cursor: pointer!important;
+  color: #fff!important;
+  min-width: unset!important;
+}
+
+body{
+  padding: 0!important;
+  margin: 0!important;
+}
+
+.ct-primary-text{
+  color:var(--ct-primary-color)!important;
+}
+
+.ct-error-text{
+  color:var(--ct-error-color)!important;
+}
+
+.ct-save-text{
+  color:var(--ct-save-color)!important;
+}

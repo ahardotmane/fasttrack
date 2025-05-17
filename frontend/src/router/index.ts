@@ -1,0 +1,104 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import PageNotFound from '@/views/errors/PageNotFound.vue';
+import AccessDenied from '@/views/errors/AccessDenied.vue';
+import ApplicationDown from '@/views/errors/ApplicationDown.vue';
+import RequestRequired from '@/views/errors/RequestRequired.vue';
+import Login from '@/views/Login.vue';
+import Base from '@/views/Base.vue';
+
+import { useTitle } from "@/stores/title";
+import { useLoaderOverlay } from "@/stores/overlay";
+import { useAuth } from '@/stores/auth';
+import TestVe from '@/views/internal/test/TestVe.vue';
+import Home from '@/views/Home.vue';
+import SessionService from '@/services/common/SessionService';
+
+
+const router = baseUrl => {
+  const router = createRouter({
+     //history: createWebHistory(import.meta.env.BASE_URL),
+     history: createWebHistory(baseUrl.value),
+    routes: [
+      {
+        path: '/dashboard',
+        name: 'base',
+        component: Base,
+        meta: { requiresAuth: true },
+        children: [
+          {
+            path: '/test',
+            name:'test',
+            component: TestVe,
+            meta: {
+              title: 'Commerce Content Review',
+              roles: (roles)=>!roles.legal
+            },
+          }
+        ]
+      },
+      {
+        path: '/',
+        name: 'Home',
+        component: Home
+      },
+      {
+        path: '/login',
+        name: 'Login',
+        component: Login,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/server-down',
+        name: 'ApplicationDown',
+        component: ApplicationDown,
+        meta: { requiresAuth: false }
+      },
+      {
+        path: '/access-denied',
+        name: 'AccessDenied',
+        component: AccessDenied,
+        meta: { requiresAuth: true }
+      },
+      {
+        path: '/access-required',
+        name: 'RequestRequired',
+        component: RequestRequired,
+        meta: { requiresAuth: false }
+      },
+      {
+        path: '/:catchAll(.*)',
+        name: 'error',
+        component: PageNotFound
+      }
+    ]
+  });
+
+  router.beforeEach((to, from, next) => {
+    const isAuthenticated:Boolean = SessionService.isAuthenticated();
+    if (to.meta.preventAuth && isAuthenticated) {
+      next('/base');
+      return;
+    }
+    if (to.meta.requiresAuth && !isAuthenticated) {
+      const authStore = useAuth();
+      if(authStore)
+        authStore.setRedirection(to.fullPath);
+      next('/login');
+      return;
+    }
+    next();
+  });
+
+
+  router.afterEach((to, from, failure) => {
+    const store = useTitle();
+    const overlay = useLoaderOverlay();
+    let title = to?.meta?.title;
+    store.setTitle(title?title:"");
+    overlay.clearOverlay();
+  });
+
+  return router
+}
+
+export default router
