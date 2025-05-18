@@ -328,7 +328,7 @@ body {
     padding: 0;
 }
 .overview-el .v-avatar {
-    background: var(--ct-primary-color);
+    background: var(--fs-primary-color);
     border-radius: 10px;
     color: #fff;
     font-weight: 700;
@@ -414,7 +414,7 @@ span.unit {
 .carousel-container .v-avatar {
    border-radius: 10px;
    margin: 10px;
-   background: var(--ct-primary-color)!important;
+   background: var(--fs-primary-color)!important;
    color: #fff;
    font-weight: 700;
     margin-top:20px
@@ -495,7 +495,7 @@ span.unit {
 }
 
 .nav-2-element.active {
-    border-bottom: 6px solid var(--ct-primary-color);
+    border-bottom: 6px solid var(--fs-primary-color);
 }
 
 .p-0{
@@ -1030,7 +1030,7 @@ ul.assignees-list {
 
 .ct-border:focus{
     outline: none;
-    border: 1px solid var(--ct-primary-color)!important;
+    border: 1px solid var(--fs-primary-color)!important;
     box-shadow:unset!important;
 }
 
@@ -1082,7 +1082,7 @@ ul.assignees-list {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 .ct-stylish-table thead tr {
-    background-color: var(--ct-primary-color);
+    background-color: var(--fs-primary-color);
     color: #ffffff;
     text-align: left;
 }
@@ -1102,10 +1102,10 @@ th{
 }
 
 .ct-stylish-table tbody tr:last-of-type {
-    border-bottom: 2px solid var(--ct-primary-color);
+    border-bottom: 2px solid var(--fs-primary-color);
 }
 .ct-stylish-table tbody tr:hover {
-    color: var(--ct-primary-color);
+    color: var(--fs-primary-color);
 }
 
 /* Refill Table */
@@ -1118,7 +1118,7 @@ th{
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 .ct-stylish-table-refill thead tr {
-    background-color: var(--ct-primary-color);
+    background-color: var(--fs-primary-color);
     color: #ffffff;
     text-align: left;
 }
@@ -1132,7 +1132,7 @@ th{
     height:40px;
 }
 .ct-stylish-table-refill tr.active td {
-    color:var(--ct-save-color)!important;
+    color:var(--fs-save-color)!important;
     font-weight: 600;
 }
 .ct-stylish-table-refill tbody tr {
@@ -1144,7 +1144,7 @@ th{
 }
 
 .ct-stylish-table-refill tbody tr:last-of-type {
-    border-bottom: 2px solid var(--ct-primary-color);
+    border-bottom: 2px solid var(--fs-primary-color);
 }
 
 .h-40px{
@@ -1167,8 +1167,8 @@ th{
 }
 
 .ai-nav-element .side-bar-link {
-    background-color: var(--ct-gradiant-ai-1);
-    background: linear-gradient(to bottom left, var(--ct-gradiant-ai-1) 0%, var(--ct-gradiant-ai-2) 50%, var(--ct-gradiant-ai-3) 100%);
+    background-color: var(--fs-gradiant-ai-1);
+    background: linear-gradient(to bottom left, var(--fs-gradiant-ai-1) 0%, var(--fs-gradiant-ai-2) 50%, var(--fs-gradiant-ai-3) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -1181,7 +1181,7 @@ th{
 }
 .ai-nav-element .side-bar-link:hover {
     background-size: 220% 220% !important;
-    background: linear-gradient(to bottom left, var(--ct-gradiant-ai-1) 10%, var(--ct-gradiant-ai-2) 70%, var(--ct-gradiant-ai-3) 100%);
+    background: linear-gradient(to bottom left, var(--fs-gradiant-ai-1) 10%, var(--fs-gradiant-ai-2) 70%, var(--fs-gradiant-ai-3) 100%);
     color: #fff!important;
     -webkit-background-clip: initial!important;
     -webkit-text-fill-color: initial!important;
@@ -1192,8 +1192,8 @@ th{
     fill: #FFF!important;
 }
 .ai-nav-element .side-bar-link .side-bar-title {
-    background-color: var(--ct-gradiant-ai-1);
-    background: linear-gradient(to bottom left, var(--ct-gradiant-ai-1) 0%, var(--ct-gradiant-ai-2) 50%, var(--ct-gradiant-ai-3) 100%);
+    background-color: var(--fs-gradiant-ai-1);
+    background: linear-gradient(to bottom left, var(--fs-gradiant-ai-1) 0%, var(--fs-gradiant-ai-2) 50%, var(--fs-gradiant-ai-3) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     transition: background-color .3s cubic-bezier(0.4, 0, 1, 1), width .6s ease;
@@ -1210,7 +1210,7 @@ th{
     margin-left: 2px!important;
 }
 .ai-nav-element .router-link-active.side-bar-link {
-    background: linear-gradient(20deg, var(--ct-gradiant-ai-1) 0%, var(--ct-gradiant-ai-2) 90%, var(--ct-gradiant-ai-3) 120%) !important;
+    background: linear-gradient(20deg, var(--fs-gradiant-ai-1) 0%, var(--fs-gradiant-ai-2) 90%, var(--fs-gradiant-ai-3) 120%) !important;
     color: #fff!important;
     transition: background .3s cubic-bezier(0.4, 0, 1, 1), 
                 -webkit-text-fill-color .3s cubic-bezier(0.6, -0.28, 0.74, 0.05), 

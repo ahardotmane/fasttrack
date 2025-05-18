@@ -42,7 +42,7 @@
         border-radius: 8px;
         padding-right: 3px;
         cursor: pointer;
-        color: var(--sd-color-1);
+        color: var(--fs-secondary-color-1);
         margin-top: 7px;
         overflow: hidden;
         position: relative;
@@ -52,7 +52,7 @@
     .side-bar-link-parent-element:hover, .side-bar-link:hover, .side-bar-link-parent-element.open {
         background: #e8e8e8;
         box-shadow: 0 0 3px #0000004f;
-        color: var(--sd-color-2);
+        color: var(--fs-secondary-color-2);
     }
     .side-bar-link-parent-element.active, .side-bar-link.active, a.router-link-active.side-bar-link {
         background: #0a47ed;

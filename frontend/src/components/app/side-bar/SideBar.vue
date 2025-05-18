@@ -61,8 +61,8 @@ export default {
   position: fixed;
   width: 290px;
   height: 100%;
-  background-color: var(--sd-bg);
-  color: var(--sd-color-1);
+  background-color: var(--fs-secondary-bg);
+  color: var(--fs-secondary-color-1);
   z-index: 10002;
   box-shadow: 0 0 3px #0000005c;
   overflow: hidden;

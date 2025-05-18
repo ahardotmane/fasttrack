@@ -208,7 +208,7 @@ export default {
 
 
 .nv-btn {
-  background-color: var(--ct-primary-color);
+  background-color: var(--fs-primary-color);
   border: 1px solid #E0E0E0;
   box-shadow: 0 0 2px #0000004a;
   margin-left: 5px;

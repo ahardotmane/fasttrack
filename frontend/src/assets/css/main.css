@@ -16,7 +16,7 @@
 
 
 .bg-main{
-  background-color: var(--bg-color);
+  background-color: var(--fs-bg-color);
 }
 
 body::-webkit-scrollbar {
@@ -108,13 +108,13 @@ body{
 }
 
 .ct-primary-text{
-  color:var(--ct-primary-color)!important;
+  color:var(--fs-primary-color)!important;
 }
 
 .ct-error-text{
-  color:var(--ct-error-color)!important;
+  color:var(--fs-error-color)!important;
 }
 
 .ct-save-text{
-  color:var(--ct-save-color)!important;
+  color:var(--fs-save-color)!important;
 }

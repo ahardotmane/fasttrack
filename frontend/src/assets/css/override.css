@@ -63,7 +63,7 @@
 }
 
 *{
-    --el-input-focus-border-color: var(--ct-primary-color)!important;
+    --el-input-focus-border-color: var(--fs-primary-color)!important;
     --el-input-border-color: #ababab!important;
 }
 
@@ -88,15 +88,15 @@ footer.el-tour__footer {
 }
 
 button.el-button.el-button--primary {
-    background: var(--ct-primary-color);
+    background: var(--fs-primary-color);
 }
 
 button.el-button.el-button--success{
-    background: var(--ct-save-color);
+    background: var(--fs-save-color);
 }
 
 button.el-button.el-button--danger{
-    background: var(--ct-error-color);
+    background: var(--fs-error-color);
 }
 .textarea-center-inner .v-field__append-inner,.textarea-center-inner  .v-field__input,.textarea-center-inner .v-field__prepend-inner{
     padding:0!important;
@@ -121,11 +121,11 @@ textarea::-webkit-scrollbar {
 }
 
 .swal2-confirm{
-    background-color:var(--ct-primary-color)!important;
+    background-color:var(--fs-primary-color)!important;
 }
 
 .swal2-cancel{
-    background-color:var(--ct-error-color)!important;
+    background-color:var(--fs-error-color)!important;
 }
 
 .swal2-icon {

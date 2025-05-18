@@ -82,7 +82,7 @@ span.primary {
     max-width: 500px;
 }
 #homeSimple .home-header-title {
-    color: var(--ct-primary-color);
+    color: var(--fs-primary-color);
     font-size: 35px;
 }
 .separator-home:last-child {

@@ -18,6 +18,9 @@ import router from './router'
 import axiosPlugin from '@/plugins/axios-plugin';
 import globalComponents from '@/components/ComponentRegistry';
 import globalMixins from '@/mixins/MixinsRegistry';
+import i18n from '@/plugins/i18n';
+import PrimeVue from 'primevue/config';
+import PrimeConfig from '@/plugins/prime-vue';
 
 import ganttastic from '@infectoone/vue-ganttastic'
 
@@ -41,9 +44,16 @@ function setAppConf(app) {
     app.mixin(mixin);
   });
 
+  app.use(PrimeVue, {
+  theme: {
+    preset: PrimeConfig
+  }
+})
+
   app.use(vuetify)
   app.use(ElementPlus);
   app.use(axiosPlugin)
+  app.use(i18n);
   //app.use(router);
   app.use(VueEasyLightbox);
   app.component('v-chart', ECharts);

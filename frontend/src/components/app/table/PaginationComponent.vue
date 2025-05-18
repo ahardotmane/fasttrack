@@ -48,13 +48,13 @@ const onCurrentChange = (currentPage) => {
     margin-top: 10px;
 }
 .ct-pagination-container li.is-active.number {
-    background-color:  var(--ct-primary-color)!important; 
+    background-color:  var(--fs-primary-color)!important; 
 }
 .ct-pagination-container .el-pager li:hover {
-    color: var(--ct-primary-color)!important;
+    color: var(--fs-primary-color)!important;
 }
 .ct-pagination-container .el-pagination button:hover {
-    color: var(--ct-primary-color)!important;
+    color: var(--fs-primary-color)!important;
 }
 .ct-pagination-container li.is-active.number:hover {
     color: #fff!important;
