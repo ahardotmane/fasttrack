@@ -12,6 +12,7 @@ import { useAuth } from '@/stores/auth';
 import TestVe from '@/views/internal/test/TestVe.vue';
 import Home from '@/views/Home.vue';
 import SessionService from '@/services/common/SessionService';
+import {$t } from "@/plugins/i18n"
 
 
 const router = baseUrl => {
@@ -30,7 +31,7 @@ const router = baseUrl => {
             name:'test',
             component: TestVe,
             meta: {
-              title: 'Commerce Content Review',
+              title: $t ('sss'),
               roles: (roles)=>!roles.legal
             },
           }
@@ -76,7 +77,7 @@ const router = baseUrl => {
   router.beforeEach((to, from, next) => {
     const isAuthenticated:Boolean = SessionService.isAuthenticated();
     if (to.meta.preventAuth && isAuthenticated) {
-      next('/base');
+      next('/dashboard');
       return;
     }
     if (to.meta.requiresAuth && !isAuthenticated) {

@@ -10,7 +10,7 @@ export default {
 </script>
 <style lang="css" scoped>
     .btn-cancel{
-        background-color: #f44336; 
+        background-color: var(--fs-error-color); 
         color: white!important; 
         font-size: 12px;
     }

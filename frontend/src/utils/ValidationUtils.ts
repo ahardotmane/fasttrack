@@ -1,3 +1,5 @@
+import {$t} from '@/plugins/i18n'
+
 export const RULES = {
     email: v => !!(v || '').match(/@/) || 'Please enter a valid email',
     length: len => v => (v || '').length >= len || `Invalid character length, required ${len}`,

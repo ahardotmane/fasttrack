@@ -54,7 +54,7 @@
 }
 
 .v-chip.bg-success{
-    background-color: #146b63!important;
+    background-color: var(--fs-save-color)!important;
 }
 
 .arabic-edit .v-field__input{

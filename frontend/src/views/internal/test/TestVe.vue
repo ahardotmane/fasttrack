@@ -1,6 +1,6 @@
 <template lang="">
     <div>
-        dsqdqssdqdsqqs
+        dsqdqssdqdsqqs <BoxesPackingIcon />
     </div>
 </template>
 <script>

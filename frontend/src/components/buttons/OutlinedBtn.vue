@@ -22,10 +22,10 @@ const props = defineProps({
     font-weight: 600;
 }
 .btn-outlined.primary{
-    color: #0a47ed;
-    border-color: #0a47ed;
+    color: var(--fs-primary-color);
+    border-color: var(--fs-primary-color);
     transition: .6s, background-position 0s;
-    background: linear-gradient(#0a47ed 0 0) var(--p, 0) / var(--p, 0) no-repeat;
+    background: linear-gradient(var(--fs-primary-color) 0 0) var(--p, 0) / var(--p, 0) no-repeat;
 }
 .btn-outlined.primary:hover{
     color: #fff;

@@ -50,7 +50,7 @@ header.home-header {
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 span.primary {
-    color: #0a47ed;
+    color: var(--fs-primary-color);
 }
 .home-header-description {
     max-width: 750px;

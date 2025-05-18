@@ -31,7 +31,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #0a47ed;
+        color: var(--fs-primary-color);
         border: 1px solid #E0E0E0;
         font-size: 18px;
         margin-bottom: 10px;

@@ -141,7 +141,7 @@ export default {
       transition: box-shadow .2s ease-in;
       text-transform: uppercase;
       cursor: pointer;
-      background: #f44336;
+      background: var(--fs-error-color);
       color: #fff;
   }
   .subtitle-notif{

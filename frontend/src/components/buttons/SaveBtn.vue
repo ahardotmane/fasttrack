@@ -10,7 +10,7 @@ export default {
 </script>
 <style lang="css" scoped>
     .btn-save{
-        background-color: #146b63; 
+        background-color: var(--fs-save-color); 
         color: black;
         font-size: 12px;
     }

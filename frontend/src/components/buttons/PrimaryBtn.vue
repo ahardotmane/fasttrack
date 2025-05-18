@@ -10,7 +10,7 @@ export default {
 </script>
 <style lang="css" scoped>
     .btn-primary{
-        background-color: #0a47ed; 
+        background-color: var(--fs-primary-color); 
         color: white!important; 
         font-size: 12px;
     }

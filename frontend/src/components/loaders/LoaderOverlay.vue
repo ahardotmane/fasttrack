@@ -42,7 +42,7 @@ export default {
     .loader::after{
         inset: 8px;
         transform: rotate3d(90, 90, 0, 180deg );
-        border-color: #0a47ed;
+        border-color: var(--fs-primary-color);
     }
 
     @keyframes rotate {

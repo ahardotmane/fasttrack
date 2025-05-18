@@ -24,6 +24,7 @@ const axiosPlugin = {
         const authToken = SessionService.generateToken();
         config.headers[SessionService.getHeader()??"Authorization"] = authToken;
       }
+      config.headers["Accept-Language"] = localStorage.getItem("lang")??'en';
       return config;
     });
     axios.interceptors.response.use((response:any) => {

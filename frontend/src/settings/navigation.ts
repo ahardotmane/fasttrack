@@ -1,3 +1,5 @@
+import {$t} from "@/plugins/i18n"
+
 export default [
   {
     "title": "Tool Services",
@@ -93,7 +95,7 @@ export default [
     "children": []
   },
   {
-    "title": "Customer Board",
+    "title": $t("message.hello"),
     "path": "/customerboard",
     "icon": "mdi mdi-account-multiple",
     "excludedRoles": ["sales", "legal"],

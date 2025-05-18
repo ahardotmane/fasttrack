@@ -27,7 +27,7 @@ export default {
 </script>
 <style lang="css" scoped>
     .icon-cancel {
-        background-color: #f44336; 
+        background-color: var(--fs-error-color); 
         color: white; 
         font-size: 12px;
     }

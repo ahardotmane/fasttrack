@@ -35,7 +35,7 @@
         color: #fff;
     }
     .page-dark .nav-btn{
-        background: #0a47ed;
+        background: var(--fs-primary-color);
         color: #fff!important;
     }
     .page-dark .nav-btn a.nb-link{

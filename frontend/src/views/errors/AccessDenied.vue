@@ -18,7 +18,7 @@ onMounted(() => {
         <h5 v-show="showed" class="text-center access-denied-text">
             Oops! You don't have access to this page. Please contact support if this wasn't supposed to happen.
         </h5>
-        <router-link to="/base">
+        <router-link to="/dashboard">
             <PrimaryBtn>
                 <v-icon>mdi-keyboard-backspace</v-icon>
                  Go Back

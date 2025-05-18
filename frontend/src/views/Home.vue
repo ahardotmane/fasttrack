@@ -5,10 +5,11 @@
 <template>
     <div>
         <home-header />
+        <router-view></router-view>
         <footer-component />
     </div>
 </template>
-<style>
+<style scoped>
     .home-title {
         font-size: 30px;
         text-align: center;

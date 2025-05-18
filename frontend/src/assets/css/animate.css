@@ -3351,7 +3351,7 @@
     width: 0;
     margin-top: 2px;
     height: 3px;
-    background-color: #0a47ed;
+    background-color: var(--fs-primary-color);
     transition: width .3s;
 }
 

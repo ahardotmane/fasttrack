@@ -68,11 +68,9 @@ provide('scrollBottom', scrollBottomEmitter);
   </div>
 </template>
 <script lang="ts">
-import axios from 'axios';
 import RightsService from "@/services/business/RightsService";
 import NotificationsContent from '@/components/common/NotificationsContent.vue';
 import Notifications from '@/mixins/common/Notifications';
-import { truncate } from 'fs';
 //import this.$router from '@/this.$router';
 
 export default {
@@ -82,7 +80,7 @@ export default {
   },
   data() {
     return {
-      rightService: new RightsService(this, axios)
+      rightService: new RightsService(this)
     }
   },
   methods: {
@@ -160,7 +158,7 @@ export default {
 /*.ct-header {
     justify-content: space-between;
     align-items: center;
-    background-color: #0a47ed;
+    background-color: var(--fs-primary-color);
     color: white;
     transition: left 0.5s;
     position: fixed;
@@ -202,7 +200,7 @@ export default {
   transition: box-shadow .2s ease-in;
   text-transform: uppercase;
   cursor: pointer;
-  background: #f44336;
+  background: var(--fs-error-color);
   color: #fff;
 }
 
@@ -216,7 +214,7 @@ export default {
 
 
 .notif-btn {
-  background-color: #146b63;
+  background-color: var(--fs-save-color);
 }
 
 .closed .ct-header {

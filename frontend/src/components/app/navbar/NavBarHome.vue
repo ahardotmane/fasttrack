@@ -13,7 +13,7 @@
             <div class="nb-links-container" :class="{'mobile-nav':'this.$vuetify.display.smAndDown'}">
                 <router-link to="/home" class="nb-link"><v-icon>mdi-home</v-icon> Home</router-link>
                 <router-link to="/support" class="nb-link"><v-icon>mdi-headset</v-icon> Support</router-link>
-                <router-link v-if="!isWPPApp" to="/login" class="nb-link"> 
+                <router-link to="/login" class="nb-link"> 
                     <v-icon>{{ sessionService.isAuthenticated() ? 'mdi-view-dashboard' : 'mdi-login-variant' }}</v-icon>
                     {{ sessionService.isAuthenticated()?'Dashboard':'Log in' }}
                 </router-link>

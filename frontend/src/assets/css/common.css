@@ -460,7 +460,7 @@ span.unit {
 
 .red-row{
     background-color: #ffebebb5;
-    color: #F44336;
+    color: var(--fs-error-color);
 }
 
 .green-row{
@@ -583,7 +583,7 @@ ul.assignees-list {
     top: 0;
     z-index: 100;
     width: fit-content;
-    background: #0a47ed;
+    background: var(--fs-primary-color);
     border-radius: 6px;
     padding-right: 5px;
 }
@@ -648,7 +648,7 @@ ul.assignees-list {
 
 .blue-label {
     width: fit-content;
-    background: #0a47ed;
+    background: var(--fs-primary-color);
     border-radius: 6px;
     padding-right: 5px;
     color: #FFFFFF;
@@ -764,11 +764,11 @@ ul.assignees-list {
 }
 
 .el-table-custom .el-table__header .el-table__cell{
-    background-color: #0a47ed; color: white;
+    background-color: var(--fs-primary-color); color: white;
 }
 
 .el-table-custom .el-table__header .el-table__cell,.ct-bg-primary{
-    background-color: #0a47ed!important;
+    background-color: var(--fs-primary-color)!important;
     color: white!important;
 }
 
@@ -876,7 +876,7 @@ ul.assignees-list {
 }
 
 .ct-primary-bg{
-    background-color: #0a47ed; 
+    background-color: var(--fs-primary-color); 
     color: white; 
     font-size: 12px;
 }
@@ -1050,7 +1050,7 @@ ul.assignees-list {
 }
 
 .ct-primary-bg{
-    background-color: #0a47ed!important; 
+    background-color: var(--fs-primary-color)!important; 
     color: white!important;
 }
 

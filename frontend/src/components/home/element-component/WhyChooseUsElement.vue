@@ -40,7 +40,7 @@
     .reason-icon {
         width: 40px;
         height: 40px;
-        background: #0a47ed;
+        background: var(--fs-primary-color);
         border-radius: 13px;
         display: flex;
         align-items: center;

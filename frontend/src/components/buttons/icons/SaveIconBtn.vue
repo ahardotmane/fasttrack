@@ -27,7 +27,7 @@ export default {
 </script>
 <style lang="css" scoped>
     .icon-save {
-        background-color: #146b63; 
+        background-color: var(--fs-save-color); 
         color: white; 
         font-size: 12px;
     }

@@ -27,14 +27,14 @@ export default {
 </script>
 <style lang="css" scoped>
     .icon-outlined-primary {
-        color: #0a47ed!important; 
+        color: var(--fs-primary-color)!important; 
         background: white; 
-        border: 1px solid #0a47ed;
+        border: 1px solid var(--fs-primary-color);
         font-size: 12px;
         transition: .6s, background-position 0s;
     }
     .icon-outlined-primary:hover {
-        background-color: #0a47ed; 
+        background-color: var(--fs-primary-color); 
         color: white!important; 
         font-size: 12px;
     }

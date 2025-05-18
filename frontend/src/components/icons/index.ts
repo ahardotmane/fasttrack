@@ -34,7 +34,6 @@ import SitemapIcon from '@/components/icons/sidebar/SitemapIcon.vue';
 import CogsIcon from '@/components/icons/sidebar/CogsIcon.vue';
 import CogsIcon1 from '@/components/icons/sidebar/CogsIcon1.vue';
 import PotentialAnalysisIcon from "@/components/icons/sidebar/PotentialAnalysisIcon.vue";
-import SentAnalysisIcon from "@/components/icons/sidebar/SentAnalysisIcon.vue";
 import ContentInOnIcon from "@/components/icons/sidebar/ContentInOnIcon.vue";
 
 export default [
@@ -74,6 +73,5 @@ export default [
     {name: "LifecycleIcon", component: LifecycleIcon},
     {name: "ContentAmazonIcon", component: ContentAmazonIcon},
     {name: "PotentialAnalysisIcon", component: PotentialAnalysisIcon},
-    {name: "SentAnalysisIcon", component: SentAnalysisIcon},
     {name: "ContentInOnIcon", component: ContentInOnIcon}
 ]

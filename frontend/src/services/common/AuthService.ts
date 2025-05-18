@@ -6,8 +6,8 @@ import type { Router } from "vue-router";
 
 export default class AuthService extends ContextService{
     private router:Router;
-    constructor(app: any,axios:Axios,router:Router) {
-        super(app,axios);
+    constructor(app: any,router:Router) {
+        super(app);
         this.router = router;
     }
 
@@ -18,7 +18,7 @@ export default class AuthService extends ContextService{
             'Content-Type': 'application/x-www-form-urlencoded',
           }})
         .then(response => {
-            let redirection = link?link:'/base';
+            let redirection = link?link:'/dashboard';
             SessionService.storeLoginData(response.data)
             if(this.router) {
                 this.router.push(redirection);
