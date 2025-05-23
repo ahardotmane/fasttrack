@@ -40,7 +40,10 @@ const router = baseUrl => {
       {
         path: '/',
         name: 'Home',
-        component: Home
+        component: Home,
+        children:[
+          
+        ]
       },
       {
         path: '/login',
