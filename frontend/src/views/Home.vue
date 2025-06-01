@@ -5,6 +5,8 @@
 <template>
     <div>
         <home-header />
+        <offers />
+        <customer-reviews />
         <router-view></router-view>
         <footer-component />
     </div>
