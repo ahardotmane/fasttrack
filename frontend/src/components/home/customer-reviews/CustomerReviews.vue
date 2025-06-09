@@ -1,19 +1,20 @@
 <template>
   <div class="w-full flex flex-col mt-10">
-    <div class="mx-auto w-[40%] flex flex-row">
-      <h1 class="font-sans font-semibold text-3xl">What our clients say</h1>
+    <div class="mx-auto w-[40%] flex">
+      <h1 class="font-sans font-semibold text-3xl mx-auto">What our clients say</h1>
+    </div>
+    <div class="w-fit flex flex-row gap-x-10 mx-auto my-10">
       <p
-        class="my-auto cursor-pointer hover:bg-gray-200 ml-auto text-2xl rounded-full p-2 px-4 border border-gray-400"
+        class="my-auto cursor-pointer ml-auto text-5xl text-[#D4AF37] hover:opacity-75"
       >
         &lt;
       </p>
-      <p class="my-auto cursor-pointer hover:bg-gray-200 ml-4 text-2xl rounded-full p-2 px-4 border border-gray-400">
+      <review-card />
+      <p
+        class="my-auto cursor-pointer ml-4 text-5xl text-[#D4AF37] hover:opacity-75"
+      >
         >
       </p>
-    </div>
-    <div class="w-fit flex flex-row gap-x-10 mx-auto my-10">
-        <review-card />
-        <review-card />
     </div>
   </div>
 </template>

@@ -8,7 +8,7 @@
       {{ packageName }}
     </h2>
     <h3 class="title">{{ title }}</h3>
-    <div class="subtitle" :style="{color: subtitleColor}">{{ subtitle }}</div>
+    <div class="subtitle" :style="{ color: subtitleColor }">{{ subtitle }}</div>
     <p class="description">{{ description }}</p>
     <v-btn class="read-more-btn">Read More</v-btn>
   </div>
