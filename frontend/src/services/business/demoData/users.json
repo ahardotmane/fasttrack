@@ -1,0 +1,182 @@
+[
+  {
+    "lastname": "El Malki",
+    "firstname": "Imad",
+    "phone": "+212608080801",
+    "email": "user1@gmail.com",
+    "active": true,
+    "roles": [{ "name": "Admin" }, { "name": "Support" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Benali",
+    "firstname": "Yassir",
+    "phone": "+212611223344",
+    "email": "user2@gmail.com",
+    "active": false,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Qachach",
+    "firstname": "Amine",
+    "phone": "+212622334455",
+    "email": "user3@gmail.com",
+    "active": true,
+    "roles": [{ "name": "Admin" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Ait Lahcen",
+    "firstname": "Naouafel",
+    "phone": "+212633445566",
+    "email": "user4@gmail.com",
+    "active": false,
+    "roles": [{ "name": "Admin" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "El Idrissi",
+    "firstname": "Youness",
+    "phone": "+212644556677",
+    "email": "user5@gmail.com",
+    "active": false,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Bouazza",
+    "firstname": "Anouar",
+    "phone": "+212655667788",
+    "email": "user6@gmail.com",
+    "active": false,
+    "roles": [{ "name": "Support" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Mouline",
+    "firstname": "Hicham",
+    "phone": "+212666778899",
+    "email": "user7@gmail.com",
+    "active": false,
+    "roles": [{ "name": "Admin" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Rifi",
+    "firstname": "Zakaria",
+    "phone": "+212677889900",
+    "email": "user8@gmail.com",
+    "active": false,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Talbi",
+    "firstname": "Yassine",
+    "phone": "+212688990011",
+    "email": "user9@gmail.com",
+    "active": true,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Fassi",
+    "firstname": "Lamine",
+    "phone": "+212699001122",
+    "email": "user10@gmail.com",
+    "active": true,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Hariri",
+    "firstname": "Nora",
+    "phone": "+212612345678",
+    "email": "user11@gmail.com",
+    "active": true,
+    "roles": [{ "name": "Support" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Bennis",
+    "firstname": "Hanae",
+    "phone": "+212623456789",
+    "email": "user12@gmail.com",
+    "active": false,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "El Amrani",
+    "firstname": "Salma",
+    "phone": "+212634567890",
+    "email": "user13@gmail.com",
+    "active": true,
+    "roles": [{ "name": "Editor" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Zouhair",
+    "firstname": "Jamal",
+    "phone": "+212645678901",
+    "email": "user14@gmail.com",
+    "active": false,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Chafik",
+    "firstname": "Nabil",
+    "phone": "+212656789012",
+    "email": "user15@gmail.com",
+    "active": true,
+    "roles": [{ "name": "Support" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Tazi",
+    "firstname": "Karim",
+    "phone": "+212667890123",
+    "email": "user16@gmail.com",
+    "active": false,
+    "roles": [{ "name": "Admin" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Ghazali",
+    "firstname": "Siham",
+    "phone": "+212678901234",
+    "email": "user17@gmail.com",
+    "active": true,
+    "roles": [{ "name": "User" }, { "name": "Editor" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Chaoui",
+    "firstname": "Omar",
+    "phone": "+212689012345",
+    "email": "user18@gmail.com",
+    "active": true,
+    "roles": [{ "name": "User" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Hamzaoui",
+    "firstname": "Sara",
+    "phone": "+212690123456",
+    "email": "user19@gmail.com",
+    "active": false,
+    "roles": [{ "name": "Support" }],
+    "password": "pass**"
+  },
+  {
+    "lastname": "Naciri",
+    "firstname": "Adil",
+    "phone": "+212601234567",
+    "email": "user20@gmail.com",
+    "active": true,
+    "roles": [{ "name": "Admin" }],
+    "password": "pass**"
+  }
+]

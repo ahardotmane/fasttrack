@@ -35,7 +35,20 @@ import CogsIcon from '@/components/icons/sidebar/CogsIcon.vue';
 import CogsIcon1 from '@/components/icons/sidebar/CogsIcon1.vue';
 import PotentialAnalysisIcon from "@/components/icons/sidebar/PotentialAnalysisIcon.vue";
 import ContentInOnIcon from "@/components/icons/sidebar/ContentInOnIcon.vue";
-
+import ReviewIcon from "@/components/icons/sidebar/ReviewIcon.vue";
+import FilterMenuIcon from '@/components/icons/common/FilterMenuIcon.vue';
+import HideIcon from '@/components/icons/common/HideIcon.vue';
+import ShowMoreIcon from '@/components/icons/common/ShowMoreIcon.vue';
+import UserManagementIcon from '@/components/icons/sidebar/UserManagementIcon.vue';
+import ActiveIcon from '@/components/icons/common/ActiveIcon.vue';
+import InactiveIcon from '@/components/icons/common/InactiveIcon.vue';
+import AddUserIcon from '@/components/icons/common/AddUserIcon.vue';
+import RoleManagementIcon from '@/components/icons/sidebar/RoleManagementIcon.vue';
+import FilterIcon from '@/components/icons/common/FilterIcon.vue';
+import PlaneIcon from '@/components/icons/sidebar/PlaneIcon.vue';
+import SettingIcon from '@/components/icons/sidebar/SettingIcon.vue';
+import EditBookingIcon from "@/components/icons/common/EditBookingIcon.vue";
+import components from "../ComponentRegistry";
 export default [
     {name: 'SitemapIcon', component: SitemapIcon},
     {name: 'CogsIcon', component: CogsIcon},
@@ -73,5 +86,18 @@ export default [
     {name: "LifecycleIcon", component: LifecycleIcon},
     {name: "ContentAmazonIcon", component: ContentAmazonIcon},
     {name: "PotentialAnalysisIcon", component: PotentialAnalysisIcon},
-    {name: "ContentInOnIcon", component: ContentInOnIcon}
+    {name: "ContentInOnIcon", component: ContentInOnIcon},
+    {name: "ReviewIcon", component: ReviewIcon},
+    {name: "FilterMenuIcon", component: FilterMenuIcon},
+    {name: "HideIcon", component: HideIcon},
+    {name: "ShowMoreIcon", component: ShowMoreIcon},
+    {name: "UserManagementIcon", component: UserManagementIcon},
+    {name: "ActiveIcon", component: ActiveIcon},
+    {name: "InactiveIcon", component: InactiveIcon},
+    {name: "AddUserIcon", componenet: AddUserIcon},
+    {name: "RoleManagementIcon", component: RoleManagementIcon},
+    {name: "FilterIcon", component: FilterIcon},
+    {name: "PlaneIcon", component: PlaneIcon},
+    {name: "SettingIcon", component: SettingIcon},
+    {name: "EditBookingIcon", component: EditBookingIcon},
 ]

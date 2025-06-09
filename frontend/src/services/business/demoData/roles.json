@@ -1,0 +1,43 @@
+[
+    {   
+        "active": true, 
+        "name": "ADMIN", 
+        "code": "ADMIN", 
+        "access":[
+            {   
+                "name":"Full Access", 
+                "code":"FULL_ACCESS"
+            }
+        ]
+    },
+    {
+        "active": true, 
+        "name": "Support", 
+        "code": "SUPPORT", 
+        "access":[
+            {
+                "name":"Modify user", 
+                "code":"MODIFY_USER"
+            }, 
+            {
+                "name": "Consult user", 
+                "code":"CONSULT_USER"
+            }, 
+            {
+                "name":"Create user", 
+                "code":"CREATE_USER"
+            }
+        ]
+    },
+    {
+        "active": true, 
+        "name":"Customer", 
+        "code": "CUSTOMER", 
+        "access":[
+            {
+                "name": "Booking", 
+                "code" :"BOOK"
+            }
+        ]
+    }
+]
