@@ -42,6 +42,13 @@ const router = baseUrl => {
         name: 'Home',
         component: Home,
         children:[
+          // {
+          //   path: '/',
+          //   name: 'airport-meet',
+          //   // component: Home,
+          //   children:[
+          //   ]
+          // },
           
         ]
       },

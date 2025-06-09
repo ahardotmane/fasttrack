@@ -3,6 +3,9 @@
 @import './variables.css';
 @import './animate.css';
 
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
 
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'vuetify/dist/vuetify.min.css';

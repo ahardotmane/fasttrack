@@ -12,11 +12,14 @@
             </div>
             <div class="nb-links-container" :class="{'mobile-nav':'this.$vuetify.display.smAndDown'}">
                 <router-link to="/home" class="nb-link"><v-icon>mdi-home</v-icon> Home</router-link>
-                <router-link to="/support" class="nb-link"><v-icon>mdi-headset</v-icon> Support</router-link>
-                <router-link to="/login" class="nb-link"> 
+                <router-link to="/home" class="nb-link"><v-icon>mdi-map-marker-radius-outline</v-icon>Locations</router-link>
+                <router-link to="/support" class="nb-link"><v-icon>mdi-star-shooting</v-icon> Reviews</router-link>
+
+                <router-link v-if="!isWPPApp" to="/login" class="nb-link"> 
                     <v-icon>{{ sessionService.isAuthenticated() ? 'mdi-view-dashboard' : 'mdi-login-variant' }}</v-icon>
                     {{ sessionService.isAuthenticated()?'Dashboard':'Log in' }}
                 </router-link>
+                <router-link to="/support" class="nb-link"><v-icon>mdi-headset</v-icon> Contact us</router-link>
             </div>
             <router-link to="/support?demo=1" :class="{'hidden':hideLogin}">
                 <outlined-btn type="primary" class="nav-btn">Get Demo</outlined-btn>
@@ -50,6 +53,7 @@ export default{
 }
 </script>
 <style>
+
 .nb-menu{
     font-size: xxx-large;
 }
@@ -63,6 +67,7 @@ export default{
     color: #212121 !important;
     font-size: 20px;
     font-family: sans-serif;
+    
 }
 .nav-logo-svg {
     width: 40px;
@@ -81,7 +86,7 @@ export default{
     margin: 10px;
 }
 .nb-link:hover {
-    color: #3366f1;
+    color: #D4AF37;
 }
 .nav-btn {
     width: 120px;
@@ -89,7 +94,7 @@ export default{
     font-size: 15px;
 }
 a.router-link-active.nb-link {
-  color: #3366f1;
+  color: #D4AF37;
 }
 .logo{
     width: 170px;
