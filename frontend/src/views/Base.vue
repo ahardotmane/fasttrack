@@ -1,33 +1,41 @@
 <script setup lang="ts">
-import { provide, ref } from 'vue'
+import { provide, ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import SessionService from "@/services/common/SessionService";
 import SideBar from "@/components/app/side-bar/SideBar.vue";
+import NotificationsContent from '@/components/common/NotificationsContent.vue';
+import RightsService from "@/services/business/RightsService";
+import Notifications from '@/mixins/common/Notifications';
 
 const opened = ref(true);
 const hovered = ref(false);
+const showMobileMenu = ref(false);
+const isMobile = ref(false);
 
 const logout = () => {
   SessionService.destroySession();
 }
+
 const toggleSideBar = () => {
   opened.value = !opened.value;
 }
+
 const getIcon = (icon: string) => {
   if (!icon) return "mdi-checkbox-blank-circle-outline";
   return icon;
 }
+
 const blurSideBar = () => {
-  if (hovered.value == false) return;
+  if (!hovered.value) return;
   hovered.value = false;
 }
+
 const hoverSideBar = () => {
-  if (hovered.value === true) return;
+  if (hovered.value) return;
   hovered.value = true;
 }
 
 const scrollBottomEmitter = ref(null);
 const scrolling = ref(null);
-
 const mainContainer = ref(null);
 
 const handleScroll = () => {
@@ -38,16 +46,50 @@ const handleScroll = () => {
   }
   scrolling.value && scrolling.value();
 }
+
+const updateIsMobile = () => {
+  isMobile.value = window.innerWidth <= 768;
+  if (isMobile.value) {
+    opened.value = false;
+  }
+}
+
+const toggleMobileMenu = () => {
+  showMobileMenu.value = !showMobileMenu.value;
+}
+
+const hideMobileMenu = () => {
+  if (isMobile.value) {
+    showMobileMenu.value = false;
+  }
+}
+
+onMounted(() => {
+  updateIsMobile();
+  window.addEventListener('resize', updateIsMobile);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateIsMobile);
+});
+
 provide('scrolling', scrolling);
-
 provide('scrollBottom', scrollBottomEmitter);
-
 </script>
+
 <template>
   <div :class="{ 'full-page': true, 'bg-main': true, 'd-flex': true, 'closed': !opened, 'hovered': hovered }">
-    <side-bar />
+    <side-bar
+      v-if="!isMobile || showMobileMenu"
+      @item-clicked="hideMobileMenu"
+    />
     <header class="ct-header d-flex">
       <div class="pre-header d-flex flex-center">
+        <v-icon
+          class="icon-header menu-icon"
+          v-if="isMobile"
+          @click="toggleMobileMenu"
+        >mdi-menu</v-icon>
         <span class="ml-4 title">{{ titlePage }}</span>
       </div>
       <div class="post-header d-flex gap-15">
@@ -67,12 +109,8 @@ provide('scrollBottom', scrollBottomEmitter);
     </div>
   </div>
 </template>
-<script lang="ts">
-import RightsService from "@/services/business/RightsService";
-import NotificationsContent from '@/components/common/NotificationsContent.vue';
-import Notifications from '@/mixins/common/Notifications';
-//import this.$router from '@/this.$router';
 
+<script lang="ts">
 export default {
   mixins: [Notifications],
   components: {
@@ -101,12 +139,9 @@ export default {
             this.fetchedRightsFinished();
             this.checkAccess();
           },
-          onError: (error) => {
-          },
-          onComplete: () => {
-          },
-          beforeSend: () => {
-          }
+          onError: (error) => {},
+          onComplete: () => {},
+          beforeSend: () => {}
         });
       })();
     },
@@ -127,7 +162,7 @@ export default {
     titlePage() {
       this.setTitle();
     },
-    $route(to, from){
+    $route(to, from) {
       this.checkAccess();
     }
   },
@@ -137,38 +172,39 @@ export default {
   },
 }
 </script>
-<style lang="css" scoped>
-.no-side-bar{
-  margin-left: 0px!important;
-  width: 100%!important;
-}
-.no-side-bar-header{
-  left: 0!important;
-}
-.title {
-  font-size: larger !important;
+
+<style scoped>
+.menu-icon {
+  cursor: pointer;
+  margin-right: 10px;
 }
 
+@media (max-width: 768px) {
+  side-bar {
+    position: fixed;
+    z-index: 200;
+    background-color: #2e3035;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    width: 220px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+  }
+
+  .ct-header {
+    left: 0 !important;
+  }
+
+  #main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
 
 .full-page {
   width: 100vw;
   height: 100vh;
 }
-
-/*.ct-header {
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--fs-primary-color);
-    color: white;
-    transition: left 0.5s;
-    position: fixed;
-    right: 0;
-    left: 220px;
-    height: 50px;
-    padding: 0em 1.3em 0em 0em;
-    box-sizing: border-box;
-    z-index: 101;
-}*/
 
 .ct-header {
   justify-content: space-between;
@@ -187,7 +223,6 @@ export default {
   box-shadow: 0 0 2px #0000004a;
 }
 
-
 .logout-btn,
 .nv-btn,
 .notif-btn {
@@ -204,14 +239,12 @@ export default {
   color: #fff;
 }
 
-
 .nv-btn {
   background-color: var(--fs-primary-color);
   border: 1px solid #E0E0E0;
   box-shadow: 0 0 2px #0000004a;
   margin-left: 5px;
 }
-
 
 .notif-btn {
   background-color: var(--fs-save-color);
@@ -225,16 +258,6 @@ export default {
   font-size: 20px;
 }
 
-
-/*.icon-header {
-    font-size: 40px;
-}*/
-
-/*.logout-icon {
-    color: rgb(244, 67, 54);
-    caret-color: rgb(244, 67, 54)
-}*/
-
 .logout-icon {
   color: white;
 }
@@ -243,31 +266,11 @@ export default {
   font-size: 25px;
 }
 
-#menu {
-  margin-top: 25px;
-}
-
-#menu>ul>li {
-  padding: 15px 5px 15px 10px;
-  border-bottom: 1.5px solid #4e5159;
-  box-sizing: border-box;
-  transition: ease-in-out 0.3s;
-  list-style-type: none;
-  margin: 0;
-  cursor: pointer;
-  justify-content: space-between;
-  align-items: center;
-  display: flex;
-}
-
 #main {
   width: calc(100% - 88px);
   margin-top: 50px;
   margin-left: 88px;
   padding: 10px 16px 16px 16px;
-  -moz-transition: margin-left 0.5s;
-  -o-transition: margin-left 0.5s;
-  -webkit-transition: margin-left 0.5s;
   transition: margin-left 0.5s;
   overflow: auto;
   overflow-x: hidden;
@@ -278,78 +281,11 @@ export default {
   width: calc(100% - 70px) !important;
 }
 
-#menu>ul>li:hover .menu-title {
-  -moz-transition: padding-left 0.3s;
-  -o-transition: padding-left 0.3s;
-  -webkit-transition: padding-left 0.43s;
-  transition: padding-left 0.3s;
-  padding-left: 10px;
-}
-
-#menu>ul>li:hover,
-.sub-els>li:hover {
-  color: #2399e5 !important;
-}
-
-.menu-title span {
-  margin-left: 5px;
-}
-
-#menu>ul>li,
-.sub-els>li {
-  color: white;
-}
-
-#menu>ul>li.active,
-.sub-els>li.active {
-  color: #2399e5 !important;
-}
-
-.sub-els li {
-  padding: 7px 0px 7px 10px;
-  box-sizing: border-box;
-  transition: ease-in-out 0.3s;
-  list-style-type: none;
-  cursor: pointer;
-}
-
-#menu>ul>li:hover .menu-title,
-.sub-els>li:hover .menu-title {
-  -moz-transition: padding-left 0.3s;
-  -o-transition: padding-left 0.3s;
-  -webkit-transition: padding-left 0.43s;
-  transition: padding-left 0.3s;
-  padding-left: 10px;
-}
-
-.sub-els span {
-  font-size: 15px;
-}
-
-.sub-els {
-  padding-left: 2px;
-  background-color: #2e3035;
-  animation: fadeInOut 0.5s;
-  transition: opacity 0.5s ease-in-out;
-}
-
-
 #main::-webkit-scrollbar {
   width: 10px;
 }
-
 #main::-webkit-scrollbar-thumb {
   background: #c4cfd8 !important;
   border-radius: 50px !important;
 }
-
-@keyframes fadeInOut {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-</style>@/services/business/RightsService
+</style>
