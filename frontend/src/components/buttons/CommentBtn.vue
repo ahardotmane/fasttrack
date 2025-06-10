@@ -1,5 +1,5 @@
 <template >
-    <v-btn class="commentButton fz-16" :class="{'has-comment':hasComment,'has-no-comment':!hasComment}">
+    <v-btn class="commentButton fz-16 mb-2" :class="{'has-comment':hasComment,'has-no-comment':!hasComment}">
         <span>{{text}}</span>
     </v-btn>
 </template>

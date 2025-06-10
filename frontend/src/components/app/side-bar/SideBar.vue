@@ -14,8 +14,8 @@
           <large-logo />
         </div>
         <div class="side-bar-links-container">
-            <template v-for="(link, key) in menu" :key="`tsd${key}`" >
-                <div v-if="showRole(link)">
+            <template v-for="(link, key) in menu" :key="`tsd${key}`">
+                <div v-if="showRole(link)" @click="$emit('item-clicked')">
                   <ParentSideBarLink :validate="showRole" v-if="link?.children?.length > 0" :link="link" :active="isRouteActive(link.children)" />
                   <SimpleSideBarLink v-else :link="link" />
                 </div>

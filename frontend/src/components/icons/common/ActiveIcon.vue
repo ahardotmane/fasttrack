@@ -1,5 +1,5 @@
 <template>
-    <i class="fa fa-check-circle colored"></i>
+    <i class="mdi mdi-check-circle colored"></i>
 </template>
 
 <style scoped>

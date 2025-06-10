@@ -40,7 +40,7 @@
             </td>
             <td>
               <ActiveBtn
-                :class="role.active ? 'fa-check-circle' : 'fa-times-circle'"
+                :class="role.active ? 'mdi-check-circle' : 'mdi-close'"
                 :isActive="role.active"
                 @update:activate="desactivateActivate(index)"
               />
