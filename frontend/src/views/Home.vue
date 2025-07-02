@@ -5,6 +5,10 @@
 <template>
     <div>
         <home-header />
+        <offers />
+        <customer-reviews />
+        <why-component />
+        <blogs-list />
         <router-view></router-view>
         <footer-component />
     </div>

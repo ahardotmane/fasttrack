@@ -80,7 +80,17 @@ const router = baseUrl => {
       {
         path: '/',
         name: 'Home',
-        component: Home
+        component: Home,
+        children:[
+          // {
+          //   path: '/',
+          //   name: 'airport-meet',
+          //   // component: Home,
+          //   children:[
+          //   ]
+          // },
+          
+        ]
       },
       {
         path: '/login',

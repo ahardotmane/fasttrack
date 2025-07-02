@@ -1,0 +1,16 @@
+package com.fasttrack.repositories;
+
+import com.fasttrack.entites.auth.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UserRepository extends JpaRepository<User,Long> {
+    @Query(" SELECT u FROM User u WHERE u.username=:username ")
+    User findByUsername(@Param("username") String username);
+
+    @Query(" SELECT u FROM User u WHERE u.email=:emailOrUsername OR u.username=:emailOrUsername ")
+    User findByEmailOrUsername(@Param("emailOrUsername") String emailOrUsername);
+}
