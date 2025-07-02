@@ -71,7 +71,7 @@
                         <td>
                             <div class="icons-wrapper">
                                 <ActiveBtn
-                                    :class="booking.active ? 'fa-check-circle' : 'fa-times-circle'"
+                                    :class="booking.active ? 'mdi-check-circle' : 'mdi-close'"
                                     :isActive="booking.active"
                                     @update:activate="desactivateActivate(index)"
                                 />

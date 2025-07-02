@@ -9,7 +9,6 @@ import Base from '@/views/Base.vue';
 import { useTitle } from "@/stores/title";
 import { useLoaderOverlay } from "@/stores/overlay";
 import { useAuth } from '@/stores/auth';
-import TestVe from '@/views/internal/test/TestVe.vue';
 import Review from '@/views/internal/review/Review.vue';
 import User from '@/views/internal/users/User.vue';
 import Role from '@/views/internal/roles/Role.vue';

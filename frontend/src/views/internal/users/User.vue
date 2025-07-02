@@ -253,7 +253,7 @@ export default {
             </td>
             <td>
               <ActiveBtn
-                :class="user.active ? 'fa-check-circle' : 'fa-times-circle'"
+                :class="user.active ? 'mdi-check-circle' : 'mdi-close'"
                 :isActive="user.active"
                 @update:activate="desactivateActivate(index)"
               />
