@@ -224,7 +224,7 @@ export default {
 }
 
 .content-wrapper {
-  @apply w-[90%] max-w-[1200px] py-10;
+  @apply w-[91%] max-w-[1250px] py-10;
 }
 
 .header-text {
@@ -280,7 +280,7 @@ export default {
 }
 
 .passenger-btn {
-  @apply text-gray-600 text-left flex items-center border border-gray-300 p-2 bg-white w-full h-12 rounded-none;
+  @apply text-gray-600 text-left flex items-center border border-gray-300 p-2 bg-white w-[full] h-12 rounded-none;
 }
 
 .passenger-btn i {

@@ -31,7 +31,6 @@
       @mouseleave="endDrag"
     >
       <!-- @wheel="onWheel" -->
-
       <div
         class="carousel-track"
         :style="{

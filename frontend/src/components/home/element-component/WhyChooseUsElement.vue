@@ -9,6 +9,7 @@
         </div>
         <div class="reason-description">{{ reason.description }}</div>
     </div>
+    
 </template>
 
 <script setup>

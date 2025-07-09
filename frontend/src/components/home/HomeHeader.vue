@@ -1,8 +1,7 @@
 <template>
-  <HeaderComponent class="home-header d-flex">
+  <HeaderComponent class="  home-header d-flex -mt-20">
     
   </HeaderComponent>
-  <top-image />
 </template>
 <style>
 header.home-header {
@@ -25,7 +24,6 @@ header.home-header {
   max-width: 800px;
   width: 90%;
   min-width: 300px;
-  padding: 20px 0;
   text-align: center;
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
     Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
@@ -39,13 +37,11 @@ span.primary {
   width: 88%;
   min-width: 300px;
   color: #2a2a2a;
-  padding: 20px 0;
 }
 .home-header-btns {
   width: fit-content;
   display: flex;
   gap: 11px;
-  padding: 20px;
   margin: auto;
 }
 .home-btn {

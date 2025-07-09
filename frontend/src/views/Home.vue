@@ -5,6 +5,7 @@
 <template>
     <div>
         <home-header />
+        <top-image />
         <offers />
         <customer-reviews />
         <why-component />
@@ -13,6 +14,7 @@
         <footer-component />
     </div>
 </template>
+
 <style scoped>
     .home-title {
         font-size: 30px;
