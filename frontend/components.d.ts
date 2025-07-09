@@ -84,6 +84,7 @@ declare module 'vue' {
     PageDark: typeof import('./src/components/app/templates/PageDark.vue')['default']
     PaginationComponent: typeof import('./src/components/app/table/PaginationComponent.vue')['default']
     ParentSideBarLink: typeof import('./src/components/app/side-bar/ParentSideBarLink.vue')['default']
+    Password: typeof import('primevue/password')['default']
     PhoneInput: typeof import('./src/components/inputs/PhoneInput.vue')['default']
     PlusIcon: typeof import('./src/components/icons/common/PlusIcon.vue')['default']
     PopularPlaces: typeof import('./src/components/home/services-details/common/PopularPlaces.vue')['default']
