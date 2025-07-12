@@ -33,7 +33,7 @@
           <Editor v-model="form.richContent" editorStyle="height:180px" class="mb-3" />
         </div>
         <div class="col-12 col-lg-4">
-            <Card style="overflow: hidden; margin-bottom: 1rem;">
+            <CustomCard style="overflow: hidden; margin-bottom: 1rem;">
                 <template #title><div class="fw-bold mb-2">{{ $t('BLOG.PUBLISH') }}</div></template>
                 <template #content>
                     <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
@@ -45,8 +45,8 @@
                         <Button icon="mdi mdi-pencil-outline" class="p-button-text p-0" @click="editVisibility" />
                     </div>
                 </template>
-            </Card>
-            <Card style="overflow: hidden; margin-bottom: 1rem;">
+            </CustomCard>
+            <CustomCard style="overflow: hidden; margin-bottom: 1rem;">
                 <template #title><div class="fw-bold mb-2">{{ $t('BLOG.TAG')}}</div></template>
                 <template #content>
                     <div>
@@ -55,14 +55,14 @@
                         </span>
                     </div>
                 </template>
-            </Card>
-            <Card>
+            </CustomCard>
+            <CustomCard>
                 <template #title><div class="fw-bold mb-2">{{ $t('BLOG.META') }}</div></template>
                 <template #content>
                     <InputText type="text" class="form-control mb-2" :placeholder="$t('BLOG.LABEL')" v-model="form.metaTitle" />
                     <Textarea class="form-control"  rows="5" cols="30"  :placeholder="$t('BLOG.DESCRIPTION')" v-model="form.metaDescription" />
                 </template>
-            </Card>
+            </CustomCard>
         </div>
       </div>
       <div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-3">
@@ -75,13 +75,14 @@
 
 <script>
 import FileUpload from 'primevue/fileupload';
+import { default as CustomCard } from 'primevue/card';
 import Editor from 'primevue/editor';
 import Button from 'primevue/button';
 import Textarea from 'primevue/textarea';
 import {$t } from "@/plugins/i18n"
 
 export default {
-  components: { FileUpload, Editor, Button },
+  components: { FileUpload, Editor, Button, CustomCard },
   data() {
     return {
       form: {
