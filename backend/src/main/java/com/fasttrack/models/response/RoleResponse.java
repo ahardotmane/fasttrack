@@ -1,6 +1,7 @@
 package com.fasttrack.models.response;
 
-import com.fasttrack.entites.auth.Role;
+import com.fasttrack.entities.auth.Role;
+import lombok.Data;
 import lombok.Value;
 
 import java.io.Serializable;
@@ -9,11 +10,11 @@ import java.util.Set;
 /**
  * DTO for {@link Role}
  */
-@Value
+@Data
 public class RoleResponse implements Serializable {
-    Integer id;
-    String code;
-    String name;
-    Boolean active;
-    Set<PrivilegeResponse> privileges;
+    private Integer id;
+    private String code;
+    private String name;
+    private Boolean active;
+    private Set<PrivilegeResponse> privileges;
 }

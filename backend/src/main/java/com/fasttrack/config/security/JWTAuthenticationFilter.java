@@ -51,7 +51,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         auth.getAuthorities().forEach(a ->
                 roles.add(a.getAuthority())
         );
-        com.fasttrack.entites.auth.User account = this.userRepository.findByEmailOrUsername(foundUser.getUsername());
+        com.fasttrack.entities.auth.User account = this.userRepository.findByEmailOrUsername(foundUser.getUsername());
         if(account==null)
         {
             showErrorResponse(response,LOGIN_DETAILS_WRONG);

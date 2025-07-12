@@ -3,7 +3,7 @@ package com.fasttrack.services;
 
 
 
-import com.fasttrack.entites.auth.User;
+import com.fasttrack.entities.auth.User;
 import com.fasttrack.models.JWTAuthenticationSuccess;
 import jakarta.servlet.http.HttpServletRequest;
 

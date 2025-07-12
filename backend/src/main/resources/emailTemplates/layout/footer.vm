@@ -1,5 +1,12 @@
-<div class="mail-footer" style="background-color: transparent;">
-    &copy; $year Copyright FastTrack
-</div>
+<tr>
+    <td style="padding:20px 40px; background-color:#f4f4f4; text-align:center; font-size:12px; color:#888888;">
+        © $year . All rights reserved.
+    </td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
 </body>
 </html>

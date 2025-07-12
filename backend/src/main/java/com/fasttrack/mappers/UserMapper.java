@@ -1,10 +1,15 @@
 package com.fasttrack.mappers;
 
-import com.fasttrack.entites.auth.User;
+import com.fasttrack.entities.auth.User;
+import com.fasttrack.models.request.SignUpRequest;
+import com.fasttrack.models.request.UserRequest;
 import com.fasttrack.models.response.UserResponse;
 import org.mapstruct.*;
 
 @Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE, componentModel = MappingConstants.ComponentModel.SPRING)
 public interface UserMapper {
     UserResponse toResponse(User user);
+    User fromRequest(UserRequest request);
+    User fromRequest(SignUpRequest request);
+    User partialUpdate(UserRequest request,@MappingTarget User user);
 }

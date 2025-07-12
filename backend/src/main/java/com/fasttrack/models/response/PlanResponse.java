@@ -1,15 +1,16 @@
 package com.fasttrack.models.response;
 
+import lombok.Data;
 import lombok.Value;
 
 import java.io.Serializable;
 
 /**
- * DTO for {@link com.fasttrack.entites.plan.Plan}
+ * DTO for {@link com.fasttrack.entities.plan.Plan}
  */
-@Value
+@Data
 public class PlanResponse implements Serializable {
-    Integer id;
-    Float price;
-    String data;
+    private Integer id;
+    private Float price;
+    private String data;
 }

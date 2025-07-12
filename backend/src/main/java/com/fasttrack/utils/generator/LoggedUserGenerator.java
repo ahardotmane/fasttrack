@@ -1,7 +1,7 @@
 package com.fasttrack.utils.generator;
 
 
-import com.fasttrack.entites.auth.User;
+import com.fasttrack.entities.auth.User;
 import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.services.imp.LoggedUserServiceImp;
 import org.hibernate.Session;

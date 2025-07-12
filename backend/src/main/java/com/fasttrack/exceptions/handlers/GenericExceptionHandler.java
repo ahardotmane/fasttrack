@@ -21,9 +21,10 @@ public class GenericExceptionHandler {
     @ExceptionHandler(GenericApplicationException.class)
     public ResponseEntity<ErrorMessage> globalHandler(GenericApplicationException exception)
     {
+        String message = exception.getMessage()==null?"something.wrong":exception.getMessage();
         ErrorMessage errorMessage = ErrorMessage
                                         .builder()
-                .message(exception.getMessage()==null?localeService.getMessage("something.wrong"):exception.getMessage())
+                .message(localeService.getMessage(message))
                 .subMessages(exception.getMessages())
                 .code(exception.getCode())
                 .cause(exception.getCause()==null?null:exception.getCause().getMessage())
