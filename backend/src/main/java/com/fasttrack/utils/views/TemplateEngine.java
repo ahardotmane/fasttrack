@@ -1,8 +1,12 @@
 package com.fasttrack.utils.views;
 
+import com.fasttrack.utils.DateUtils;
+import jakarta.annotation.PostConstruct;
 import org.apache.commons.io.IOUtils;
 import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.VelocityEngine;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,11 +14,17 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
+@Component
 public class TemplateEngine {
     private static final String EMAIL_TEMPLATES_PREFIX = "emailTemplates";
-    private static TemplateEngine instance = new TemplateEngine();
     private static VelocityEngine engine;
-    private TemplateEngine() {
+
+    @Value("${logo.url}")
+    private String logo;
+
+
+    @PostConstruct
+    public void setEngine() {
         engine = new VelocityEngine();
         engine.setProperty("resource.loader", "class");
         engine.setProperty("class.resource.loader.class", "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
@@ -30,17 +40,14 @@ public class TemplateEngine {
         return EMAIL_TEMPLATES_PREFIX;
     }
 
-    public static TemplateEngine getEngine() {
-        return instance;
-    }
-
     public String renderFile(String fileName,Map<String,Object> parameters) throws IOException {
         ClassLoader classloader = Thread.currentThread().getContextClassLoader();
-        InputStream is = classloader.getResourceAsStream(fileName);
+        InputStream is = classloader.getResourceAsStream("emailTemplates/"+fileName);
         return render(IOUtils.toString(is, StandardCharsets.UTF_8),parameters);
     }
 
     public String render(String templateContent, Map<String, Object> parameters) {
+        appendGlobalParams(parameters);
         VelocityContext context = new VelocityContext(parameters);
         StringWriter writer = new StringWriter();
         try {
@@ -50,5 +57,10 @@ public class TemplateEngine {
             e.printStackTrace();
             return null;
         }
+    }
+
+    private void appendGlobalParams(Map<String,Object> parameters){
+        parameters.put("logo",logo);
+        parameters.put("year", DateUtils.getCurrentYear());
     }
 }

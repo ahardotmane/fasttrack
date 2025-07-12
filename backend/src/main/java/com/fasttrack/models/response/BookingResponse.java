@@ -2,32 +2,35 @@ package com.fasttrack.models.response;
 
 import com.fasttrack.utils.enumeration.BookingStatus;
 import com.fasttrack.utils.enumeration.ServiceType;
+import lombok.Data;
 import lombok.Value;
 
 import java.io.Serializable;
 import java.util.List;
 
 /**
- * DTO for {@link com.fasttrack.entites.booking.Booking}
+ * DTO for {@link com.fasttrack.entities.booking.Booking}
  */
-@Value
+@Data
 public class BookingResponse implements Serializable {
-    Integer id;
-    String airport;
-    ServiceType type;
-    Integer luggageNumber;
-    Boolean luggageAssistance;
-    List<List<String>> flightTickets;
-    Boolean hasPet;
-    BookingStatus status;
-    String note;
-    String driverNote;
-    String firstname;
-    String lastname;
-    String email;
-    PhoneNumberResponse phone;
-    PrimaryPassengerResponse primaryPassenger;
-    List<PassengerResponse> passengers;
-    UserResponse creator;
-    Boolean active;
+    private String id;
+    private String airport;
+    private ServiceType type;
+    private Integer luggageNumber;
+    private Boolean luggageAssistance;
+    private List<String> flightTickets;
+    private Boolean hasPet;
+    private BookingStatus status;
+    private String statusLabel;
+    private String note;
+    private String driverNote;
+    private String firstname;
+    private String lastname;
+    private String email;
+    private PhoneNumberResponse phone;
+    private PrimaryPassengerResponse primaryPassenger;
+    private List<PassengerResponse> passengers;
+    private UserResponse creator;
+    private RateResponse rate;
+    private Boolean active;
 }

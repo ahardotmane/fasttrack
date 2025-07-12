@@ -13,7 +13,11 @@ public class LocaleService {
     private final MessageSource messageSource;
 
     public String getMessage(String property) {
-        return messageSource.getMessage(property,null,LocaleContextHolder.getLocale());
+        try{
+            return messageSource.getMessage(property,null,LocaleContextHolder.getLocale());
+        }catch (Throwable e){
+            return property;
+        }
     }
 
     @PostConstruct

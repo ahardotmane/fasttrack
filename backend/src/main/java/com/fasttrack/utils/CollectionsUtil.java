@@ -19,6 +19,14 @@ public class CollectionsUtil {
                 .filter(e->!desired.contains(e))
                 .collect(Collectors.toList());
     }
+
+    public static boolean hasSameSize(Collection<?> collection1,Collection<?> collection2){
+        return getSize(collection1).equals(getSize(collection2));
+    }
+
+    public static Integer getSize(Collection<?> collection){
+        return collection==null?0:collection.size();
+    }
     
     public static <T> Set<T> setOf(T ...args)
     {

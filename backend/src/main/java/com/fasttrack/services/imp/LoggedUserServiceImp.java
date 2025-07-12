@@ -4,7 +4,7 @@ package com.fasttrack.services.imp;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.fasttrack.config.security.SecurityParameters;
-import com.fasttrack.entites.auth.User;
+import com.fasttrack.entities.auth.User;
 import com.fasttrack.exceptions.AuthenticationFailedException;
 import com.fasttrack.models.JWTAuthenticationSuccess;
 import com.fasttrack.repositories.UserRepository;
