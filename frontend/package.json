@@ -25,10 +25,8 @@
     "pinia-plugin-persistedstate": "^4.0.2",
     "primeicons": "^7.0.0",
     "primevue": "^4.0.7",
-<<<<<<< HEAD
+
     "quill": "^2.0.3",
-=======
->>>>>>> d706ecdb4c37b3acb72c430b5785d84098437d47
     "sweetalert2": "^10.16.9",
     "vite-plugin-single-spa": "^0.7.0",
     "vue": "^3.3.11",
@@ -59,10 +57,7 @@
     "postcss": "^8.5.3",
     "prettier": "^3.0.3",
     "sass": "^1.69.7",
-<<<<<<< HEAD
-=======
     "tailwindcss": "^3.4.17",
->>>>>>> d706ecdb4c37b3acb72c430b5785d84098437d47
     "typescript": "~5.3.0",
     "unplugin-vue-components": "^0.27.4",
     "vite": "^5.0.10",
