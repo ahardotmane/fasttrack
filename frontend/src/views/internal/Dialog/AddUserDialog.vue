@@ -15,15 +15,19 @@
                 <label for="email" class="block font-bold mb-3">{{$t('USER.EMAIL')}}<span class="text-red">*</span></label>
                 <InputText id="email"  type="email" v-model.trim="userForm.email" required autofocus :invalid="submitted && !userForm.email" fluid />
                 <small v-if="submitted && !userForm.email" class="text-red">{{$t('REQUIRED.EMAIL')}}</small>
+                <br /><small v-if="submitted && !isValidEmail(userForm.email)" class="text-red">{{$t('REQUIRED.EMAIL_FORMAT')}}</small>
             </div>
             <div>
                 <label for="phone" class="block font-bold mb-3">{{$t('USER.PHONE')}}<span class="text-red">*</span></label>
+                <!--
                 <PhoneInput id="phone"  type="telephone" v-model.trim="userForm.phone" required autofocus :invalid="submitted && !userForm.phone" fluid />
+                -->
+                <InputMask id="phone" v-model.trim="userForm.phone" required mask="(999) 999-9999" placeholder="(999) 999-9999" :invalid="submitted && !userForm.phone" fluid />
                 <small v-if="submitted && !userForm.phone" class="text-red">{{$t('REQUIRED.PHONE')}}</small>
             </div>
             <div>
                 <label for="roles" class="block font-bold mb-3">{{$t('USER.ROLE')}}<span class="text-red">*</span></label>
-                <MultiSelect id="roles" v-model="userForm.roles" :options="roles" optionLabel="name" fluid></MultiSelect>
+                <MultiSelect id="roles" v-model="userForm.roles" :options="roles" optionLabel="name" :invalid="submitted && !userForm.roles?.length" fluid></MultiSelect>
                 <small v-if="submitted && !userForm.roles?.length" class="text-red">{{$t('REQUIRED.ROLE')}}</small>
             </div>
             <div>
@@ -33,7 +37,7 @@
             </div>
             <div class="d-flex flex-aligned gap-2 mt-2">
                 <label for="active" class="block font-bold mb-3">{{$t('USER.ACTIVE')}}</label>
-                <ToggleSwitch v-model="userForm.active" id="active"/>
+                <ToggleSwitch v-model="userForm.active" id="active" :invalid="submitted && userForm.active === null"/>
             </div>
         </div>
 
@@ -57,17 +61,41 @@ export default {
             showDialog: false,
             submitted: false,
             idEdit:null,
-            userForm:{}
+            userForm: {
+                firstname: '',
+                lastname: '',
+                email: '',
+                phone: '',
+                password: '',
+                roles: [],
+                active: false
+            }
         }
     },
     methods:{
+        isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        },
         save(){
             this.submitted = true;
+
+            const isValid =
+                this.userForm.firstname &&
+                this.userForm.lastname &&
+                this.userForm.email &&
+                this.userForm.phone &&
+                this.userForm.password &&
+                this.userForm.roles?.length;
+            const isEmailValid = isValidEmail(this.userForm.email);
+            if (!isValid || !isEmailValid) {
+                return; 
+            }
+
             if(this.idEdit){
                 this.$emit("update",{data:this.userForm,id:this.idEdit});
             }
-            else
-            this.$emit("add",this.userForm);
+            else this.$emit("add",this.userForm);
         },
         hide(){
             this.afterHide();

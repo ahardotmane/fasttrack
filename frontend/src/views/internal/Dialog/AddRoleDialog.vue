@@ -42,17 +42,22 @@ export default {
             showDialog: false,
             submitted: false,
             idEdit:null,
-            roleForm:{}
+            roleForm:{
+                code:'',
+                name:'',
+                access:[]
+            }
         }
     },
     methods:{
         save(){
             this.submitted = true;
+            const isValid = this.roleForm.code && this.roleForm.name && this.roleForm.access?.length;
+            if(!isValid) return;
             if(this.idEdit){
                 this.$emit("update",{data:this.roleForm,id:this.idEdit});
             }
-            else
-            this.$emit("add",this.roleForm);
+            else this.$emit("add",this.roleForm);
         },
         hide(){
             this.afterHide();

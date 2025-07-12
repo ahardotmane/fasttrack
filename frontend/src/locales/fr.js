@@ -141,7 +141,13 @@ export default {
     EMAIL: 'L\'email est obligatoire',
     PASSWORD: 'Le mot de passe est obligatoire',
     LABEL: 'Le Libellé est obligatoire',
-    CODE: 'Le code est obligatoire'
+    CODE: 'Le code est obligatoire',
+    ADDRESS: 'L\'adrresse est obligatoire',
+    ACCES:'Les permissions sont obligatoires',
+    VALUE: 'La valeur est obligatoire',
+    TYPE: 'Le type est obligatoire',
+    EMAIL_FORMAT: 'Email erroné!',
+    INVALID_CODE: 'Le libellé doit contenir un mot seulement'
   },
   BOOKING: {
     TITLE: 'Réservation',
@@ -186,10 +192,38 @@ export default {
   },
   SETTINGS: {
     TITLE: 'Paramètres',
+    ADD: 'Ajouter un nouveau paramétre',
     DETAIL: 'Détail du paramètre',
     MODIFICATION: 'Modifier un paramètre',
     LABEL: 'Libellé',
     TYPE: 'Type',
-    VALUE: 'Valeur'
+    VALUE: 'Valeur',
+    EMAIL: 'Email',
+    TEXT: 'Texte',
+    TELEPHONE: 'Numéro de Téléphone',
+    DATE: 'Date',
+    NUMBER: 'Nombre',
+    ADDRESS: 'Addresse',
+    SUCCES: 'Les informations de contact sont mis à jour avec succés'
+  },
+  BLOG:{
+    TITLE: "Articles",
+    ADD: 'Ajouter un Nouveau Article',
+    MODIFICATION: 'Modifier Article',
+    IMAGE: 'Miniature',
+    UPLOAD_IMAGE: 'Charger une miniature',
+    LABEL: 'Titre',
+    DESCRIPTION: 'Déscription',
+    CONTENT: 'Contenu',
+    COMMENTS: 'Commentaires',
+    DATE: 'Date Crèation',
+    NUMBER_COMMENTS: 'Nombre de Commentaires',
+    DETAIL: "Détail",
+    TAG: "Tags",
+    IMAGE_UPLOAD_MESSAGE: "Selectionner ou glisser une miniature",
+    META: "Metadonnées",
+    PUBLISH: "Publication",
+    STATUS: "Statut",
+    VISIBILITY:"Visibilité",
   }
 }

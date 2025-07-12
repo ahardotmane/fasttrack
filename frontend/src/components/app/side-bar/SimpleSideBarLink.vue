@@ -10,3 +10,11 @@
         </el-tooltip>
     </router-link>
 </template>
+
+<style lang="css">
+@media (max-width: 768px) {
+    .side-bar-link{
+        width: 90% !important;
+    }
+}
+</style>

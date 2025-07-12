@@ -101,11 +101,21 @@
         transition: opacity .6s ease-in, opacity .6s ease-in, rotate .5s ease;
         transition-delay: .2s;
     }
+
     .closed .side-bar-title, .closed .side-bar-link-parent-left-btn {
         opacity: 0;
         transition: opacity .15s ease-out;
         transition-delay: 0s;
     }
+
+    @media (max-width: 768px) {
+        .closed .side-bar-title, .closed .side-bar-link-parent-left-btn {
+            opacity: 1;
+            transition: opacity .15s ease-out;
+            transition-delay: 0s;
+        }
+    }
+
     .closed .side-bar-link-parent-element, .closed .side-bar-link, .closed a.side-bar-link {
         width: 64.5px;
     }
