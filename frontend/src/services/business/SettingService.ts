@@ -1,12 +1,13 @@
 import { ContextService } from '@/services/ContextService'
 import type HttpCallback from '@/utils/HttpCallback'
+import settings from './demoData/settings.json'
 
 export default class SettingService extends ContextService {
   constructor(app: any) {
     super(app)
   }
 
-  public getRoles(){
+  public getSetting(){
     try {
       const data = settings;
       return data;

@@ -141,7 +141,13 @@ export default {
     EMAIL: 'Email is required',
     PASSWORD: 'Password is required',
     LABEL: 'Label is required',
-    CODE: 'Code is required'
+    CODE: 'Code is required',
+    ADRRESS: 'Address is required',
+    VALUE: 'Value is required',
+    TYPE: 'Type is required',
+    ACCES: 'Role persmissions are required',
+    EMAIL_FORMAT: 'Invalid email!',
+    INVALID_CODE: 'The Label must contains only one word'
   },
   BOOKING: {
     TITLE: 'Bookings',
@@ -187,9 +193,36 @@ export default {
   SETTINGS: {
     TITLE: 'Settings',
     DETAIL: 'Details of parameter',
+    ADD: 'Add new parameter',
     MODIFICATION: 'Change a parameter',
     LABEL: 'Label',
     TYPE: 'Type',
-    VALUE: 'Value'
+    VALUE: 'Value',
+    EMAIL: 'Email',
+    TELEPHONE: 'Phone Number',
+    TEXT: 'Text',
+    DATE: 'Date',
+    NUMBER: 'Number',
+    ADDRESS: 'Addresse',
+    SUCCES: 'The element information has been successfully added'
+  },
+  BLOG:{
+    TITLE: "BLOGS",
+    ADD: 'Add New Blog',
+    MODIFICATION: 'Edit Blog',
+    IMAGE: 'Miniature',
+    LABEL: 'Title',
+    DESCRIPTION: 'Description',
+    CONTENT: 'Content',
+    COMMENTS: 'Comments',
+    DATE: 'Created At',
+    NUMBER_COMMENTS: 'Number of Comments',
+    DETAIL: "Detail",
+    TAG: "Tags",
+    IMAGE_UPLOAD_MESSAGE: "Drop or select a cover image",
+    META: "Metadata",
+    PUBLISH: "Publish",
+    STATUS: "Status",
+    VISIBILITY:"Visibility",
   }
 }

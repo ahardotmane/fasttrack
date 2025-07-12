@@ -10,6 +10,7 @@ export default class RightsService extends ContextService{
     }
 
     async getRights(callback:HttpCallback){
+        callback.beforeSend();
         this.getApp().blockScreen();
         await this.axios.get(RIGHTS_PATH+'/me')
         .then(response => {

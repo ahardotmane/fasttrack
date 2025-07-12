@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { provide, ref, onMounted, onBeforeUnmount, computed } from 'vue'
+import { provide, ref, onMounted, onBeforeUnmount } from 'vue'
 import SessionService from "@/services/common/SessionService";
 import SideBar from "@/components/app/side-bar/SideBar.vue";
 import NotificationsContent from '@/components/common/NotificationsContent.vue';
@@ -89,7 +89,7 @@ provide('scrollBottom', scrollBottomEmitter);
           class="icon-header menu-icon"
           v-if="isMobile"
           @click="toggleMobileMenu"
-        >mdi-menu</v-icon>
+        >mdi-menu-close</v-icon>
         <span class="ml-4 title">{{ titlePage }}</span>
       </div>
       <div class="post-header d-flex gap-15">
@@ -174,30 +174,31 @@ export default {
 </script>
 
 <style scoped>
-.menu-icon {
-  cursor: pointer;
-  margin-right: 10px;
-}
-
 @media (max-width: 768px) {
-  side-bar {
-    position: fixed;
-    z-index: 200;
-    background-color: #2e3035;
-    height: 100vh;
-    left: 0;
-    top: 0;
-    width: 220px;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
-  }
 
+  .menu-icon {
+    cursor: pointer;
+    margin-left: 0.5rem !important;
+  }
+  
   .ct-header {
     left: 0 !important;
   }
 
   #main {
     margin-left: 0 !important;
+    width: 100vw !important;
+    margin-top: 50px;
+    padding: 10px 16px 16px 16px;
+    transition: margin-left 0.5s;
+    overflow: auto;
+    overflow-x: hidden;
+  }
+
+  .hovered {
+    position: fixed;
     width: 100% !important;
+    transition: ease-in-out 0.1s;
   }
 }
 
@@ -266,24 +267,26 @@ export default {
   font-size: 25px;
 }
 
-#main {
-  width: calc(100% - 88px);
-  margin-top: 50px;
-  margin-left: 88px;
-  padding: 10px 16px 16px 16px;
-  transition: margin-left 0.5s;
-  overflow: auto;
-  overflow-x: hidden;
-}
-
-.closed #main {
-  margin-left: 70px;
-  width: calc(100% - 70px) !important;
+@media (width > 768px) {
+  #main {
+    width: calc(100% - 88px);
+    margin-top: 50px;
+    margin-left: 88px;
+    padding: 10px 16px 16px 16px;
+    transition: margin-left 0.5s;
+    overflow: auto;
+    overflow-x: hidden;
+  }
+  .closed #main {
+    margin-left: 70px;
+    width: calc(100% - 70px) !important;
+  }
 }
 
 #main::-webkit-scrollbar {
   width: 10px;
 }
+
 #main::-webkit-scrollbar-thumb {
   background: #c4cfd8 !important;
   border-radius: 50px !important;

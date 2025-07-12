@@ -6,33 +6,36 @@
                 <Tag :value="$t('BOOKING.AVAILABLE')+ ' ' + bookings.length" severity="secondary" class="custom-tag created"></Tag>
               </div>
               <div class="col-md-6">
-                  <IconField>
-                    <InputText v-model="filters.search" :placeholder="$t('BOOKING.SEARCH_PLACEHOLDER')" class="w-100" fluid size="small">
-                    </InputText>
-                    <InputIcon class="me-2">
-                        <i class="mdi mdi-airplane-search"></i>
-                    </InputIcon>
-                  </IconField>
+                  <FloatLabel variant="on">
+                    <IconField>
+                      <InputText v-model="filters.search" class="w-100" fluid size="small" />
+                      <InputIcon class="me-2">
+                          <i class="mdi mdi-airplane-search"></i>
+                      </InputIcon>
+                    </IconField>
+                    <label for="dd-research">{{$t('BOOKING.SEARCH_PLACEHOLDER')}}</label>
+                  </FloatLabel>
+                  
               </div>
             </div>
-            <div class="row">
+            <div class="row mt-2">
               <div class="col">
-                  <IftaLabel>
+                  <FloatLabel class="w-full md:w-56" variant="on">
                     <Select v-model="filters.serviceType" class="w-100" size="small" inputId="dd-service" showClear :options="serviceType" optionLabel="name"></Select>
                     <label for="dd-service">{{$t('BOOKING.SERVICE_TYPE')}}</label>
-                  </IftaLabel>
+                  </FloatLabel>
               </div>
               <div class="col">
-                  <IftaLabel>
+                  <FloatLabel class="w-full md:w-56" variant="on">
                     <Select v-model="filters.status" class="w-100" size="small" inputId="dd-status"  showClear :options="bookingStatus" optionLabel="name"></Select>
                     <label for="dd-status">{{ $t('GLOBAL.STATUS') }}</label>
-                  </IftaLabel>
+                  </FloatLabel>
               </div>
               <div class="col">
-                  <IftaLabel>
+                  <FloatLabel class="w-full md:w-56" variant="on">
                     <Select v-model="filters.active" class="w-100" size="small" inputId="dd-active" :options="active" optionLabel="name"></Select>
                     <label for="dd-active">{{ $t('GLOBAL.ACTIVE') }}</label>
-                  </IftaLabel>
+                  </FloatLabel>
               </div>
             </div>
         </div>
@@ -97,10 +100,10 @@
             :status="bookingStatus"
             @update="handleUpdateBooking"
         />
-        <ViewBookingDetails
-          ref="dialogRef">
-        </ViewBookingDetails>
       </div>
+      <ViewBookingDetails
+        ref="dialogRef">
+      </ViewBookingDetails>
 </template>
 
 <script>
@@ -200,7 +203,6 @@ export default {
             this.bookings[index].lastname = data.lastname;
             this.bookings[index].firstname = data.firstname;
             this.bookings[index].email = data.email;
-            this.bookings[index].phone = data.phone;
             this.bookings[index].serviceType = data.serviceType;
             this.bookings[index].status = data.status;
             this.bookings[index].active = data.active;
