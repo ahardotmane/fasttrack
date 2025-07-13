@@ -38,6 +38,6 @@ export default class AuthService extends ContextService{
             "email": "mohammedamine.ayache@wundermanthompson.com",
             "expiredAt": 1747611340054
         })
-        window.location.href = "/test"
+        window.location.href = "/dashboard"
     }
 }

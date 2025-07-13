@@ -5,22 +5,22 @@
       :style="{ background: `radial-gradient(circle, white, ${badgeColor})` }"
     />
     <h2 class="package-badge" :style="{ backgroundColor: badgeColor }">
-      {{ packageName }}
+      {{ displayPackageName }}
     </h2>
-    <h3 class="title">{{ title }}</h3>
-    <div class="subtitle" :style="{ color: subtitleColor }">{{ subtitle }}</div>
-    <p class="description">{{ description }}</p>
-    <v-btn class="read-more-btn">Read More</v-btn>
+    <h3 class="title">{{ displayTitle }}</h3>
+    <div class="subtitle" :style="{ color: subtitleColor }">{{ displaySubtitle }}</div>
+    <p class="description">{{ displayDescription }}</p>
+    <v-btn class="read-more-btn">{{ $t('FAST_TRACK.READ_MORE') }}</v-btn>
   </div>
 </template>
-  
-  <script>
+
+<script>
 export default {
-  name: 'Card',
+  name: 'CardHome',
   props: {
     packageName: {
       type: String,
-      default: 'Silver Package'
+      default: ''
     },
     badgeColor: {
       type: String,
@@ -28,11 +28,11 @@ export default {
     },
     title: {
       type: String,
-      default: 'VIP Meet & Greet'
+      default: ''
     },
     subtitle: {
       type: String,
-      default: 'Seamless assistance for all journeys 🔥'
+      default: ''
     },
     subtitleColor: {
       type: String,
@@ -40,16 +40,29 @@ export default {
     },
     description: {
       type: String,
-      default:
-        'Experience personalized airport assistance with our VIP Meet & Greet Service. Our professional team will warmly welcome you upon your arrival to the airport, help with luggage, assist through airport formalities, ensuring a smooth passage.'
+      default: ''
+    }
+  },
+  computed: {
+    displayPackageName() {
+      return this.packageName || this.$t('FAST_TRACK.SILVER_PACKAGE');
+    },
+    displayTitle() {
+      return this.title || this.$t('FAST_TRACK.VIP_MEET_GREET');
+    },
+    displaySubtitle() {
+      return this.subtitle || this.$t('FAST_TRACK.VIP_MEET_GREET_SUBTITLE');
+    },
+    displayDescription() {
+      return this.description || this.$t('FAST_TRACK.VIP_MEET_GREET_DESCRIPTION');
     }
   }
 }
 </script>
-  
-  <style scoped>
+
+<style scoped>
 .card-container {
-  @apply relative p-6 w-80 h-[28rem] flex flex-col bg-white border border-gray-200 rounded-md;
+  @apply relative p-6 w-80 h-[30rem] flex flex-col bg-white border border-gray-200 rounded-md;
 }
 
 .card-header {

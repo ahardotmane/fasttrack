@@ -1,0 +1,100 @@
+[
+    {
+        "author": "1 Imad",
+        "rating": 4,
+        "comment": "Great experience!",
+        "date": "2024-12-01",
+        "isHidden": false
+    },
+    {
+        "author": "3 Oualid",
+        "rating": 5,
+        "comment": "Loved it!",
+        "date": "2025-01-15",
+        "isHidden": false
+    },
+    {
+        "author": "1 Lamine",
+        "rating": null,
+        "comment": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis nunc eu congue hendrerit. Nunc vel sapien volutpat, cursus lectus et, ornare sem. Nullam vitae.",
+        "date": "2025-03-22",
+        "isHidden": true
+    },
+    {
+        "author": "2 Imad",
+        "rating": 4,
+        "comment": "Great experience!",
+        "date": "2024-12-01",
+        "isHidden": false
+    },
+    {
+        "author": "2 Oualid",
+        "rating": 5,
+        "comment": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis nunc eu congue hendrerit. Nunc vel sapien volutpat, cursus lectus et, ornare sem. Nullam vitae.",
+        "date": "2025-01-15",
+        "isHidden": false
+    },
+    {
+        "author": "2 Lamine",
+        "rating": null,
+        "comment": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis nunc eu congue hendrerit. Nunc vel sapien volutpat, cursus lectus et, ornare sem. Nullam vitae.",
+        "date": "2025-03-22",
+        "isHidden": true
+    },
+    {
+        "author": "3 Lamine",
+        "rating": null,
+        "comment": "No rating provided.",
+        "date": "2025-03-22",
+        "isHidden": true
+    },
+    {
+        "author": "3 Imad",
+        "rating": 4,
+        "comment": "Great experience!",
+        "date": "2024-12-01",
+        "isHidden": false
+    },
+    {
+        "author": "2 Oualid",
+        "rating": 5,
+        "comment": "Loved it!",
+        "date": "2025-01-15",
+        "isHidden": false
+    },
+    {
+        "author": "4 Lamine",
+        "rating": null,
+        "comment": "No rating provided.",
+        "date": "2025-03-22",
+        "isHidden": true
+    },
+    {
+        "author": "4 Imad",
+        "rating": 4,
+        "comment": "Great experience!",
+        "date": "2024-12-01",
+        "isHidden": false
+    },
+    {
+        "author": "1 Oualid",
+        "rating": 5,
+        "comment": "Loved it!",
+        "date": "2025-01-15",
+        "isHidden": false
+    },
+    {
+        "author": "0 Oualid",
+        "rating": 4,
+        "comment": "Loved it!",
+        "date": "2025-01-15",
+        "isHidden": false
+    },
+    {
+        "author": "5 Oualid",
+        "rating": 4,
+        "comment": "Loved it!",
+        "date": "2025-01-15",
+        "isHidden": false
+    }
+]

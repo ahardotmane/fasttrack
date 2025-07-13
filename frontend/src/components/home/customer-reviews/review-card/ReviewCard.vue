@@ -1,5 +1,5 @@
 <template>
-  <div class="relative group cursor-pointer h-[20rem] w-[60rem] bg-[#f1f2f6] rounded-2xl p-3 flex flex-col">
+  <div class="relative group cursor-pointer md:h-[20rem] md:w-[60rem] max-md:w-[90%] bg-[#f1f2f6] rounded-2xl p-3 flex flex-col">
     <div class="flex flex-row">
       <v-icon color="#4169E1">mdi-star</v-icon>
       <v-icon color="#4169E1">mdi-star</v-icon>

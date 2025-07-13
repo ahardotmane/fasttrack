@@ -3,11 +3,16 @@ import en from '@/locales/en'
 import fr from '@/locales/fr'
 
 const messages = {
-  en
+  en,
+  fr
 }
 
+const userLocale = navigator.language.startsWith('fr') ? 'fr' : 'en'
+
 const i18n = createI18n({
-  locale: 'en',
+  legacy: false,
+  locale: localStorage.getItem('selectedLanguage') || userLocale,
+  fallbackLocale: 'en',
   messages
 })
 

@@ -9,7 +9,9 @@ import Base from '@/views/Base.vue';
 import { useTitle } from "@/stores/title";
 import { useLoaderOverlay } from "@/stores/overlay";
 import { useAuth } from '@/stores/auth';
-import TestVe from '@/views/internal/test/TestVe.vue';
+import Review from '@/views/internal/review/Review.vue';
+import User from '@/views/internal/users/User.vue';
+import Role from '@/views/internal/roles/Role.vue';
 import Home from '@/views/Home.vue';
 import ServicesDetails from '@/views/ServicesDetails.vue';
 import CustomerQuestions from '@/views/CustomerQuestions.vue';
@@ -18,6 +20,8 @@ import SessionService from '@/services/common/SessionService';
 import Blogs from '@/views/Blogs.vue';
 import BlogDetails from '@/views/BlogDetails.vue';
 import {$t } from "@/plugins/i18n"
+import Booking from '@/views/internal/booking/Booking.vue';
+import Setting from '@/views/internal/settings/Setting.vue';
 
 
 const router = baseUrl => {
@@ -29,14 +33,50 @@ const router = baseUrl => {
         path: '/dashboard',
         name: 'base',
         component: Base,
-        meta: { requiresAuth: true },
+        meta: { requiresAuth: false },
         children: [
           {
-            path: '/test',
-            name:'test',
-            component: TestVe,
+            path: '/reviews',
+            name:$t('REVIEWS.NAME'),
+            component: Review,
             meta: {
-              title: $t ('sss'),
+              title: $t('REVIEWS.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/users',
+            name:$t('USER.TITLE'),
+            component: User,
+            meta: {
+              title: $t ('USER.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/roles',
+            name:$t('ROLE.TITLE'),
+            component: Role,
+            meta: {
+              title: $t ('ROLE.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/bookings',
+            name:$t('BOOKING.TITLE'),
+            component: Booking,
+            meta: {
+              title: $t ('BOOKING.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/settings',
+            name:$t('SETTINGS.TITLE'),
+            component: Setting,
+            meta: {
+              title: $t ('SETTINGS.TITLE'),
               roles: (roles)=>!roles.legal
             },
           }

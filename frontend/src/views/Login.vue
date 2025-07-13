@@ -9,23 +9,23 @@
       <form
         v-if="!isSignUp"
         @submit.prevent="login"
-        class="d-flex md:w-[50vw] md:rounded-r-[2rem] 2xl:rounded-r-[3rem] z-10 2xl:gap-15 flex-column login-form lg:text-sm 2xl:text-base"
+        class="d-flex md:w-[50vw] z-10 2xl:gap-15 flex-column login-form lg:text-sm 2xl:text-base"
       >
         <router-link to="/" class="text-center mt-auto">
           <large-logo class="mx-auto lg:scale-75 2xl:scale-125 w-fit" />
         </router-link>
 
-        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800 2xl:mt-2">Sign In</h2>
+        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800 2xl:mt-2">{{ $t('AUTH.SIGN_IN') }}</h2>
 
         <div class="field">
-          <label for="username" class="block mb-2 font-medium w-fit">Username</label>
+          <label for="username" class="block mb-2 font-medium w-fit">{{ $t('AUTH.EMAIL') }}</label>
           <InputText
             id="username"
             v-model="username"
             type="text"
             class="w-full padding-field"
             :class="{ 'border-red-500': errors.username }"
-            placeholder="Username"
+            :placeholder="$t('AUTH.USERNAME_PLACEHOLDER')"
             autofocus
             @focus="clearError('username')"
           />
@@ -33,24 +33,21 @@
         </div>
 
         <div class="field">
-          <label for="password" class="block mb-2 font-medium w-fit">Password</label>
-          <Password
+          <label for="password" class="block mb-2 font-medium w-fit">{{ $t('AUTH.PASSWORD') }}</label>
+          <InputText
             id="password"
             v-model="password"
-            promptLabel="Choose a password"
-            weakLabel="Too simple"
-            mediumLabel="Average complexity"
-            strongLabel="Complex password"
-            class="w-full"
-            inputClass="w-full padding-field"
+            type="password"
+            class="w-full padding-field"
             :class="{ 'border-red-500': errors.password }"
+            :placeholder="$t('AUTH.PASSWORD_PLACEHOLDER')"
             @focus="clearError('password')"
           />
           <span v-if="errors.password" class="text-red-500 text-sm">{{ errors.password }}</span>
         </div>
 
         <Button
-          label="Sign In"
+          :label="$t('AUTH.SIGN_IN')"
           type="submit"
           class="w-full mt-2 mb-2 p-button-primary"
           :disabled="hasErrors"
@@ -61,17 +58,17 @@
           target="_blank"
           href="https://customan.2sales.eu/forgetPassword"
         >
-          Forgot Password?
+          {{ $t('AUTH.FORGOT_PASSWORD') }}
         </a>
 
         <div class="text-center mt-4 mb-auto">
-          <span class="text-gray-600">Don't have an account? </span>
+          <span class="text-gray-600">{{ $t('AUTH.DONT_HAVE_ACCOUNT') }} </span>
           <button
             type="button"
             @click="toggleForm"
             class="text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200"
           >
-            Sign Up
+            {{ $t('AUTH.SIGN_UP') }}
           </button>
         </div>
       </form>
@@ -80,25 +77,25 @@
       <form
         v-if="isSignUp"
         @submit.prevent="signup"
-        class="d-flex md:w-[50vw] max-md:ml-[-100%] md:rounded-l-[2rem] 2xl:rounded-l-[3rem] z-10 flex-column login-form signup-form lg:text-sm 2xl:text-base"
+        class="d-flex md:w-[50vw] max-md:ml-[-100%]  z-10 flex-column login-form signup-form lg:text-sm 2xl:text-base"
       >
         <router-link to="/" class="text-center mt-auto">
           <large-logo class="mx-auto lg:scale-75 2xl:scale-125 w-fit" />
         </router-link>
 
-        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800 2xl:mt-2">Sign Up</h2>
+        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800 2xl:mt-2">{{ $t('AUTH.SIGN_UP') }}</h2>
 
         <div class="field">
           <div class="flex flex-row gap-4">
             <div class="flex-1">
-              <label for="firstName" class="block 2xl:mb-2 font-medium w-fit">First Name</label>
+              <label for="firstName" class="block 2xl:mb-2 font-medium w-fit">{{ $t('AUTH.FIRST_NAME') }}</label>
               <InputText
                 id="firstName"
                 v-model="firstName"
                 type="text"
                 class="w-full padding-field"
                 :class="{ 'border-red-500': errors.firstName }"
-                placeholder="First Name"
+                :placeholder="$t('AUTH.FIRST_NAME_PLACEHOLDER')"
                 @focus="clearError('firstName')"
               />
               <span v-if="errors.firstName" class="text-red-500 text-sm">{{
@@ -106,14 +103,14 @@
               }}</span>
             </div>
             <div class="flex-1">
-              <label for="lastName" class="block 2xl:mb-2 font-medium w-fit">Last Name</label>
+              <label for="lastName" class="block 2xl:mb-2 font-medium w-fit">{{ $t('AUTH.LAST_NAME') }}</label>
               <InputText
                 id="lastName"
                 v-model="lastName"
                 type="text"
                 class="w-full padding-field"
                 :class="{ 'border-red-500': errors.lastName }"
-                placeholder="Last Name"
+                :placeholder="$t('AUTH.LAST_NAME_PLACEHOLDER')"
                 @focus="clearError('lastName')"
               />
               <span v-if="errors.lastName" class="text-red-500 text-sm">{{ errors.lastName }}</span>
@@ -122,44 +119,28 @@
         </div>
 
         <div class="field">
-          <label for="email" class="block 2xl:mb-2 font-medium w-fit">Email</label>
+          <label for="email" class="block 2xl:mb-2 font-medium w-fit">{{ $t('AUTH.EMAIL') }}</label>
           <InputText
             id="email"
             v-model="email"
             type="email"
             class="w-full padding-field"
             :class="{ 'border-red-500': errors.email }"
-            placeholder="Email"
+            :placeholder="$t('AUTH.EMAIL_PLACEHOLDER')"
             @focus="clearError('email')"
           />
           <span v-if="errors.email" class="text-red-500 text-sm">{{ errors.email }}</span>
         </div>
 
         <div class="field">
-          <label for="signupUsername" class="block 2xl:mb-2 font-medium w-fit">Username</label>
-          <InputText
-            id="signupUsername"
-            v-model="signupUsername"
-            type="text"
-            class="w-full padding-field"
-            :class="{ 'border-red-500': errors.signupUsername }"
-            placeholder="Username"
-            @focus="clearError('signupUsername')"
-          />
-          <span v-if="errors.signupUsername" class="text-red-500 text-sm">{{
-            errors.signupUsername
-          }}</span>
-        </div>
-
-        <div class="field">
-          <label for="signupPassword" class="block 2xl:mb-2 font-medium w-fit">Password</label>
+          <label for="signupPassword" class="block 2xl:mb-2 font-medium w-fit">{{ $t('AUTH.PASSWORD') }}</label>
           <Password
             id="signupPassword"
             v-model="signupPassword"
-            promptLabel="Choose a password"
-            weakLabel="Too simple"
-            mediumLabel="Average complexity"
-            strongLabel="Complex password"
+            :promptLabel="$t('AUTH.PASSWORD_STRENGTH.PROMPT')"
+            :weakLabel="$t('AUTH.PASSWORD_STRENGTH.WEAK')"
+            :mediumLabel="$t('AUTH.PASSWORD_STRENGTH.MEDIUM')"
+            :strongLabel="$t('AUTH.PASSWORD_STRENGTH.STRONG')"
             class="w-full"
             inputClass="w-full padding-field"
             :class="{ 'border-red-500': errors.signupPassword }"
@@ -170,21 +151,40 @@
           }}</span>
         </div>
 
+        <div class="field">
+          <label for="confirmPassword" class="block 2xl:mb-2 font-medium w-fit">{{ $t('AUTH.CONFIRM_PASSWORD') }}</label>
+          <Password
+            id="confirmPassword"
+            v-model="confirmPassword"
+            :promptLabel="$t('AUTH.PASSWORD_STRENGTH.CONFIRM_PROMPT')"
+            :weakLabel="$t('AUTH.PASSWORD_STRENGTH.WEAK')"
+            :mediumLabel="$t('AUTH.PASSWORD_STRENGTH.MEDIUM')"
+            :strongLabel="$t('AUTH.PASSWORD_STRENGTH.STRONG')"
+            class="w-full"
+            inputClass="w-full padding-field"
+            :class="{ 'border-red-500': errors.confirmPassword }"
+            @focus="clearError('confirmPassword')"
+          />
+          <span v-if="errors.confirmPassword" class="text-red-500 text-sm">{{
+            errors.confirmPassword
+          }}</span>
+        </div>
+
         <Button
-          label="Sign Up"
+          :label="$t('AUTH.SIGN_UP')"
           type="submit"
           class="w-full 2xl:mt-2 2xl:mb-2 p-button-primary"
           :disabled="hasErrors"
         />
 
         <div class="text-center mt-4 mb-auto">
-          <span class="text-gray-600">Already have an account? </span>
+          <span class="text-gray-600">{{ $t('AUTH.ALREADY_HAVE_ACCOUNT') }} </span>
           <button
             type="button"
             @click="toggleForm"
             class="text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200"
           >
-            Sign In
+            {{ $t('AUTH.SIGN_IN') }}
           </button>
         </div>
       </form>
@@ -211,7 +211,7 @@
   </div>
 </template>
   
-  <script>
+<script>
 import axios from 'axios'
 import AuthService from '@/services/common/AuthService'
 import { useAuth } from '@/stores/auth'
@@ -234,6 +234,7 @@ export default {
       email: '',
       signupUsername: '',
       signupPassword: '',
+      confirmPassword: '',
       // Form state
       isSignUp: false,
       redirected: null,
@@ -246,7 +247,8 @@ export default {
         lastName: '',
         email: '',
         signupUsername: '',
-        signupPassword: ''
+        signupPassword: '',
+        confirmPassword: ''
       }
     }
   },
@@ -259,23 +261,43 @@ export default {
     clearError(field) {
       this.errors[field] = ''
     },
+    validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      return emailRegex.test(email)
+    },
     validateSignIn() {
-      this.errors.username = this.username.trim() ? '' : 'Username is required'
-      this.errors.password = this.password.trim() ? '' : 'Password is required'
+      this.errors.username = this.username.trim() ? '' : this.$t('AUTH.VALIDATION.USERNAME_REQUIRED')
+      this.errors.password = this.password.trim() ? '' : this.$t('AUTH.VALIDATION.PASSWORD_REQUIRED')
       return !this.errors.username && !this.errors.password
     },
     validateSignUp() {
-      this.errors.firstName = this.firstName.trim() ? '' : 'First Name is required'
-      this.errors.lastName = this.lastName.trim() ? '' : 'Last Name is required'
-      this.errors.email = this.email.trim() ? '' : 'Email is required'
-      this.errors.signupUsername = this.signupUsername.trim() ? '' : 'Username is required'
-      this.errors.signupPassword = this.signupPassword.trim() ? '' : 'Password is required'
+      this.errors.firstName = this.firstName.trim() ? '' : this.$t('AUTH.VALIDATION.FIRST_NAME_REQUIRED')
+      this.errors.lastName = this.lastName.trim() ? '' : this.$t('AUTH.VALIDATION.LAST_NAME_REQUIRED')
+      this.errors.email = this.email.trim() ? '' : this.$t('AUTH.VALIDATION.EMAIL_REQUIRED')
+      
+      if (this.email.trim() && !this.validateEmail(this.email)) {
+        this.errors.email = this.$t('AUTH.VALIDATION.EMAIL_INVALID')
+      }
+      
+      this.errors.signupUsername = this.signupUsername.trim() ? '' : this.$t('AUTH.VALIDATION.USERNAME_REQUIRED')
+      this.errors.signupPassword = this.signupPassword.trim() ? '' : this.$t('AUTH.VALIDATION.PASSWORD_REQUIRED')
+      this.errors.confirmPassword = this.confirmPassword.trim() ? '' : this.$t('AUTH.VALIDATION.CONFIRM_PASSWORD_REQUIRED')
+
+      if (
+        this.signupPassword.trim() &&
+        this.confirmPassword.trim() &&
+        this.signupPassword !== this.confirmPassword
+      ) {
+        this.errors.confirmPassword = this.$t('AUTH.VALIDATION.PASSWORDS_NOT_MATCH')
+      }
+
       return (
         !this.errors.firstName &&
         !this.errors.lastName &&
         !this.errors.email &&
         !this.errors.signupUsername &&
-        !this.errors.signupPassword
+        !this.errors.signupPassword &&
+        !this.errors.confirmPassword
       )
     },
     login() {
@@ -305,7 +327,8 @@ export default {
         lastName: '',
         email: '',
         signupUsername: '',
-        signupPassword: ''
+        signupPassword: '',
+        confirmPassword: ''
       }
     },
     ...mapActions(useAuth, ['getRedirection'])
@@ -317,7 +340,7 @@ export default {
 }
 </script>
   
-  <style lang="css" scoped>
+<style lang="css" scoped>
 .mt-neg-link {
   margin-top: -10px;
   color: #212121;
@@ -335,9 +358,11 @@ export default {
   position: relative;
   z-index: 10;
 }
+
 .padding-field {
   @apply 2xl:p-3 bg-white lg:text-sm 2xl:text-base placeholder:lg:text-sm placeholder:2xl:text-base;
 }
+
 .login-form {
   min-width: 400px;
   width: 100%;
@@ -348,9 +373,9 @@ export default {
   border: 1px solid #f5f5f5;
 }
 
-.signup-form {
+/* .signup-form {
   border-radius: 3rem 0 0 3rem !important;
-}
+} */
 
 .field {
   margin-bottom: 1.5rem;

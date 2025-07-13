@@ -1,19 +1,44 @@
 <template>
   <div class="w-full flex flex-col">
-    <h1 class="mt-10 font-sans font-semibold text-3xl text-center">Why Choose Fast Track?</h1>
-    <p class="mx-auto text-lg font-sans">
-      We provide a variety of airport services to ensure a smooth and hassle-free travel experience.
+    <h1 class="mt-10 font-sans font-semibold max-md:text-2xl md:text-3xl text-center">
+      {{ $t('WHY_CHOOSE.TITLE') }}
+    </h1>
+    <p class="mx-auto max-md:text-base md:text-lg font-sans max-md:w-[80%] max-md:mx-auto max-md:text-center">
+      {{ $t('WHY_CHOOSE.SUBTITLE') }}
     </p>
-    <div class=" gap-x-10 mx-auto flex flex-row">
-        <why-features />
-        <why-features />
-        <why-features />
+    <div class="gap-x-10 mx-auto flex md:flex-row max-md:flex-col max-md:gap-4">
+      <why-features 
+        :title="$t('WHY_CHOOSE.VIP_ARRIVAL.TITLE')"
+        :description="$t('WHY_CHOOSE.VIP_ARRIVAL.DESCRIPTION')"
+        :button-text="$t('WHY_CHOOSE.VIP_ARRIVAL.BUTTON')"
+        image-src="/public/vip-arrival.jpg"
+      />
+      <why-features 
+        :title="$t('WHY_CHOOSE.VIP_DEPARTURE.TITLE')"
+        :description="$t('WHY_CHOOSE.VIP_DEPARTURE.DESCRIPTION')"
+        :button-text="$t('WHY_CHOOSE.VIP_DEPARTURE.BUTTON')"
+        image-src="/public/vip-departure.jpg"
+      />
+      <why-features 
+        :title="$t('WHY_CHOOSE.VIP_LOUNGE.TITLE')"
+        :description="$t('WHY_CHOOSE.VIP_LOUNGE.DESCRIPTION')"
+        :button-text="$t('WHY_CHOOSE.VIP_LOUNGE.BUTTON')"
+        image-src="/public/vip-lounge.jpg"
+      />
     </div>
   </div>
 </template>
-        
-  <script>
+
+<script>
+import WhyFeatures from './features/WhyFeatures.vue'
+
+export default {
+  name: 'WhyChooseFastTrack',
+  components: {
+    WhyFeatures
+  }
+}
 </script>
-        
-    <style scoped>
+
+<style scoped>
 </style>

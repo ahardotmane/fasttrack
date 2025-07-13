@@ -1,7 +1,9 @@
 <template>
   <div class="w-full flex flex-col mt-10">
-    <div class="mx-auto w-[40%] flex flex-row">
-      <h1 class="font-sans font-semibold text-3xl">Articles from trusted partners</h1>
+    <div class="mx-auto max-md:w-[80%] md:w-[40%] flex flex-row">
+      <h1 class="font-sans font-semibold md:text-3xl max-md:text-xl my-auto">
+        Some Latest Articles
+      </h1>
       <button
         @click="previous"
         :disabled="currentIndex === 0"
@@ -29,6 +31,9 @@
       @mousemove="onDrag"
       @mouseup="endDrag"
       @mouseleave="endDrag"
+      @touchstart="startDrag"
+      @touchmove="onDrag"
+      @touchend="endDrag"
     >
       <!-- @wheel="onWheel" -->
       <div
@@ -85,7 +90,8 @@ export default {
       startX: 0,
       currentX: 0,
       dragOffset: 0,
-      cardWidth: 0
+      cardWidth: 0,
+      isMobile: false
     }
   },
   computed: {
@@ -98,18 +104,28 @@ export default {
     }
   },
   mounted() {
+    this.checkMobile()
     this.calculateCardWidth()
-    window.addEventListener('resize', this.calculateCardWidth)
+    window.addEventListener('resize', this.handleResize)
   },
   beforeUnmount() {
-    window.removeEventListener('resize', this.calculateCardWidth)
+    window.removeEventListener('resize', this.handleResize)
   },
   methods: {
+    checkMobile() {
+      this.isMobile = window.innerWidth <= 768
+      // Keep cardsToShow as 2 for desktop, 1 for mobile
+      this.cardsToShow = this.isMobile ? 1 : 2
+    },
+    handleResize() {
+      this.checkMobile()
+      this.calculateCardWidth()
+    },
     calculateCardWidth() {
-      // Calculate card width based on container (50% for 2 cards)
+      // Calculate card width based on container
       const container = this.$el.querySelector('.carousel-container')
       if (container) {
-        this.cardWidth = container.offsetWidth / 2
+        this.cardWidth = this.isMobile ? container.offsetWidth : container.offsetWidth / 2
       }
     },
     previous() {
@@ -124,28 +140,37 @@ export default {
         this.dragOffset = 0
       }
     },
+    getEventX(e) {
+      // Handle both mouse and touch events
+      if (e.type.includes('touch')) {
+        return e.touches[0]?.clientX || e.changedTouches[0]?.clientX || 0
+      }
+      return e.clientX
+    },
     startDrag(e) {
       this.isDragging = true
-      this.startX = e.clientX
-      this.currentX = e.clientX
+      this.startX = this.getEventX(e)
+      this.currentX = this.startX
       e.preventDefault()
     },
     onDrag(e) {
       if (!this.isDragging) return
 
       e.preventDefault()
-      this.currentX = e.clientX
+      this.currentX = this.getEventX(e)
       const deltaX = this.currentX - this.startX
 
-      // Limit drag range
-      const maxDrag = this.cardWidth * 0.8 // Allow drag up to 80% of card width
+      // Different drag limits for mobile vs desktop
+      const maxDrag = this.isMobile ? this.cardWidth * 1.2 : this.cardWidth * 0.8
       this.dragOffset = Math.max(-maxDrag, Math.min(maxDrag, deltaX))
     },
     endDrag() {
       if (!this.isDragging) return
 
       this.isDragging = false
-      const threshold = this.cardWidth * 0.3 // 30% threshold to trigger slide
+      
+      // Different thresholds for mobile vs desktop
+      const threshold = this.isMobile ? this.cardWidth * 0.25 : this.cardWidth * 0.3
 
       if (this.dragOffset > threshold && this.currentIndex > 0) {
         // Dragged right significantly, go to previous
@@ -158,6 +183,7 @@ export default {
         this.dragOffset = 0
       }
     }
+
     // onWheel(e) {
     //   e.preventDefault()
 
@@ -200,6 +226,8 @@ export default {
   margin: 0 10px;
   flex-shrink: 0;
 }
+
+
 .nav-button {
   transition: all 0.3s ease;
 }

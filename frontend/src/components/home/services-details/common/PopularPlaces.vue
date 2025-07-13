@@ -1,5 +1,5 @@
 <template>
-  <div class="relative h-[16rem] w-[12rem] rounded-2xl p-3 flex flex-col cursor-pointer">
+  <div class="relative md:h-[16rem] md:w-[12rem] max-md:h-[14rem] max-md:w-[4rem] rounded-2xl p-3 flex flex-col cursor-pointer">
     <div class="relative w-full h-[80%] overflow-hidden rounded-3xl">
       <img
         src="/public/prison-island.jpg"

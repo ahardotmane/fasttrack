@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Create user",
+        "code": "CREATE_USER"
+    },
+    {
+        "name": "Modify user",
+        "code": "MODIFY_USER"
+    },
+    {
+        "name": "Delete user",
+        "code": "DELETE_USER"
+    },
+    {
+        "name": "Full Access",
+        "code": "FULL_ACCESS"
+    },
+    {
+        "name": "Consult user",
+        "code": "CONSULT_USER"
+    },
+    {
+        "name": "Booking",
+        "code": "BOOKING"
+    }
+]
