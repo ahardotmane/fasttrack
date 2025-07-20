@@ -252,11 +252,14 @@ export default {
               </span>
             </td>
             <td>
-              <ActiveBtn
-                :class="user.active ? 'mdi-check-circle' : 'mdi-close'"
-                :isActive="user.active"
-                @update:activate="desactivateActivate(index)"
-              />
+              <div class="icons-wrapper">
+                <ActiveBtn
+                  :class="user.active ? 'mdi-check-circle' : 'mdi-close'"
+                  :isActive="user.active"
+                  @update:activate="desactivateActivate(index)"
+                />
+                <EditIcon :size="30" @click="openEditUserDialog(user)" />
+              </div>
             </td>
           </tr>
         </tbody>
@@ -275,6 +278,7 @@ export default {
       ref="dialogRef"
       :roles="availableRoles"
       @add="handleAddUser"
+      @update="handleUpdateUser"
     />
 
   </div>
@@ -291,7 +295,7 @@ import RoleService from "@/services/business/RoleService";
 export default {
   name: 'UserTable',
   components: {AddUserDialog},
-  emits: ['update:activate'],
+  emits: ['update:activate', 'add', 'update'],
   data() {
     return {
       dialogRef: null,
@@ -351,8 +355,9 @@ export default {
 
       notificationService.confirm(msg, {
         done: () => {
+          this.usersService.changeStatus(user.id, user.active);
           user.active = !user.active;
-        },
+        }, 
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
         }
@@ -371,13 +376,27 @@ export default {
         phone: userData.phone,
         email: userData.email,
         active: userData.active,
-        roles: userData.roles
+        roles: userData.roles,
+        rawPassword: userData.password
       };
       this.users.push(formattedUser);
+      this.usersService.addUser(formattedUser);
       this.$refs.dialogRef.hide();
     },
     handleUpdateUser({ data, id }) {
-      console.log('User updated:', id, data);
+      const formattedUser = {
+        id: id,
+        firstname: data.firstname,
+        lastname: data.lastname,
+        phone: data.phone,
+        email: data.email,
+        active: data.active,
+        roles: data.roles,
+        rawPassword: data.password
+      };
+      this.users = this.users.map(user => user.id === id ? formattedUser : user);
+      this.usersService.updateUser(id, formattedUser);
+      this.$refs.dialogRef.hide();
     },
     hideFilterCard(){
       this.filters = {
@@ -426,5 +445,8 @@ export default {
   justify-content: flex-end;
 }
 
-
+.icons-wrapper {
+  display: flex;
+  align-items: flex-start;
+}
 </style>

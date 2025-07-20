@@ -33,7 +33,9 @@ export default {
     PASSWORD_INVALIDE: 'The password must be at least 8 characters long and contain: 1 uppercase letter, 1 lowercase letter, 1 number, and 5 characters',
     CONFIRMATION_ERROR: 'Passwords do not match',
     CONFIRM_DESACTIVATE_USER: 'Are you sure you want to desactivate this account?',
-    CONFIRM_ACTIVATE_USER: 'Are you sure you want to activate this account?'
+    CONFIRM_ACTIVATE_USER: 'Are you sure you want to activate this account?',
+    MODIFICATION_SUCCEED: 'User modified successfully',
+    ADDED_SUCCES: 'User added successfully',
   },
   PROFILE: {
     PROFILE: 'Profile',
@@ -56,7 +58,9 @@ export default {
     CODE: 'Code',
     STATUT: 'Status',
     CONFIRM_DESACTIVATE_ROLE: 'Are you sure you want to desactivate this role?',
-    CONFIRM_ACTIVATE_ROLE: 'Are you sure you want to activate this role?'
+    CONFIRM_ACTIVATE_ROLE: 'Are you sure you want to activate this role?',
+    MODIFICATION_SUCCEED: 'Role modified successfully',
+    ADD_SUCCEED: 'Role added successfully',
   },
   REVIEWS: {
     TITLE: 'Reviews',
@@ -131,7 +135,12 @@ export default {
     ACTIVE: 'Active',
     DESACTIVE: 'Inactive',
     FILTER: 'Filter',
-    STATUS: 'Status'
+    STATUS: 'Status',
+    TODAY: 'Today',
+    DAY: 'Day',
+    DAYS: 'Days',
+    SEE_MORE: 'See more',
+    SEE_LESS: 'See less',
   },
   REQUIRED: {
     ROLE: 'Role is required',
@@ -147,7 +156,13 @@ export default {
     TYPE: 'Type is required',
     ACCES: 'Role persmissions are required',
     EMAIL_FORMAT: 'Invalid email!',
-    INVALID_CODE: 'The Label must contains only one word'
+    INVALID_CODE: 'The Label must contains only one word',
+    TITLE: 'Title is required',
+    DESCRIPTION: 'Description is required', 
+    META_TITLE: 'Meta title is required',
+    META_DESCRIPTION: 'Meta description is required',
+    TAG: 'Tag is required',
+    IMAGE: 'Image is required',
   },
   BOOKING: {
     TITLE: 'Bookings',
@@ -188,7 +203,11 @@ export default {
     CONFIRM_DESACTIVATE_BOOKING: 'Are you sure you want to desactivate this booking?',
     CONFIRM_ACTIVATE_BOOKING: 'Are you sure you want to activate this booking?',
     SEARCH_PLACEHOLDER: 'Firstname/Lastname/Airport/Email/Phone',
-    AVAILABLE: 'Available Bookings'
+    AVAILABLE: 'Available Bookings',
+    PENDING_PAYMENT: 'Pending Payment',
+    MODIFICATION_SUCCEED: 'Booking modified successfully',
+    DELETED_SUCCES: 'Booking deleted successfully',
+    ADDED_SUCCES: 'Booking added successfully',
   },
   SETTINGS: {
     TITLE: 'Settings',
@@ -204,7 +223,8 @@ export default {
     DATE: 'Date',
     NUMBER: 'Number',
     ADDRESS: 'Addresse',
-    SUCCES: 'The element information has been successfully added'
+    SUCCES: 'The element information has been successfully added',
+    ERROR_LABEL: 'Label already exists',
   },
   BLOG:{
     TITLE: "BLOGS",
@@ -224,5 +244,9 @@ export default {
     PUBLISH: "Publish",
     STATUS: "Status",
     VISIBILITY:"Visibility",
+    CREATED_SUCCES: 'Blog has been successfully created',
+    MODIFIED_SUCCES: 'Blog has been successfully modified',
+    DELETED_SUCCES: 'Blog has been successfully deleted',
+    SEARCH_PLACEHOLDER: 'Title/Description/Tags/Metadata',
   }
 }

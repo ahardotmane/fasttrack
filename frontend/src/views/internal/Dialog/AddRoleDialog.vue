@@ -13,8 +13,8 @@
             </div>
             <div>
                 <label for="access" class="block font-bold mb-3">{{$t('ROLE.ACCES')}}<span class="text-red">*</span></label>
-                <MultiSelect id="access" v-model="roleForm.access" :options="access" optionLabel="name" filter fluid display="chip"></MultiSelect>
-                <small v-if="submitted && !roleForm.access?.length" class="text-red">{{$t('REQUIRED.ACCES')}}</small>
+                <MultiSelect id="access" v-model="roleForm.privileges" :options="privileges" optionLabel="name" filter fluid display="chip"></MultiSelect>
+                <small v-if="submitted && !roleForm.privileges?.length" class="text-red">{{$t('REQUIRED.ACCES')}}</small>
             </div>
             <div class="d-flex flex-aligned gap-2 mt-2">
                 <label for="active" class="block font-bold mb-3">{{$t('GLOBAL.ACTIVE')}}</label>
@@ -32,7 +32,7 @@
 export default {
     emits:['add','update'],
     props:{
-        access:{
+        privileges:{
             type:Array,
             default: []
         }
@@ -43,16 +43,17 @@ export default {
             submitted: false,
             idEdit:null,
             roleForm:{
+                id: '',
                 code:'',
                 name:'',
-                access:[]
+                privileges:[]
             }
         }
     },
     methods:{
         save(){
             this.submitted = true;
-            const isValid = this.roleForm.code && this.roleForm.name && this.roleForm.access?.length;
+            const isValid = this.roleForm.code && this.roleForm.name && this.roleForm.privileges?.length;
             if(!isValid) return;
             if(this.idEdit){
                 this.$emit("update",{data:this.roleForm,id:this.idEdit});

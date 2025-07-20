@@ -33,7 +33,9 @@ export default {
     PASSWORD_INVALIDE: 'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule,1 minuscule, 1 lastNamebre et 5 caractères',
     CONFIRMATION_ERROR: 'Les mots de passes ne sont pas identiques',
     CONFIRM_DESACTIVATE_USER: 'Êtes-vous sûr de vouloir désactiver cet compte?',
-    CONFIRM_ACTIVATE_USER: 'Êtes-vous sûr de vouloir activer cet compte?'
+    CONFIRM_ACTIVATE_USER: 'Êtes-vous sûr de vouloir activer cet compte?',
+    MODIFICATION_SUCCEED: 'Utilisateur modifié avec succès',
+    ADDED_SUCCES: 'Utilisateur ajouté avec succès',
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -56,7 +58,9 @@ export default {
     CODE: 'Code',
     STATUT: 'Statut',
     CONFIRM_DESACTIVATE_ROLE: 'Êtes-vous sûr de vouloir désactiver cet rôle?',
-    CONFIRM_ACTIVATE_ROLE: 'Êtes-vous sûr de vouloir activer cet rôle?'
+    CONFIRM_ACTIVATE_ROLE: 'Êtes-vous sûr de vouloir activer cet rôle?',
+    MODIFICATION_SUCCEED: 'Rôle modifié avec succès',
+    ADDED_SUCCES: 'Rôle ajouté avec succès',
   },
   REVIEWS: {
     TITLE: 'Avis',
@@ -131,7 +135,12 @@ export default {
     ACTIVE: 'Active',
     DESACTIVE: 'Inactif',
     FILTER: 'Filtre',
-    STATUS: 'Statut'
+    STATUS: 'Statut',
+    TODAY: 'Aujourd\'hui',
+    DAY: 'Jour',
+    DAYS: 'Jours',
+    SEE_MORE: 'Voir plus',
+    SEE_LESS: 'Voir moins',
   },
   REQUIRED :{
     ROLE: 'Le rôle est obligatoire',
@@ -147,7 +156,13 @@ export default {
     VALUE: 'La valeur est obligatoire',
     TYPE: 'Le type est obligatoire',
     EMAIL_FORMAT: 'Email erroné!',
-    INVALID_CODE: 'Le libellé doit contenir un mot seulement'
+    INVALID_CODE: 'Le libellé doit contenir un mot seulement',
+    TITLE: 'Le titre est obligatoire',
+    DESCRIPTION: 'La description est obligatoire',
+    META_TITLE: 'Le titre des métadonnées est obligatoire',
+    META_DESCRIPTION: 'La description des métadonnées est obligatoire',
+    TAG: 'Le tag est obligatoire',
+    IMAGE: 'L\'image est obligatoire'
   },
   BOOKING: {
     TITLE: 'Réservation',
@@ -188,7 +203,11 @@ export default {
     CONFIRM_DESACTIVATE_BOOKING: 'Êtes-vous sûr de bien vouloir désactivé cette réservation?',
     CONFIRM_ACTIVATE_BOOKING: 'Êtes-vous sûr de bien vouloir activé cette réservation?',
     SEARCH_PLACEHOLDER: 'Prénom/Nom/Aéroport/Email/Téléphone',
-    AVAILABLE: 'Réservations Disponibles'
+    AVAILABLE: 'Réservations Disponibles',
+    PENDING_PAYMENT: 'En attente de paiement',
+    MODIFICATION_SUCCEED: 'Réservation modifiée avec succès',
+    DELETED_SUCCES: 'Réservation supprimée avec succès',    
+    ADDED_SUCCES: 'Réservation ajoutée avec succès',
   },
   SETTINGS: {
     TITLE: 'Paramètres',
@@ -204,7 +223,8 @@ export default {
     DATE: 'Date',
     NUMBER: 'Nombre',
     ADDRESS: 'Addresse',
-    SUCCES: 'Les informations de contact sont mis à jour avec succés'
+    SUCCES: 'Les informations de contact sont mis à jour avec succés',
+    ERROR_LABEL: 'Le libellé existe déjà',
   },
   BLOG:{
     TITLE: "Articles",
@@ -220,10 +240,14 @@ export default {
     NUMBER_COMMENTS: 'Nombre de Commentaires',
     DETAIL: "Détail",
     TAG: "Tags",
-    IMAGE_UPLOAD_MESSAGE: "Selectionner ou glisser une miniature",
+    IMAGE_UPLOAD_MESSAGE: "Selectionner ou Glisser une miniature",
     META: "Metadonnées",
     PUBLISH: "Publication",
     STATUS: "Statut",
     VISIBILITY:"Visibilité",
+    CREATED_SUCCES: 'L\'article a été créé avec succès',
+    MODIFIED_SUCCES: 'L\'article a été modifié avec succès',
+    DELETED_SUCCES: 'L\'article a été supprimé avec succès',
+    SEARCH_PLACEHOLDER: 'Titre/Description/Tags/Metadonnées',
   }
 }

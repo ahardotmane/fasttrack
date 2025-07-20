@@ -1,7 +1,6 @@
 <template>
   <div class="container my-4">
     <div class="bg-light rounded-2 p-4">
-      <h5 class="fw-bold mb-4">{{ $t('BLOG.ADD') }}</h5>
       <div class="row g-4">
         <div class="col-12 col-lg-8">
           <div class="mb-3">
@@ -9,6 +8,7 @@
               mode="advanced"
               name="cover"
               accept="image/*"
+              :multiple="false" 
               :auto="false"
               :customUpload="true"
               @select="onImageSelect"
@@ -19,6 +19,9 @@
               chooseLabel="Choose"
               uploadLabel="Upload"
               cancelLabel="Cancel"
+              :invalid="submitted && !form.photoUpload"
+              :maxFileSize="1000000"
+              :fileLimit="1">
             >
               <template #empty>
                 <div class="text-center py-5">
@@ -27,47 +30,62 @@
                 </div>
               </template>
             </FileUpload>
+            <small v-if="submitted && !form.photoUpload" class="text-red">{{$t('REQUIRED.IMAGE')}}</small>
           </div>
-          <InputText type="text" class="form-control mb-3" :placeholder="$t('BLOG.LABEL')" v-model="form.title" />
-          <Textarea class="form-control mb-3" rows="3" :placeholder="$t('BLOG.CONTENT')" v-model="form.richContent" />
-          <Editor v-model="form.richContent" editorStyle="height:180px" class="mb-3" />
+          <InputText type="text" class="form-control mb-3" :placeholder="$t('BLOG.LABEL')" v-model="form.title" :invalid="submitted && !form.title" required="true"/>
+          <small v-if="submitted && !form.title" class="text-red">{{$t('REQUIRED.TITLE')}}</small>
+          <Editor v-model="form.description" editorStyle="height:180px" class="mb-3" aria-required="true" :invalid="submitted && !form.description"/>
+          <small v-if="submitted && !form.description" class="text-red">{{$t('REQUIRED.DESCRIPTION')}}</small>
         </div>
         <div class="col-12 col-lg-4">
             <CustomCard style="overflow: hidden; margin-bottom: 1rem;">
-                <template #title><div class="fw-bold mb-2">{{ $t('BLOG.PUBLISH') }}</div></template>
-                <template #content>
-                    <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
-                        <span>{{ $t('BLOG.STATUS') }}: <span class="fw-normal">{{ form.status }}</span></span>
-                        <Button icon="mdi mdi-pencil-outline" class="p-button-text p-0" @click="editStatus" />
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
-                        <span>{{ $t('BLOG.VISIBILITY') }}: <span class="fw-normal">{{ form.visibility }}</span></span>
-                        <Button icon="mdi mdi-pencil-outline" class="p-button-text p-0" @click="editVisibility" />
-                    </div>
-                </template>
-            </CustomCard>
-            <CustomCard style="overflow: hidden; margin-bottom: 1rem;">
                 <template #title><div class="fw-bold mb-2">{{ $t('BLOG.TAG')}}</div></template>
                 <template #content>
+                    <InputGroup class="mb-3" :invalid="submitted && !form.tags?.length">
+                        <InputText
+                          :placeholder="$t('BLOG.TAG')"
+                          v-model="form.tag"
+                        />
+                        <InputGroupAddon>
+                            <Button icon="mdi mdi-check-circle" severity="secondary"  @click="form.tag ? form.tags.push(form.tag) : ''; form.tag = ''" />
+                        </InputGroupAddon>
+                    </InputGroup>
+                    <small v-if="submitted && !form.tags?.length" class="text-red">{{$t('REQUIRED.TAG')}}</small>
                     <div>
-                        <span v-for="tag in form.tags" :key="tag">
-                            <Tag :value="tag" severity="info" class="mb-2 me-1"></Tag>
-                        </span>
+                      <span v-for="(tag, idx) in form.tags" :key="tag" class="d-inline-block mb-2 me-1">
+                        <Tag :value="tag" severity="info" class="mb-2 me-1">
+                          <span class="d-flex align-items-center">
+                            {{ tag }}
+                            <i
+                              class="mdi mdi-close ms-2"
+                              style="cursor:pointer; font-size:1rem; font-family: 'Material Design Icons';"
+                              @click.stop="removeTag(idx)"
+                              title="Remove tag"
+                            ></i>
+                          </span>
+                        </Tag>
+                      </span>                 
                     </div>
                 </template>
             </CustomCard>
             <CustomCard>
                 <template #title><div class="fw-bold mb-2">{{ $t('BLOG.META') }}</div></template>
                 <template #content>
-                    <InputText type="text" class="form-control mb-2" :placeholder="$t('BLOG.LABEL')" v-model="form.metaTitle" />
-                    <Textarea class="form-control"  rows="5" cols="30"  :placeholder="$t('BLOG.DESCRIPTION')" v-model="form.metaDescription" />
+                  <InputText class="form-control mb-2" :placeholder="$t('BLOG.LABEL')" v-model="form.metaTitle" :invalid="submitted && !form.metaTitle" required="true"/>
+                  <small v-if="submitted && !form.metaTitle" class="text-red">{{$t('REQUIRED.META_TITLE')}}</small>
+                  <Textarea class="form-control mb-2" rows="3" cols="30" :placeholder="$t('BLOG.DESCRIPTION')" v-model="form.metaDescription" :invalid="submitted && !form.metaDescription" required="true"/>
+                  <small v-if="submitted && !form.metaDescription" class="text-red">{{$t('REQUIRED.META_DESCRIPTION')}}</small>
                 </template>
             </CustomCard>
         </div>
       </div>
       <div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-3">
-        <Button :label="$t('GLOBAL.CANCEL')" severity="danger" icon="mdi mdi-close" class="p-button-outlined p-button-danger flex-fill flex-md-grow-0" text />
-        <Button :label="$t('GLOBAL.SAVE')" icon="mdi mdi-check" class="flex-fill flex-md-grow-0" />
+        <CancelIconBtn  icon="mdi mdi-close" @click="reset" >
+          {{ $t('GLOBAL.CANCEL') }}
+        </CancelIconBtn>
+        <SaveIconBtn icon="mdi mdi-check" @click="saveData">
+          {{ $t('GLOBAL.SAVE') }}
+        </SaveIconBtn>
       </div>
     </div>
   </div>
@@ -79,31 +97,58 @@ import { default as CustomCard } from 'primevue/card';
 import Editor from 'primevue/editor';
 import Button from 'primevue/button';
 import Textarea from 'primevue/textarea';
-import {$t } from "@/plugins/i18n"
+import {$t } from "@/plugins/i18n";
+import BlogService from '@/services/business/BlogService';
 
 export default {
   components: { FileUpload, Editor, Button, CustomCard },
   data() {
     return {
+      submitted: false,
       form: {
         title: '',
-        content: '',
-        richContent: '',
-        status: 'Draft',
-        visibility: 'Private',
-        tags: ['Software', 'Web'],
+        description: '',
+        photoUpload: '',
+        tags: [],
+        tag: '',
         metaTitle: '',
         metaDescription: ''
-      }
+      },
+      blogService: new BlogService(this, this.$router)
     }
   },
   methods: {
     onImageSelect(event) {
+      if (event.files && event.files.length > 0) {
+        this.form.photoUpload = event.files[0];
+      } else {
+        this.form.photoUpload  = null;
+      }
     },
-    editStatus() {
+    removeTag(idx) {
+      this.form.tags.splice(idx, 1);
     },
-    editVisibility() {
-    }
+    saveData(){
+      this.submitted = true;
+      const isValid = this.form.title && this.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
+      && this.form.tags?.length > 0;
+      if (!isValid) return;
+      this.blogService.saveBlog(this.form);
+      this.reset();
+    },
+    reset() {
+      this.form = {
+        title: '',
+        description: '',
+        photoUpload: '',
+        tags: [],
+        tag: '',
+        metaTitle: '',
+        metaDescription: ''
+      };
+      this.submitted = false;
+      this.$router.push({ name: 'Blogs' });
+    },
   }
 }
 </script>
