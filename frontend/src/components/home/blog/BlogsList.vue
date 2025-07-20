@@ -1,8 +1,8 @@
 <template>
-  <div class="w-full flex flex-col mt-10">
+  <div class="w-full flex flex-col mt-10 mb-10">
     <div class="mx-auto max-md:w-[80%] md:w-[40%] flex flex-row">
       <h1 class="font-sans font-semibold md:text-3xl max-md:text-xl my-auto">
-        Some Latest Articles
+        {{ $t("ARTICLES.LATEST") }}
       </h1>
       <button
         @click="previous"
@@ -71,7 +71,7 @@
           fill="currentColor"
         ></path>
       </svg>
-      <span class="text-lg">Show more articles</span>
+      <span class="text-lg">{{ $t("ARTICLES.SHOW_MORE") }}</span>
     </button>
   </div>
 </template>

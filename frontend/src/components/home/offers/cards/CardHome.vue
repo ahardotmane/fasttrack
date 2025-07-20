@@ -10,7 +10,9 @@
     <h3 class="title">{{ displayTitle }}</h3>
     <div class="subtitle" :style="{ color: subtitleColor }">{{ displaySubtitle }}</div>
     <p class="description">{{ displayDescription }}</p>
-    <v-btn class="read-more-btn">{{ $t('FAST_TRACK.READ_MORE') }}</v-btn>
+    <router-link to="/airport-services" class="nb-link read-more-btn mx-auto">
+      <v-btn class="">{{ $t('FAST_TRACK.READ_MORE') }}</v-btn>
+    </router-link>
   </div>
 </template>
 
@@ -45,16 +47,16 @@ export default {
   },
   computed: {
     displayPackageName() {
-      return this.packageName || this.$t('FAST_TRACK.SILVER_PACKAGE');
+      return this.packageName || this.$t('FAST_TRACK.SILVER_PACKAGE')
     },
     displayTitle() {
-      return this.title || this.$t('FAST_TRACK.VIP_MEET_GREET');
+      return this.title || this.$t('FAST_TRACK.VIP_MEET_GREET')
     },
     displaySubtitle() {
-      return this.subtitle || this.$t('FAST_TRACK.VIP_MEET_GREET_SUBTITLE');
+      return this.subtitle || this.$t('FAST_TRACK.VIP_MEET_GREET_SUBTITLE')
     },
     displayDescription() {
-      return this.description || this.$t('FAST_TRACK.VIP_MEET_GREET_DESCRIPTION');
+      return this.description || this.$t('FAST_TRACK.VIP_MEET_GREET_DESCRIPTION')
     }
   }
 }

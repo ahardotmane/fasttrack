@@ -6,7 +6,6 @@
     <h3 class="title">{{ displayTitle }}</h3>
     <div class="subtitle" :style="{ color: subtitleColor }">{{ displaySubtitle }}</div>
     <p class="description">{{ displayDescription }}</p>
-    <v-btn class="read-more-btn">{{ $t('FAST_TRACK.READ_MORE') }}</v-btn>
   </div>
 </template>
 
@@ -58,7 +57,7 @@ export default {
 
 <style scoped>
 .card-container {
-  @apply relative p-6 w-80 h-[29.4rem] flex flex-col bg-white;
+  @apply relative p-6 w-80 h-fit flex flex-col bg-white;
 }
 
 .card-header {

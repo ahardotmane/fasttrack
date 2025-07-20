@@ -7,33 +7,34 @@ export default {
     TITLE: 'Utilisateurs',
     ADD: 'Ajouter un utilisateur',
     MODIFICATION: 'Modifier un utilisateur',
-    AUTHENTIFICATION_TYPE: 'Type utilisateur',
+    AUTHENTIFICATION_TYPE: 'Type d’utilisateur',
     APPLICATION: 'Applicatif',
     LDAP: 'LDAP',
     FIRSTNAME: 'Prénom',
     LASTNAME: 'Nom',
     FULLNAME: 'Nom complet',
     EMAIL: 'Email',
-    LOGIN: 'Login',
+    LOGIN: 'Connexion',
     PHONE: 'Téléphone',
     BIRTHDAY: 'Date de naissance',
     ROLE: 'Rôle(s)',
     ROLE_NAME: 'Nom du rôle',
-    ACCESS_RIGHTS: 'Droits d\'accès',
+    ACCESS_RIGHTS: 'Droits d’accès',
     PROFIL: 'Profil',
     ADMINISTRATOR: 'Administrateur',
     USER: 'Utilisateur',
     STATUT: 'Statut',
-    ACTIVE: 'Active',
+    ACTIVE: 'Actif',
     DESACTIVE: 'Inactif',
     PASSWORD: 'Mot de passe',
     CONFIRMATION_PASSWORD: 'Confirmation du mot de passe',
-    CHAMP_EMAIL_VIDE: 'Champ email est vide',
+    CHAMP_EMAIL_VIDE: 'Le champ email est vide',
     EMAIL_INVALIDE: 'Email invalide',
-    PASSWORD_INVALIDE: 'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule,1 minuscule, 1 lastNamebre et 5 caractères',
-    CONFIRMATION_ERROR: 'Les mots de passes ne sont pas identiques',
-    CONFIRM_DESACTIVATE_USER: 'Êtes-vous sûr de vouloir désactiver cet compte?',
-    CONFIRM_ACTIVATE_USER: 'Êtes-vous sûr de vouloir activer cet compte?'
+    PASSWORD_INVALIDE:
+      'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule, 1 minuscule, 1 chiffre et ≥ 5 caractères distincts',
+    CONFIRMATION_ERROR: 'Les mots de passe ne correspondent pas',
+    CONFIRM_DESACTIVATE_USER: 'Voulez-vous vraiment désactiver ce compte ?',
+    CONFIRM_ACTIVATE_USER: 'Voulez-vous vraiment activer ce compte ?'
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -60,6 +61,7 @@ export default {
   },
   REVIEWS: {
     TITLE: 'Avis',
+    OPINION_CLIENT: "Ce que disent nos clients",
     NAME: 'Avis',
     ADD: 'Laisser un avis',
     MODIFICATION: 'Modifier votre avis',
@@ -321,6 +323,64 @@ export default {
       EMAIL_INVALID: 'Format d\'email invalide',
       CONFIRM_PASSWORD_REQUIRED: 'La confirmation du mot de passe est requise',
       PASSWORDS_NOT_MATCH: 'Les mots de passe ne correspondent pas'
+    }
+  },
+  NAVIGATION: {
+    AVAILABLE_LANGUAGES: "Langues disponibles",
+    HOME: "Acceuil",
+    LOCATION: "emplacements",
+    CONTACT_US: "Contactez nous",
+  },
+  ARTICLES: {
+    LATEST: "Quelques derniers articles",
+    READ_MORE: "Lire plus",
+    SHOW_MORE: "Afficher plus d'articles"
+
+  },
+  airport: {
+    title: "Service d'accueil et d'assistance leader mondial",
+    subtitle: "Nous offrons nos services dans tous les lieux suivants",
+    searchPlaceholder: "Rechercher un pays ou un aéroport",
+    popularAirports: "AÉROPORTS POPULAIRES",
+    noResults: "Aucun aéroport trouvé correspondant à \"{searchValue}\"",
+    
+    // Moroccan airports
+    cities: {
+      casablanca: "Casablanca",
+      marrakech: "Marrakech",
+      agadir: "Agadir",
+      fez: "Fès",
+      tangier: "Tanger",
+      rabat: "Rabat",
+      oujda: "Oujda",
+      nador: "Nador",
+      ouarzazate: "Ouarzazate",
+      essaouira: "Essaouira",
+      alHoceima: "Al Hoceima",
+      errachidia: "Errachidia",
+      laayoune: "Laâyoune",
+      dakhla: "Dakhla",
+      zagora: "Zagora",
+      tetouan: "Tétouan"
+    },
+    
+    airportNames: {
+      cmn: "Aéroport international Mohammed V",
+      rak: "Aéroport Marrakech Ménara",
+      aga: "Aéroport Agadir-Al Massira",
+      fez: "Aéroport Fès-Saïs",
+      tng: "Aéroport Tanger Ibn Battouta",
+      rba: "Aéroport Rabat-Salé",
+      oud: "Aéroport d'Oujda Angads",
+      ndr: "Aéroport international de Nador",
+      ozz: "Aéroport d'Ouarzazate",
+      esu: "Aéroport Essaouira Mogador",
+      ahu: "Aéroport d'Al Hoceima",
+      erh: "Aéroport d'Errachidia",
+      eun: "Aéroport Hassan Ier",
+      vil: "Aéroport de Dakhla",
+      zag: "Aéroport de Zagora",
+      ttu: "Aéroport Tétouan Sania Ramel"
     }
   }
 };
