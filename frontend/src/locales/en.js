@@ -139,7 +139,6 @@ export default {
     STATUS: 'Status',
     DONE: "Done",
     OPERATION_SUCCESS:"Operation is successfully done.",
-    STATUS: 'Status',
     TODAY: 'Today',
     DAY: 'Day',
     DAYS: 'Days',
@@ -262,7 +261,7 @@ export default {
     ERROR_CONTENT_REQUIRED: "Content is required and must be at least 10 characters.",
     ERROR_TIMEOUT_INVALID: "Timeout must be 0 or more.",
     ERROR_BATCH_INVALID: "Batch size must be greater than 0.",
-    FORM_ERROR: "Please correct the errors in the form before submitting."
+    FORM_ERROR: "Please correct the errors in the form before submitting.",
     CREATED_SUCCES: 'Blog has been successfully created',
     MODIFIED_SUCCES: 'Blog has been successfully modified',
     DELETED_SUCCES: 'Blog has been successfully deleted',
