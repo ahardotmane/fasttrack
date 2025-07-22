@@ -11,7 +11,7 @@ const userLocale = navigator.language.startsWith('fr') ? 'fr' : 'en'
 
 const i18n = createI18n({
   legacy: false,
-  locale: userLocale,
+  locale: localStorage.getItem('selectedLanguage') || userLocale,
   fallbackLocale: 'en',
   messages
 })

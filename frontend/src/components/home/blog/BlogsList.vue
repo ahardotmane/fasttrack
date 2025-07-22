@@ -1,7 +1,9 @@
 <template>
-  <div class="w-full flex flex-col mt-10">
-    <div class="mx-auto w-[40%] flex flex-row">
-      <h1 class="font-sans font-semibold text-3xl">Articles from trusted partners</h1>
+  <div class="w-full flex flex-col mt-10 mb-10">
+    <div class="mx-auto max-md:w-[80%] md:w-[40%] flex flex-row">
+      <h1 class="font-sans font-semibold md:text-3xl max-md:text-xl my-auto">
+        {{ $t("ARTICLES.LATEST") }}
+      </h1>
       <button
         @click="previous"
         :disabled="currentIndex === 0"
@@ -29,16 +31,22 @@
       @mousemove="onDrag"
       @mouseup="endDrag"
       @mouseleave="endDrag"
+      @touchstart="startDrag"
+      @touchmove="onDrag"
+      @touchend="endDrag"
     >
-      <!-- @wheel="onWheel" -->
-
       <div
         class="carousel-track"
         :style="{
           transform: `translateX(${translateX}px)`
         }"
       >
-        <blog-list-card v-for="(card, index) in cards" :key="index" class="blog-card" />
+        <blog-list-card 
+          v-for="(blog, index) in blogs" 
+          :key="blog.id" 
+          :blog="blog"
+          class="blog-card" 
+        />
       </div>
     </div>
     <button
@@ -67,7 +75,7 @@
           fill="currentColor"
         ></path>
       </svg>
-      <span class="text-lg">Show more articles</span>
+      <span class="text-lg">{{ $t("ARTICLES.SHOW_MORE") }}</span>
     </button>
   </div>
 </template>
@@ -78,18 +86,94 @@ export default {
   data() {
     return {
       currentIndex: 0,
-      totalCards: 5,
       cardsToShow: 2,
-      cards: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }],
+      blogs: [
+        {
+          id: "blog-1",
+          title: "Ultimate Travel Guide to Dubai: Hidden Gems and Must-Visit Attractions",
+          description: "Discover the most amazing places in Dubai, from luxurious hotels to traditional souks and modern architectural marvels.",
+          time: "2025-07-15T10:30:00.000Z",
+          photoUrl: "/public/dubai.jpeg",
+          tags: ["Travel", "Dubai", "Guide", "Tourism"],
+          meta: {
+            title: "Dubai Travel Guide - Hidden Gems",
+            description: "Complete guide to Dubai's best attractions and hidden gems"
+          }
+        },
+        {
+          id: "blog-2",
+          title: "Essential Airport Tips: Navigate Any Terminal Like a Pro",
+          description: "Master the art of air travel with these insider tips for making your airport experience smooth and stress-free.",
+          time: "2025-07-12T14:20:00.000Z",
+          photoUrl: "/public/airport-tips.jpg",
+          tags: ["Travel", "Airport", "Tips", "Flying"],
+          meta: {
+            title: "Airport Navigation Tips",
+            description: "Professional tips for smooth airport experiences"
+          }
+        },
+        {
+          id: "blog-3",
+          title: "Best Business Class Lounges Around the World",
+          description: "Experience luxury at 30,000 feet with our comprehensive review of the world's most exclusive airline lounges.",
+          time: "2025-07-10T09:15:00.000Z",
+          photoUrl: "/public/business-lounge.jpg",
+          tags: ["Business Class", "Lounges", "Luxury", "Airlines"],
+          meta: {
+            title: "World's Best Business Lounges",
+            description: "Luxury airline lounge reviews and recommendations"
+          }
+        },
+        {
+          id: "blog-4",
+          title: "Digital Nomad's Guide to Remote Work Destinations",
+          description: "Find the perfect destination for remote work with reliable wifi, great coffee, and inspiring environments.",
+          time: "2025-07-08T16:45:00.000Z",
+          photoUrl: "/public/remote-work.jpg",
+          tags: ["Remote Work", "Digital Nomad", "Travel", "Productivity"],
+          meta: {
+            title: "Best Remote Work Destinations",
+            description: "Top destinations for digital nomads and remote workers"
+          }
+        },
+        {
+          id: "blog-5",
+          title: "Sustainable Travel: How to Reduce Your Carbon Footprint",
+          description: "Learn how to travel responsibly and minimize your environmental impact while still exploring the world.",
+          time: "2025-07-05T11:30:00.000Z",
+          photoUrl: "/public/sustainable-travel.jpg",
+          tags: ["Sustainable", "Eco-Friendly", "Travel", "Environment"],
+          meta: {
+            title: "Sustainable Travel Guide",
+            description: "Tips for eco-friendly and responsible travel"
+          }
+        },
+        {
+          id: "blog-6",
+          title: "Food Tourism: Culinary Adventures Around the Globe",
+          description: "Embark on a delicious journey exploring local cuisines, street food, and fine dining experiences worldwide.",
+          time: "2025-07-02T13:20:00.000Z",
+          photoUrl: "/public/food-tourism.jpg",
+          tags: ["Food", "Cuisine", "Travel", "Culture"],
+          meta: {
+            title: "Global Food Tourism Guide",
+            description: "Culinary travel experiences and food destinations"
+          }
+        }
+      ],
       // Drag functionality
       isDragging: false,
       startX: 0,
       currentX: 0,
       dragOffset: 0,
-      cardWidth: 0
+      cardWidth: 0,
+      isMobile: false
     }
   },
   computed: {
+    totalCards() {
+      return this.blogs.length
+    },
     maxIndex() {
       return this.totalCards - this.cardsToShow
     },
@@ -99,18 +183,28 @@ export default {
     }
   },
   mounted() {
+    this.checkMobile()
     this.calculateCardWidth()
-    window.addEventListener('resize', this.calculateCardWidth)
+    window.addEventListener('resize', this.handleResize)
   },
   beforeUnmount() {
-    window.removeEventListener('resize', this.calculateCardWidth)
+    window.removeEventListener('resize', this.handleResize)
   },
   methods: {
+    checkMobile() {
+      this.isMobile = window.innerWidth <= 768
+      // Keep cardsToShow as 2 for desktop, 1 for mobile
+      this.cardsToShow = this.isMobile ? 1 : 2
+    },
+    handleResize() {
+      this.checkMobile()
+      this.calculateCardWidth()
+    },
     calculateCardWidth() {
-      // Calculate card width based on container (50% for 2 cards)
+      // Calculate card width based on container
       const container = this.$el.querySelector('.carousel-container')
       if (container) {
-        this.cardWidth = container.offsetWidth / 2
+        this.cardWidth = this.isMobile ? container.offsetWidth : container.offsetWidth / 2
       }
     },
     previous() {
@@ -125,28 +219,37 @@ export default {
         this.dragOffset = 0
       }
     },
+    getEventX(e) {
+      // Handle both mouse and touch events
+      if (e.type.includes('touch')) {
+        return e.touches[0]?.clientX || e.changedTouches[0]?.clientX || 0
+      }
+      return e.clientX
+    },
     startDrag(e) {
       this.isDragging = true
-      this.startX = e.clientX
-      this.currentX = e.clientX
+      this.startX = this.getEventX(e)
+      this.currentX = this.startX
       e.preventDefault()
     },
     onDrag(e) {
       if (!this.isDragging) return
 
       e.preventDefault()
-      this.currentX = e.clientX
+      this.currentX = this.getEventX(e)
       const deltaX = this.currentX - this.startX
 
-      // Limit drag range
-      const maxDrag = this.cardWidth * 0.8 // Allow drag up to 80% of card width
+      // Different drag limits for mobile vs desktop
+      const maxDrag = this.isMobile ? this.cardWidth * 1.2 : this.cardWidth * 0.8
       this.dragOffset = Math.max(-maxDrag, Math.min(maxDrag, deltaX))
     },
     endDrag() {
       if (!this.isDragging) return
 
       this.isDragging = false
-      const threshold = this.cardWidth * 0.3 // 30% threshold to trigger slide
+      
+      // Different thresholds for mobile vs desktop
+      const threshold = this.isMobile ? this.cardWidth * 0.25 : this.cardWidth * 0.3
 
       if (this.dragOffset > threshold && this.currentIndex > 0) {
         // Dragged right significantly, go to previous
@@ -159,24 +262,6 @@ export default {
         this.dragOffset = 0
       }
     }
-    // onWheel(e) {
-    //   e.preventDefault()
-
-    //   // Throttle wheel events
-    //   if (this.wheelTimeout) return
-
-    //   this.wheelTimeout = setTimeout(() => {
-    //     this.wheelTimeout = null
-    //   }, 100)
-
-    //   if (e.deltaY > 0) {
-    //     // Scroll down/right - go to next
-    //     this.next()
-    //   } else {
-    //     // Scroll up/left - go to previous
-    //     this.previous()
-    //   }
-    // }
   }
 }
 </script>
@@ -201,6 +286,15 @@ export default {
   margin: 0 10px;
   flex-shrink: 0;
 }
+
+@media (max-width: 768px) {
+  .blog-card {
+    width: calc(100% - 20px);
+    min-width: calc(100% - 20px);
+    max-width: calc(100% - 20px);
+  }
+}
+
 .nav-button {
   transition: all 0.3s ease;
 }

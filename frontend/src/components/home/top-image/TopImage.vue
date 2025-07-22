@@ -3,9 +3,9 @@
     <div class="background-overlay">
       <div class="content-wrapper">
         <div class="header-text">
-          <h5 class="tagline">YOUR JOURNEY, OUR PRIORITY</h5>
+          <h5 class="tagline">{{ $t('message.welcomeHomePage') }} {{ $t('VIP.TITLE') }}</h5>
           <h1 class="main-heading">
-            Avoid long lines at the airport<br />with our personal VIP assistance
+            {{ $t('VIP.MAIN_HEADING') }}
           </h1>
         </div>
 
@@ -17,8 +17,8 @@
                   v-model="selectedAirport"
                   :options="airports"
                   optionLabel="name"
-                  placeholder="Select airport of service"
-                  class="dropdown-first"
+                  :placeholder="$t('BOOKING.AIRPORT')"
+                  class="dropdown-first bg-white"
                 />
               </span>
             </div>
@@ -28,33 +28,37 @@
                 v-model="selectedServiceType"
                 :options="serviceTypes"
                 optionLabel="name"
-                placeholder="Service type"
-                class="dropdown-middle"
+                :placeholder="$t('BOOKING.SERVICE_TYPE')"
+                class="dropdown-middle bg-white"
               />
             </div>
 
-            <div class="input-group-middle">
-              <Calendar v-model="serviceDate" placeholder="Service date" class="calendar-middle" />
+            <div class="input-group-middle ">
+              <Calendar
+                v-model="serviceDate"
+                :placeholder="$t('VIP.SERVICE_DATE')"
+                class="calendar-middle"
+              />
             </div>
 
             <div class="input-group-middle">
               <div class="passenger-selector bg-white">
                 <Button
                   type="button"
-                  class="passenger-btn"
+                  class="passenger-btn w-full"
                   @click="togglePassengerDropdown"
                 >
                   <i class="pi pi-users"></i>
-                  <span
-                    >{{ passengerCount }} adult{{ passengerCount > 1 ? 's' : '' }} •
-                    {{ childrenCount > 0 ? childrenCount + ' children' : 'no children' }}</span
-                  >
+                  <span>
+                    {{ passengerCount }} {{ $t('BOOKING.ADULT') }}{{ passengerCount > 1 ? 's' : '' }} •
+                    {{ childrenCount > 0 ? childrenCount + ' ' + $t('BOOKING.CHILD') + (childrenCount > 1 ? ($i18n.locale === 'fr' ? 's' : 'ren') : '') : $t('VIP.NO_CHILDREN') }}
+                  </span>
                 </Button>
                 <div v-if="showPassengerDropdown" class="passenger-dropdown">
                   <div class="passenger-type">
                     <div class="passenger-label">
-                      <div>Adults</div>
-                      <div class="passenger-sublabel">Over 12 yrs old</div>
+                      <div>{{ $t('BOOKING.ADULT') }}</div>
+                      <div class="passenger-sublabel">{{ $t('VIP.ADULT_DESCRIPTION') }}</div>
                     </div>
                     <div class="passenger-controls">
                       <button
@@ -65,18 +69,15 @@
                         <span class="custom-icon">−</span>
                       </button>
                       <span class="passenger-count">{{ passengerCount }}</span>
-                      <button
-                        class="counter-btn"
-                        @click="incrementPassengers"
-                      >
+                      <button class="counter-btn" @click="incrementPassengers">
                         <span class="custom-icon">+</span>
                       </button>
                     </div>
                   </div>
                   <div class="passenger-type">
                     <div class="passenger-label">
-                      <div>Children</div>
-                      <div class="passenger-sublabel">0-12 yrs old</div>
+                      <div>{{ $t('BOOKING.CHILD') }}</div>
+                      <div class="passenger-sublabel">{{ $t('VIP.CHILD_DESCRIPTION') }}</div>
                     </div>
                     <div class="passenger-controls">
                       <button
@@ -87,10 +88,7 @@
                         <span class="custom-icon">−</span>
                       </button>
                       <span class="passenger-count">{{ childrenCount }}</span>
-                      <button
-                        class="counter-btn"
-                        @click="incrementChildren"
-                      >
+                      <button class="counter-btn" @click="incrementChildren">
                         <span class="custom-icon">+</span>
                       </button>
                     </div>
@@ -100,25 +98,31 @@
             </div>
 
             <div class="input-group-last">
-              <InputText v-model="email" placeholder="Email" class="input-last" />
+              <InputText
+                v-model="email"
+                :placeholder="$t('USER.EMAIL')"
+                class="input-last bg-white"
+              />
             </div>
           </div>
 
           <div class="button-container">
             <Button
-              label="Check Price"
+              :label="$t('VIP.CHECK_PRICE')"
               class="check-price-btn"
               @click="checkPrice"
             />
-            <small class="disclaimer"
-              >By clicking "Check Price" you agree to receive email notifications.</small
-            >
+            <small class="disclaimer">
+              {{ $t('VIP.DISCLAIMER') }}
+            </small>
           </div>
         </div>
 
         <div class="trusted-by">
           <div class="logo-container">
-            <a href="https://www.royalairmaroc.com/" target="_blank"><img src="/public/RAM.png" alt="Forbes" class="logo" /></a>
+            <a href="https://www.royalairmaroc.com/" target="_blank">
+              <img src="/public/RAM.png" alt="Royal Air Maroc" class="logo" />
+            </a>
             <img src="https://placehold.co/100x40" alt="Points Guy" class="logo" />
             <img src="https://placehold.co/100x40" alt="Barron's" class="logo" />
           </div>
@@ -127,8 +131,10 @@
     </div>
   </div>
 </template>
-    
+
 <script>
+import { Dropdown, Calendar, Button, InputText } from 'primevue';
+
 export default {
   data() {
     return {
@@ -149,71 +155,76 @@ export default {
       ],
 
       serviceTypes: [
-        { name: 'Arrival Assistance', code: 'ARR' },
-        { name: 'Departure Assistance', code: 'DEP' },
-        { name: 'Connection Assistance', code: 'CON' },
-        { name: 'Full Service', code: 'FULL' }
+        { name: this.$t('BOOKING.ARRIVAL'), code: 'ARR' },
+        { name: this.$t('BOOKING.DEPARTURE'), code: 'DEP' },
+        { name: this.$t('BOOKING.CONNECTION'), code: 'CON' },
+        { name: this.$t('VIP.FULL_SERVICE'), code: 'FULL' }
       ]
-    }
+    };
+  },
+
+  components: {
+    Dropdown,
+    Calendar,
+    Button,
+    InputText
   },
 
   methods: {
     checkPrice() {
-      // Handle price check logic
       alert(
-        'Checking price for service at ' +
-          (this.selectedAirport ? this.selectedAirport.name : 'selected airport')
-      )
+        this.$t('VIP.CHECK_PRICE') + ' ' +
+          (this.selectedAirport ? this.selectedAirport.name : this.$t('BOOKING.AIRPORT'))
+      );
     },
 
     togglePassengerDropdown() {
-      this.showPassengerDropdown = !this.showPassengerDropdown
+      this.showPassengerDropdown = !this.showPassengerDropdown;
 
-      // Close dropdown when clicking outside
       if (this.showPassengerDropdown) {
         this.$nextTick(() => {
-          document.addEventListener('click', this.closePassengerDropdown)
-        })
+          document.addEventListener('click', this.closePassengerDropdown);
+        });
       }
     },
 
     closePassengerDropdown(event) {
-      const dropdown = this.$el.querySelector('.passenger-dropdown')
-      const button = this.$el.querySelector('.passenger-btn')
+      const dropdown = this.$el.querySelector('.passenger-dropdown');
+      const button = this.$el.querySelector('.passenger-btn');
 
       if (dropdown && !dropdown.contains(event.target) && !button.contains(event.target)) {
-        this.showPassengerDropdown = false
-        document.removeEventListener('click', this.closePassengerDropdown)
+        this.showPassengerDropdown = false;
+        document.removeEventListener('click', this.closePassengerDropdown);
       }
     },
 
     incrementPassengers() {
-      this.passengerCount++
+      this.passengerCount++;
     },
 
     decrementPassengers() {
       if (this.passengerCount > 1) {
-        this.passengerCount--
+        this.passengerCount--;
       }
     },
 
     incrementChildren() {
-      this.childrenCount++
+      this.childrenCount++;
     },
 
     decrementChildren() {
       if (this.childrenCount > 0) {
-        this.childrenCount--
+        this.childrenCount--;
       }
     }
   }
-}
+};
 </script>
-    
+
 <style scoped>
 .airport-vip-container {
-  @apply relative w-full max-w-[1300px] mx-auto min-h-[600px] text-white rounded-[40px] mt-2.5;
-  background-image: url('/public/flight-attendent.webp');
+  @apply relative max-md:w-[90%] md:w-full md:max-w-[1300px] mx-auto min-h-[600px] text-white rounded-[40px] mt-2.5;
+  background-image: url('/public/flight-attendant.webp');
   background-size: cover;
   background-position: center;
 }
@@ -224,7 +235,7 @@ export default {
 }
 
 .content-wrapper {
-  @apply w-[90%] max-w-[1200px] py-10;
+  @apply w-[91%] md:max-w-[1250px] py-10;
 }
 
 .header-text {
@@ -244,7 +255,7 @@ export default {
 }
 
 .form-inputs-row {
-  @apply flex flex-row;
+  @apply flex flex-row max-md:gap-2;
 }
 
 .input-group-first {
@@ -268,19 +279,19 @@ export default {
 }
 
 .calendar-middle {
-  @apply w-full h-12 rounded-none;
+  @apply w-full h-12 rounded-none bg-white;
 }
 
 .input-last {
-  @apply w-full h-12 rounded-r-md rounded-l-none;
+  @apply w-full h-12 md:rounded-r-md md:rounded-l-none;
 }
 
 .passenger-selector {
-  @apply relative bg-white;
+  @apply relative bg-white max-md:w-full;
 }
 
 .passenger-btn {
-  @apply text-gray-600 text-left flex items-center border border-gray-300 p-2 bg-white w-full h-12 rounded-none;
+  @apply text-gray-600 text-left flex items-center border border-gray-300 p-2 bg-white md:w-[full] h-12 rounded-none;
 }
 
 .passenger-btn i {
@@ -288,7 +299,7 @@ export default {
 }
 
 .passenger-dropdown {
-  @apply absolute top-full left-0 w-[130%] bg-white shadow-lg z-[1000] mt-1 p-4 border border-gray-200;
+  @apply absolute top-full left-0 max-md:w-full md:w-[130%] bg-white shadow-lg z-[1000] mt-1 p-4 border border-gray-200;
 }
 
 .passenger-type {
@@ -374,4 +385,5 @@ export default {
   .input-last {
     @apply rounded-md;
   }
-}</style>
+}
+</style>

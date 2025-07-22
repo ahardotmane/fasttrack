@@ -1,29 +1,30 @@
 <template>
   <div class="w-full flex flex-col">
-    <div class="w-fit mx-auto max-w-[40%]">
-      <h1 class="mt-10 font-sans font-semibold text-3xl">Three ways to travel with Fast Track</h1>
-      <p class="text-gray-500">
-        We provide three levels of service at 300+ airports, catering to passengers of all classes.
-        Please choose the level that best suits your needs below.
+    <div class="w-fit mx-auto md:max-w-[40%]">
+      <h1 class="mt-10 font-sans font-semibold text-3xl max-md:w-[80%] max-md:mx-auto">
+        {{ $t('FAST_TRACK.TITLE') }}
+      </h1>
+      <p class="text-gray-500 max-md:w-[80%] max-md:mx-auto">
+        {{ $t('FAST_TRACK.DESCRIPTION') }}
       </p>
     </div>
-    <div class="w-fit flex flex-row gap-x-10 mx-auto my-10">
-      <card-service />
-      <card-service
-        package-name="Gold Package"
+    <div class="w-fit flex md:flex-row max-md:flex-col gap-x-10 mx-auto my-10 max-md:gap-4">
+      <card-home />
+      <card-home
+        :package-name="$t('FAST_TRACK.GOLD_PACKAGE')"
         badge-color="#FFD700"
         subtitleColor="#000000"
-        title="VIP Salon"
-        subtitle="Exclusive comfort and service "
-        description="Indulge in luxury at exclusive VIP Lounge, where you can enjoy premium amenities and personalized service in a shared environment. Experience the convenience of our tarmac car service, providing direct access to and from the aircraft."
+        :title="$t('FAST_TRACK.VIP_SALON')"
+        :subtitle="$t('FAST_TRACK.VIP_SALON_SUBTITLE')"
+        :description="$t('FAST_TRACK.VIP_SALON_DESCRIPTION')"
       />
-      <card-service
-        package-name="Black Package"
+      <card-home
+        :package-name="$t('FAST_TRACK.BLACK_PACKAGE')"
         subtitleColor="#172476"
         badge-color="#000000"
-        title="VIP Private Suite"
-        subtitle="Unmatched luxury and privacy ✨"
-        description="Elevate your journey with our VIP Private Suite, offering supreme luxury and privacy. Relax in your private room, complete with personalized services and exclusive amenities. Our direct tarmac car service ensures seamless airplane transitions."
+        :title="$t('FAST_TRACK.VIP_PRIVATE_SUITE')"
+        :subtitle="$t('FAST_TRACK.VIP_PRIVATE_SUITE_SUBTITLE')"
+        :description="$t('FAST_TRACK.VIP_PRIVATE_SUITE_DESCRIPTION')"
       />
     </div>
   </div>

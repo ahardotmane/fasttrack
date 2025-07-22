@@ -13,7 +13,12 @@ import Review from '@/views/internal/review/Review.vue';
 import User from '@/views/internal/users/User.vue';
 import Role from '@/views/internal/roles/Role.vue';
 import Home from '@/views/Home.vue';
+import ServicesDetails from '@/views/ServicesDetails.vue';
+import CustomerQuestions from '@/views/CustomerQuestions.vue';
+import Locations from '@/views/Locations.vue';
 import SessionService from '@/services/common/SessionService';
+import Blogs from '@/views/Blogs.vue';
+import BlogDetails from '@/views/BlogDetails.vue';
 import {$t } from "@/plugins/i18n"
 import Booking from '@/views/internal/booking/Booking.vue';
 import Setting from '@/views/internal/settings/Setting.vue';
@@ -120,16 +125,36 @@ const router = baseUrl => {
         path: '/',
         name: 'Home',
         component: Home,
+        children:[  
+        ]
+      },
+      {
+        path: '/airport-services',
+        name: 'Airport Services',
+        component: ServicesDetails,
+      },
+      {
+        path: '/blogs',
+        name: 'Blogs',
+        component: Blogs,
         children:[
-          // {
-          //   path: '/',
-          //   name: 'airport-meet',
-          //   // component: Home,
-          //   children:[
-          //   ]
-          // },
           
         ]
+      },
+      {
+        path: '/blogs/:id',
+        name: 'Blog Details',
+        component: BlogDetails,
+      },
+      {
+        path: '/customer-questions',
+        name: 'Customer Questions',
+        component: CustomerQuestions,
+      },
+      {
+        path: '/locations',
+        name: 'Locations',
+        component: Locations,
       },
       {
         path: '/login',
