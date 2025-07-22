@@ -93,6 +93,35 @@ provide('scrollBottom', scrollBottomEmitter);
         <span class="ml-4 title">{{ titlePage }}</span>
       </div>
       <div class="post-header d-flex gap-15">
+        <Select 
+          v-model="selectedLanguage" 
+          v-if="!$vuetify.display.smAndDown"
+          :options="languages" 
+          optionLabel="name" 
+          optionValue="code"
+          :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')" 
+          class="language-chooser only-flag-select"
+          @update:modelValue="updateLocale"
+        >
+          <template #value="slotProps">
+            <span 
+                :class="`flag-icon flag-icon-${getFlagCode(slotProps.value)}`"
+                style="font-size: 16px;"
+              ></span>
+          </template>
+          <template #option="slotProps">
+            <div class="flex items-center">
+              <span 
+                :class="`flag-icon flag-icon-${getFlagCode(slotProps.option.code)} mr-2`"
+                style="font-size: 16px;"
+              ></span>
+              <span>{{ $t(slotProps.option.name) }}</span>
+            </div>
+          </template>
+          <template #header>
+            <div class="font-medium p-3">{{$t('LANGUAGES.AVAILABLE_LANGUAGES')}}</div>
+          </template>
+        </Select>
         <div id="menu-notification-activator" class="notif-btn d-flex flex-center">
           <v-badge :content="0" color="error" size="x-large">
             <v-icon class="icon-header logout-icon">mdi-bell</v-icon>
@@ -111,14 +140,16 @@ provide('scrollBottom', scrollBottomEmitter);
 </template>
 
 <script lang="ts">
+import Languages from '@/mixins/common/Languages';
+
 export default {
-  mixins: [Notifications],
+  mixins: [Notifications,Languages],
   components: {
     NotificationsContent
   },
   data() {
     return {
-      rightService: new RightsService(this)
+      rightService: new RightsService(this),
     }
   },
   methods: {

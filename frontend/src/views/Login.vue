@@ -66,7 +66,7 @@
           <button
             type="button"
             @click="toggleForm"
-            class="text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200"
+            class="text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200 ml-2"
           >
             {{ $t('AUTH.SIGN_UP') }}
           </button>
@@ -182,7 +182,7 @@
           <button
             type="button"
             @click="toggleForm"
-            class="text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200"
+            class="text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200  ml-2"
           >
             {{ $t('AUTH.SIGN_IN') }}
           </button>
@@ -197,13 +197,13 @@
     >
       <img
         v-if="!isSignUp"
-        src="/public/login-img.jpg"
+        src="/login-img.jpg"
         class="absolute inset-0 object-cover h-full w-[60%] transition-all duration-700 ease-in-out"
         :class="isSignUp ? 'ml-[100%]' : 'ml-[40%]'"
       />
       <img
         v-if="isSignUp"
-        src="/public/signup-img.jpg"
+        src="/signup-img.jpg"
         class="absolute inset-0 object-cover h-full w-[60%] transition-all duration-700 ease-in-out"
         :class="isSignUp ? 'ml-[100%]' : 'ml-[40%]'"
       />

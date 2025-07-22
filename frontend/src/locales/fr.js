@@ -400,10 +400,10 @@ export default {
     }
   },
   NAVIGATION: {
-    AVAILABLE_LANGUAGES: "Langues disponibles",
     HOME: "Acceuil",
     LOCATION: "emplacements",
     CONTACT_US: "Contactez nous",
+    BLOG:"Blog"
   },
   ARTICLES: {
     LATEST: "Quelques derniers articles",
@@ -456,5 +456,15 @@ export default {
       zag: "Aéroport de Zagora",
       ttu: "Aéroport Tétouan Sania Ramel"
     }
+  },
+  LANGUAGES: {
+    ENGLISH: "Anglais",
+    FRENCH: "Français",
+    SELECT_PLACEHOLDER: "Séléctionner la langue",
+    AVAILABLE_LANGUAGES: "Langues disponibles",
+  },
+  ERRORS:{
+    FETCH_REVIEWS:"Échec du chargement des avis. Veuillez réessayer ultérieurement.",
+    BLOG_FETCH_FAILED: "Échec du chargement des articles. Veuillez réessayer plus tard."
   }
 };

@@ -15,6 +15,7 @@
 @import 'sweetalert2/dist/sweetalert2.min.css';
 @import 'element-plus/dist/index.css';
 @import 'primeicons/primeicons.css';
+@import 'flag-icon-css/css/flag-icons.min.css';
 
 
 @import './override.css';

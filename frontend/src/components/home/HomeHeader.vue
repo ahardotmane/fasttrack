@@ -1,5 +1,5 @@
 <template>
-  <HeaderComponent class="  home-header d-flex -mt-20">
+  <HeaderComponent class=" home-header d-flex">
     
   </HeaderComponent>
 </template>

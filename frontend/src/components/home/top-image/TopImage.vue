@@ -121,7 +121,7 @@
         <div class="trusted-by">
           <div class="logo-container">
             <a href="https://www.royalairmaroc.com/" target="_blank">
-              <img src="/public/RAM.png" alt="Royal Air Maroc" class="logo" />
+              <img src="/RAM.png" alt="Royal Air Maroc" class="logo" />
             </a>
             <img src="https://placehold.co/100x40" alt="Points Guy" class="logo" />
             <img src="https://placehold.co/100x40" alt="Barron's" class="logo" />
@@ -224,7 +224,7 @@ export default {
 <style scoped>
 .airport-vip-container {
   @apply relative max-md:w-[90%] md:w-full md:max-w-[1300px] mx-auto min-h-[600px] text-white rounded-[40px] mt-2.5;
-  background-image: url('/public/flight-attendant.webp');
+  background-image: url('/flight-attendant.webp');
   background-size: cover;
   background-position: center;
 }

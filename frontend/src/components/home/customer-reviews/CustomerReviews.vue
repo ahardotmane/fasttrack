@@ -31,7 +31,8 @@
 </template>
 
 <script>
-import ReviewCard from './review-card/ReviewCard.vue'
+import ReviewCard from './review-card/ReviewCard.vue';
+import ReviewService from '@/services/business/ReviewService'
 
 export default {
   name: 'ReviewsCarousel',
@@ -43,7 +44,8 @@ export default {
       reviews: [],
       currentIndex: 0,
       loading: false,
-      error: null
+      error: null,
+      reviewsService:new ReviewService(this)
     }
   },
   computed: {
@@ -51,35 +53,32 @@ export default {
       return this.reviews.length > 0 ? this.reviews[this.currentIndex] : null
     }
   },
-  async mounted() {
-    await this.fetchReviews()
+  created() {
+    this.fetchReviews()
   },
   methods: {
-    async fetchReviews() {
-      this.loading = true
-      this.error = null
-      
-      try {
-        const response = await fetch('https://fasttrack-app-f97fd32bffc8.herokuapp.com/api/rates')
-        
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`)
+    fetchReviews() {
+      this.reviewsService.getReviewsUnblocking({
+        beforeSend:()=>{
+          this.loading = true;
+          this.error = null;
+        },
+        onComplete:()=>{
+          this.loading = false;
+        },
+        onSuccess:(data)=>{
+          this.reviews = data.map(review => ({
+            ...review,
+            // Ensure we have the required fields
+            description: review.description || '',
+            rate: review.rate || 5,
+            createdAt: review.createdAt || new Date().toISOString()
+          }))
+        },
+        onError:(err)=>{
+          this.error = this.$t('ERRORS.FETCH_REVIEWS')
         }
-        
-        const data = await response.json()
-        this.reviews = data.map(review => ({
-          ...review,
-          // Ensure we have the required fields
-          description: review.description || '',
-          rate: review.rate || 5,
-          createdAt: review.createdAt || new Date().toISOString()
-        }))
-      } catch (error) {
-        console.error('Error fetching reviews:', error)
-        this.error = 'Failed to load reviews. Please try again later.'
-      } finally {
-        this.loading = false
-      }
+      })
     },
     
     nextReview() {

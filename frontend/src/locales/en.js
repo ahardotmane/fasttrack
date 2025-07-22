@@ -34,8 +34,6 @@ export default {
       'The password must be at least 8 characters long and contain: 1 uppercase letter, 1 lowercase letter, 1 number, and ≥ 5 distinct characters',
     CONFIRMATION_ERROR: 'Passwords do not match',
     CONFIRM_DESACTIVATE_USER: 'Are you sure you want to deactivate this account?',
-    CONFIRM_ACTIVATE_USER: 'Are you sure you want to activate this account?'
-    CONFIRM_DESACTIVATE_USER: 'Are you sure you want to desactivate this account?',
     CONFIRM_ACTIVATE_USER: 'Are you sure you want to activate this account?',
     MODIFICATION_SUCCEED: 'User modified successfully',
     ADDED_SUCCES: 'User added successfully',
@@ -61,8 +59,6 @@ export default {
     CODE: 'Code',
     STATUT: 'Status',
     CONFIRM_DESACTIVATE_ROLE: 'Are you sure you want to deactivate this role?',
-    CONFIRM_ACTIVATE_ROLE: 'Are you sure you want to activate this role?'
-    CONFIRM_DESACTIVATE_ROLE: 'Are you sure you want to desactivate this role?',
     CONFIRM_ACTIVATE_ROLE: 'Are you sure you want to activate this role?',
     MODIFICATION_SUCCEED: 'Role modified successfully',
     ADD_SUCCEED: 'Role added successfully',
@@ -216,17 +212,13 @@ export default {
     PENDING_PAYMENT: 'Pending Payment',
     MODIFICATION_SUCCEED: 'Booking modified successfully',
     DELETED_SUCCES: 'Booking deleted successfully',
-    ADDED_SUCCES: 'Booking added successfully',
-    SEARCH_PLACEHOLDER: 'First name/Last name/Airport/Email/Phone',
-    AVAILABLE: 'Available bookings'
+    ADDED_SUCCES: 'Booking added successfully'
   },
   SETTINGS: {
     TITLE: 'Settings',
     DETAIL: 'Parameter details',
     MODIFICATION: 'Edit a parameter',
-    DETAIL: 'Details of parameter',
     ADD: 'Add new parameter',
-    MODIFICATION: 'Change a parameter',
     LABEL: 'Label',
     TYPE: 'Type',
     VALUE: 'Value',
@@ -276,11 +268,8 @@ export default {
     MODIFIED_SUCCES: 'Blog has been successfully modified',
     DELETED_SUCCES: 'Blog has been successfully deleted',
     SEARCH_PLACEHOLDER: 'Title/Description/Tags/Metadata',
-  }
-}
-
-    VALUE: 'Value'
   },
+  VALUE: 'Value',
   VIP: {
     TITLE: 'VIP',
     TAGLINE: 'VIP',
@@ -412,10 +401,10 @@ export default {
     }
   },
   NAVIGATION: {
-    AVAILABLE_LANGUAGES: "Available Languages",
     HOME: "Home",
     LOCATION: "Location",
-    CONTACT_US: "Contact Us"
+    CONTACT_US: "Contact Us",
+    BLOG:"Blog"
   },
   ARTICLES: {
     LATEST: "Some Latest Articles",
@@ -467,5 +456,15 @@ export default {
       zag: "Zagora Airport",
       ttu: "Tetouan Sania Ramel Airport"
     }
+  },
+  LANGUAGES: {
+    ENGLISH: "English",
+    FRENCH: "French",
+    SELECT_PLACEHOLDER: "Select language",
+    AVAILABLE_LANGUAGES: "Available Languages",
+  },
+  ERRORS:{
+    FETCH_REVIEWS:"Failed to load reviews. Please try again later.",
+    BLOG_FETCH_FAILED: "Failed to load articles. Please try again later."
   }
 };

@@ -11,19 +11,19 @@
         :title="$t('WHY_CHOOSE.VIP_ARRIVAL.TITLE')"
         :description="$t('WHY_CHOOSE.VIP_ARRIVAL.DESCRIPTION')"
         :button-text="$t('WHY_CHOOSE.VIP_ARRIVAL.BUTTON')"
-        image-src="/public/vip-arrival.jpg"
+        image-src="/vip-arrival.jpg"
       />
       <why-features 
         :title="$t('WHY_CHOOSE.VIP_DEPARTURE.TITLE')"
         :description="$t('WHY_CHOOSE.VIP_DEPARTURE.DESCRIPTION')"
         :button-text="$t('WHY_CHOOSE.VIP_DEPARTURE.BUTTON')"
-        image-src="/public/vip-departure.jpg"
+        image-src="/vip-departure.jpg"
       />
       <why-features 
         :title="$t('WHY_CHOOSE.VIP_LOUNGE.TITLE')"
         :description="$t('WHY_CHOOSE.VIP_LOUNGE.DESCRIPTION')"
         :button-text="$t('WHY_CHOOSE.VIP_LOUNGE.BUTTON')"
-        image-src="/public/vip-lounge.jpg"
+        image-src="/vip-lounge.jpg"
       />
     </div>
   </div>

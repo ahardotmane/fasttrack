@@ -176,3 +176,12 @@ textarea::-webkit-scrollbar {
 .Toastify__toast-container{
     z-index: 100000000000000 !important;
 }
+
+.only-flag-select{
+  border: none !important;
+}
+
+
+.only-flag-select .p-select-dropdown {
+  display: none !important;
+}

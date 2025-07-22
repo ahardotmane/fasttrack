@@ -1,8 +1,5 @@
 <template>
   <div>
-    <!-- Flag Icons CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/css/flag-icons.min.css" />
-    
     <ButtonScrollTop />
     <nav class="nb-default w-100">
       <div class="nb-container d-flex flex-aligned mx-auto w-100">
@@ -32,8 +29,8 @@
           <router-link to="/locations" class="nb-link">
             <v-icon>mdi-map-marker-radius-outline</v-icon> {{$t('NAVIGATION.LOCATION')}}
           </router-link>
-          <router-link to="/support" class="nb-link">
-            <v-icon>mdi-star-shooting</v-icon> {{ $t('REVIEWS.TITLE') }}
+          <router-link to="/blogs" class="nb-link">
+            <v-icon>mdi-post</v-icon> {{ $t('NAVIGATION.BLOG') }}
           </router-link>
           <!-- <router-link v-if="!isWPPApp" to="/login" class="nb-link">
             <v-icon>{{
@@ -53,27 +50,27 @@
           :options="languages" 
           optionLabel="name" 
           optionValue="code"
-          placeholder="Select Language" 
-          class="language-chooser ml-auto mr-6"
-          @update:modelValue="updateLocale"
+          :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')" 
+          class="language-chooser only-flag-select"
+          @update:modelValue="modifyLocale"
         >
           <template #value="slotProps">
             <span 
-                :class="`fi fi-${getFlagCode(slotProps.value)} mr-2`"
+                :class="`flag-icon flag-icon-${getFlagCode(slotProps.value)} mr-2`"
                 style="font-size: 16px;"
               ></span>
           </template>
           <template #option="slotProps">
             <div class="flex items-center">
               <span 
-                :class="`fi fi-${getFlagCode(slotProps.option.code)} mr-2`"
+                :class="`flag-icon flag-icon-${getFlagCode(slotProps.option.code)} mr-2`"
                 style="font-size: 16px;"
               ></span>
-              <span>{{ slotProps.option.name }}</span>
+              <span>{{ $t(slotProps.option.name) }}</span>
             </div>
           </template>
           <template #header>
-            <div class="font-medium p-3">{{$t('NAVIGATION.AVAILABLE_LANGUAGES')}}</div>
+            <div class="font-medium p-3">{{$t('LANGUAGES.AVAILABLE_LANGUAGES')}}</div>
           </template>
         </Select>
 
@@ -140,17 +137,17 @@
             :options="languages"
             optionLabel="name"
             optionValue="code"
-            placeholder="Select Language"
+            :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')"
             class="mobile-language-chooser"
-            @update:modelValue="updateLocale"
+            @update:modelValue="modifyLocale"
           >
             <template #value="slotProps">
               <div v-if="slotProps.value" class="flex items-center">
                 <span 
-                  :class="`fi fi-${getFlagCode(slotProps.value)} mr-2`"
+                  :class="`flag-icon flag-icon-${getFlagCode(slotProps.value)} mr-2`"
                   style="font-size: 16px;"
                 ></span>
-                <span>{{ getLanguageName(slotProps.value) }}</span>
+                <span>{{ $t(getLanguageName(slotProps.value)) }}</span>
               </div>
               <span v-else>
                 Select Language
@@ -159,17 +156,17 @@
             <template #option="slotProps">
               <div class="flex items-center">
                 <span 
-                  :class="`fi fi-${getFlagCode(slotProps.option.code)} mr-2`"
+                  :class="`flag-icon flag-icon-${getFlagCode(slotProps.option.code)} mr-2`"
                   style="font-size: 16px;"
                 ></span>
-                <span>{{ slotProps.option.name }}</span>
+                <span>{{ $t(slotProps.option.name) }}</span>
               </div>
             </template>
             <template #dropdownicon>
               <i class="pi pi-globe" />
             </template>
             <template #header>
-              <div class="font-medium p-3">{{$t('NAVIGATION.AVAILABLE_LANGUAGES')}}</div>
+              <div class="font-medium p-3">{{$t('LANGUAGES.AVAILABLE_LANGUAGES')}}</div>
             </template>
           </Select>
         </div>
@@ -192,9 +189,11 @@
 <script>
 import SessionService from '@/services/common/SessionService'
 import ButtonScrollTop from '@/components/app/ButtonScrollTop.vue'
-import Select from 'primevue/select'
+import Select from 'primevue/select';
+import Languages from '@/mixins/common/Languages';
 
 export default {
+  mixins:[Languages],
   props: {
     hideLogin: {
       type: Boolean,
@@ -206,12 +205,7 @@ export default {
   data() {
     return {
       sessionService: SessionService,
-      showMobile: false,
-      selectedLanguage: this.getStoredLanguage(),
-      languages: [
-        { name: 'English', code: 'en' },
-        { name: 'Français', code: 'fr' }
-      ]
+      showMobile: false
     }
   },
   components: {
@@ -225,50 +219,12 @@ export default {
   watch: {
     $route() {
       this.showMobile = false
-    },
-    selectedLanguage(newVal) {
-      this.$i18n.locale = newVal
-      this.saveLanguageToStorage(newVal)
     }
   },
   methods: {
-    getStoredLanguage() {
-      // Get language from localStorage, fallback to current i18n locale or 'en'
-      const storedLanguage = localStorage.getItem('selectedLanguage')
-      return storedLanguage || this.$i18n.locale || 'en'
-    },
-
-    saveLanguageToStorage(language) {
-      // Save language to localStorage
-      localStorage.setItem('selectedLanguage', language)
-    },
-
-    initializeLanguage() {
-      // Set the i18n locale to the stored language on component initialization
-      const storedLanguage = this.getStoredLanguage()
-      this.$i18n.locale = storedLanguage
-      this.selectedLanguage = storedLanguage
-    },
-
-    updateLocale(value) {
-      this.selectedLanguage = value
-      this.$i18n.locale = value
-      this.saveLanguageToStorage(value)
+    modifyLocale(value) {
+      this.updateLocale(value);
       this.showMobile = false // Close mobile sidebar on language change
-    },
-
-    getLanguageName(code) {
-      const language = this.languages.find(lang => lang.code === code)
-      return language ? language.name : code
-    },
-
-    getFlagCode(languageCode) {
-      // Map language codes to flag codes
-      const flagMap = {
-        'en': 'gb', // English -> Great Britain flag
-        'fr': 'fr'  // French -> France flag
-      }
-      return flagMap[languageCode] || languageCode
     }
   }
 }
@@ -329,12 +285,6 @@ a.router-link-active.nb-link {
 
 .logo {
   width: 170px;
-}
-
-/* Language Chooser Styles */
-.language-chooser {
-  margin: 10px;
-  max-width: 6rem;
 }
 
 .language-chooser :deep(.p-select) {

@@ -40,39 +40,47 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-import BlogListCard from '../cards/BlogListCard.vue'
+<script>
+import BlogListCard from '../cards/BlogListCard.vue';
+import BlogService from '@/services/business/BlogService'
 
-const blogs = ref([])
-const loading = ref(true)
-const error = ref(null)
-
-const fetchBlogs = async () => {
-  try {
-    loading.value = true
-    error.value = null
-    
-    const response = await fetch('https://fasttrack-app-f97fd32bffc8.herokuapp.com/api/blogs')
-    
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
+export default {
+  components: {
+    BlogListCard
+  },
+  data() {
+    return {
+      blogs: [],
+      loading: true,
+      error: null,
+      blogService:new BlogService(this)
+    };
+  },
+  methods: {
+    fetchBlogs() {
+      this.blogService.getBlogs({
+        beforeSend: () => {
+          this.error = null;
+          this.loading = true;
+        },
+        onSuccess: (data) => {
+          this.blogs = data;
+        },
+        onError: (error) => {
+          this.error = this.$t('ERRORS.BLOG_FETCH_FAILED');
+        },
+        onComplete: () => {
+          this.loading = false;
+        }
+      });
     }
-    
-    const data = await response.json()
-    blogs.value = data
-  } catch (err) {
-    console.error('Error fetching blogs:', err)
-    error.value = 'Failed to load articles. Please try again later.'
-  } finally {
-    loading.value = false
+  },
+  created() {
+    this.fetchBlogs();
   }
-}
-
-onMounted(() => {
-  fetchBlogs()
-})
+};
 </script>
+
 
 <style scoped>
 </style>

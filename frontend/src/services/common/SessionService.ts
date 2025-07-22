@@ -55,7 +55,7 @@ class SessionService{
     public destroySession(){
         this.clearSession();
         //router.push("/login");
-        location.reload()
+        location.href = "/login";
     }
 
     public storeLoginData(data:any){

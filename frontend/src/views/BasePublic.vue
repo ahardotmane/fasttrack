@@ -3,19 +3,19 @@
 </script>
 
 <template>
-    <div>
-        <home-header />
-        <top-image />
-        <offers />
-        <customer-reviews />
-        <why-component />
-        <blogs-list />
+    <home-header />
+    <div class="public-wrapper">
         <router-view></router-view>
-        <footer-component />
     </div>
+    <footer-component />
 </template>
 
 <style scoped>
+    .public-wrapper{
+       padding-top: 100px;
+       min-height: calc(100vh - 64px);
+    }
+    
     .home-title {
         font-size: 30px;
         text-align: center;
@@ -30,7 +30,12 @@
         font-size: 16px;
     }
     .home-header {
-        padding-top: 80px;
+        position: fixed;
+        background: white;
+        z-index: 1000;
+        width: 100%;
+        top: 0;
+        max-height: 100px;
     }
     .home-header .nb-default {
         border-bottom: 1px solid #F5F5F5;

@@ -14,20 +14,38 @@ export default class BlogService extends ContextService {
       this.router = router;
   }
 
-  public getBlogs(){
-    try {
-      const data = blogs;
-      return data;
-    } catch (error) {
-      console.error('Error loading blogs:', error);
-      return [];
-    }
-  };
+  public getBlogs(callback: HttpCallback) {
+    this.getApp().blockScreen();
+    callback?.beforeSend();
 
-  public getBlogById(id){
-    return blogs.find(blog => blog.id === id);
+    this.axios.get(`${BLOGS_PATH}`)
+      .then(response => {
+        callback?.onSuccess(response.data);
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
   }
 
+  public getBlogById(id: number, callback: HttpCallback) {
+    this.getApp().blockScreen();
+    callback?.beforeSend();
+    this.axios.get(`${BLOGS_PATH}/${id}`)
+      .then(response => {
+        callback?.onSuccess(response.data);
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  }
   public saveBlog(blog: any, callback: HttpCallback, link?: string) {
     this.getApp().blockScreen();
     this.axios.post(BLOGS_PATH, blog)
@@ -66,13 +84,13 @@ export default class BlogService extends ContextService {
       .then(response => {
         NotificationService.successSwal('Success', $t('BLOG.DELETED_SUCCES'));
         if (callback) {
-          callback.onSuccess(response.data);
+          callback?.onSuccess(response.data);
         }
       })
       .catch(error => {
         NotificationService.errorSwal('Error', error.response.data?.message);
         if (callback) {
-          callback.onError(error);
+          callback?.onError(error);
         }
       }).finally(() => {
         this.getApp().releaseScreen();

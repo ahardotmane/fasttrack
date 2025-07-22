@@ -38,5 +38,18 @@ export default class ReviewService extends ContextService {
         this.getApp().releaseScreen();
       });
   }
+
+  getReviewsUnblocking(callback: HttpCallback){
+    callback.beforeSend();
+    this.axios.get(`${REVIEWS_PATH}`)
+      .then(response => {
+        callback.onSuccess(response.data);
+      })
+      .catch(error => {
+          callback.onError(error);
+      }).finally(() => {
+        callback.onComplete();
+      });
+  }
   
 }

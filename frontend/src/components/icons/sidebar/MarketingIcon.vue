@@ -1,6 +1,6 @@
 <template>
     <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
-        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="currentColor" stroke-width="100">
             <path d="M2495 4951 c-63 -17 -103 -41 -180 -108 -94 -81 -112 -110 -93 -150
             17 -35 57 -58 89 -50 13 4 61 38 106 76 120 101 163 104 267 17 129 -109 144
             -114 192 -73 20 17 27 33 27 57 0 30 -10 44 -79 107 -43 40 -102 84 -131 98

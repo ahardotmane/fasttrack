@@ -171,7 +171,7 @@
   <style scoped>
   .airport-vip-container {
     @apply relative w-full max-w-[1300px] mx-auto h-[400px] text-white rounded-[40px] mt-2.5;
-    background-image: url('/public/Dakhla.jpg');
+    background-image: url('/Dakhla.jpg');
     background-size: cover;
     background-position: center;
   }

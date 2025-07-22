@@ -2,7 +2,7 @@
   <div class="relative h-[22rem] w-[26rem] max-md:max-w-[18rem] max-md:h-[18rem] rounded-2xl p-3 flex flex-col cursor-pointer">
     <div class="relative w-full h-[80%] max-md:max-w-[18rem] overflow-hidden rounded-3xl">
       <img 
-        :src="blog.photoUrl || '/public/dubai.jpeg'" 
+        :src="blog.photoUrl || '/dubai.jpeg'" 
         :alt="blog.title"
         class="absolute h-full w-full object-cover hover:scale-110 transition-all duration-500 max-md:max-w-[18rem]"
         @error="handleImageError"
@@ -47,7 +47,7 @@ const props = defineProps({
 
 const handleImageError = (event) => {
   // Fallback to default image if the blog image fails to load
-  event.target.src = '/public/dubai.jpeg'
+  event.target.src = '/dubai.jpeg'
 }
 
 const formatDate = (dateString) => {

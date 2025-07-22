@@ -93,7 +93,7 @@ export default {
           title: "Ultimate Travel Guide to Dubai: Hidden Gems and Must-Visit Attractions",
           description: "Discover the most amazing places in Dubai, from luxurious hotels to traditional souks and modern architectural marvels.",
           time: "2025-07-15T10:30:00.000Z",
-          photoUrl: "/public/dubai.jpeg",
+          photoUrl: "/dubai.jpeg",
           tags: ["Travel", "Dubai", "Guide", "Tourism"],
           meta: {
             title: "Dubai Travel Guide - Hidden Gems",
@@ -105,7 +105,7 @@ export default {
           title: "Essential Airport Tips: Navigate Any Terminal Like a Pro",
           description: "Master the art of air travel with these insider tips for making your airport experience smooth and stress-free.",
           time: "2025-07-12T14:20:00.000Z",
-          photoUrl: "/public/airport-tips.jpg",
+          photoUrl: "/airport-tips.jpg",
           tags: ["Travel", "Airport", "Tips", "Flying"],
           meta: {
             title: "Airport Navigation Tips",
@@ -117,7 +117,7 @@ export default {
           title: "Best Business Class Lounges Around the World",
           description: "Experience luxury at 30,000 feet with our comprehensive review of the world's most exclusive airline lounges.",
           time: "2025-07-10T09:15:00.000Z",
-          photoUrl: "/public/business-lounge.jpg",
+          photoUrl: "/business-lounge.jpg",
           tags: ["Business Class", "Lounges", "Luxury", "Airlines"],
           meta: {
             title: "World's Best Business Lounges",
@@ -129,7 +129,7 @@ export default {
           title: "Digital Nomad's Guide to Remote Work Destinations",
           description: "Find the perfect destination for remote work with reliable wifi, great coffee, and inspiring environments.",
           time: "2025-07-08T16:45:00.000Z",
-          photoUrl: "/public/remote-work.jpg",
+          photoUrl: "/remote-work.jpg",
           tags: ["Remote Work", "Digital Nomad", "Travel", "Productivity"],
           meta: {
             title: "Best Remote Work Destinations",
@@ -141,7 +141,7 @@ export default {
           title: "Sustainable Travel: How to Reduce Your Carbon Footprint",
           description: "Learn how to travel responsibly and minimize your environmental impact while still exploring the world.",
           time: "2025-07-05T11:30:00.000Z",
-          photoUrl: "/public/sustainable-travel.jpg",
+          photoUrl: "/sustainable-travel.jpg",
           tags: ["Sustainable", "Eco-Friendly", "Travel", "Environment"],
           meta: {
             title: "Sustainable Travel Guide",
@@ -153,7 +153,7 @@ export default {
           title: "Food Tourism: Culinary Adventures Around the Globe",
           description: "Embark on a delicious journey exploring local cuisines, street food, and fine dining experiences worldwide.",
           time: "2025-07-02T13:20:00.000Z",
-          photoUrl: "/public/food-tourism.jpg",
+          photoUrl: "/food-tourism.jpg",
           tags: ["Food", "Cuisine", "Travel", "Culture"],
           meta: {
             title: "Global Food Tourism Guide",

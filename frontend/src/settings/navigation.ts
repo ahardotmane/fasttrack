@@ -3,7 +3,7 @@ import {$t} from "@/plugins/i18n"
 export default [
   {
     "title": $t("BLOG.TITLE"),
-    "path": "/blogs",
+    "path": "/blogs/management",
     "icons": null,
     "roles": [],
     "svg": 'BlogIcon',
