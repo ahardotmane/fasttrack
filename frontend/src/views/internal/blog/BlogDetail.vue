@@ -1,72 +1,145 @@
 <template>
   <div class="card my-4">
     <div class="bg-light rounded-4 p-4">
-      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
-        <h3 class="fw-bold mb-2 mb-md-0">{{ blog.title }}</h3>
-      </div>
-      <div class="mb-3 d-flex flex-wrap gap-3">
-        <span class="badge bg-light text-dark border"><i class="far fa-clock me-1"></i> {{ daysAgo(blog.date) }} ago</span>
-        <span class="badge bg-light text-dark border"><i class="mdi mdi-comment me-1"></i> {{ blog.comments_count }}</span>
-        <span class="badge bg-light text-dark border"><i class="mdi mdi-thumb-up me-1"></i> 124</span>
-      </div>
-      <img :src="blog.image" class="img-fluid rounded mb-4" style="max-height:500px; object-fit:cover; width:100%;">
-      <div class="mb-4">
-        <p class="mb-3 text-secondary">{{ blog.description }}</p>
-        <p>{{ blog.content }}</p>
-        <h6 class="fw-bold mt-4">Commodo ultrices orci tempus et fermentum, pellentesque ultricies.</h6>
-        <ul>
-          <li>Fermentum neque odio laoreet morbi sit. Venenatis in quam ut non.</li>
-          <li>Enim in porta facilisi a vulputate fermentum, morbi. Consequat, id praesent tristique euismod pellentesque.</li>
-          <li>Implements This is an external link</li>
-          <li>Scelerisque ultricies tincidunt lectus faucibus non morbi sed nibh varius. Quam a, habitasse egestas eleifend.</li>
-        </ul>
-        <div class="mt-3">
-          <button class="btn btn-success btn-sm"><i class="fas fa-edit"></i> Edit Post</button>
-        </div>
-      </div>
-      <!-- Comments Section -->
-      <div>
-        <div class="mb-3">
-            {{ $t('BLOG.COMMENTS') }} <Badge severity="secondary">{{blog.comments.length}}</Badge>
-        </div>
-        <div v-for="comment in blog.comments" :key="comment.id" class="bg-white rounded-3 p-3 mb-2 border">
-          <div class="d-flex align-items-center mb-2">
-            <img :src="comment.avatar" class="rounded-circle me-2" style="width:36px; height:36px;">
-            <div>
-              <div class="fw-semibold">{{ comment.name }}</div>
-              <div class="text-muted small">{{ comment.date }}</div>
-            </div>
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <InputText type="text" class="form-control mb-3" :placeholder="$t('BLOG.LABEL')" v-model="form.title" :invalid="submitted && !form.title" required="true"/>
+          <small v-if="submitted && !form.title" class="text-red">{{$t('REQUIRED.TITLE')}}</small>
+          <div class="mb-3">
+            <FileUpload mode="basic" accept="image/*"  @select="onFileSelect" :invalid="submitted && !form.photoUpload" customUpload auto severity="secondary" class="w-100 mb-2" />
+            <img v-if="src" :src="src" alt="Image" class="shadow-md rounded-xl w-full" style="height: 300px;" />
+            <small v-if="submitted && !form.photoUpload" class="text-red">{{$t('REQUIRED.IMAGE')}}</small>
           </div>
-          <div class="text-secondary">{{ comment.text }}</div>
+          <Editor v-model="form.description" editorStyle="height:180px" class="mb-3" aria-required="true" :invalid="submitted && !form.description"/>
+          <small v-if="submitted && !form.description" class="text-red">{{$t('REQUIRED.DESCRIPTION')}}</small>
         </div>
+        <div class="col-12 col-lg-4">
+            <CustomCard style="overflow: hidden; margin-bottom: 1rem;">
+                <template #title><div class="fw-bold mb-2">{{ $t('BLOG.TAG')}}</div></template>
+                <template #content>
+                    <InputGroup class="mb-3" :invalid="submitted && !form.tags?.length">
+                        <InputText
+                          :placeholder="$t('BLOG.TAG')"
+                          v-model="form.tag"
+                        />
+                        <InputGroupAddon>
+                            <Button icon="mdi mdi-check-circle" severity="secondary"  @click="form.tag ? form.tags.push(form.tag) : ''; form.tag = ''" />
+                        </InputGroupAddon>
+                    </InputGroup>
+                    <small v-if="submitted && !form.tags?.length" class="text-red">{{$t('REQUIRED.TAG')}}</small>
+                    <div>
+                      <span v-for="(tag, idx) in form.tags" :key="tag" class="d-inline-block mb-2 me-1">
+                        <Tag :value="tag" severity="info" class="mb-2 me-1">
+                          <span class="d-flex align-items-center">
+                            {{ tag }}
+                            <i
+                              class="mdi mdi-close ms-2"
+                              style="cursor:pointer; font-size:1rem; font-family: 'Material Design Icons';"
+                              @click.stop="removeTag(idx)"
+                              title="Remove tag"
+                            ></i>
+                          </span>
+                        </Tag>
+                      </span>                 
+                    </div>
+                </template>
+            </CustomCard>
+            <CustomCard>
+                <template #title><div class="fw-bold mb-2">{{ $t('BLOG.META') }}</div></template>
+                <template #content>
+                  <InputText class="form-control mb-2" :placeholder="$t('BLOG.LABEL')" v-model="form.metaTitle" :invalid="submitted && !form.metaTitle" required="true"/>
+                  <small v-if="submitted && !form.metaTitle" class="text-red">{{$t('REQUIRED.META_TITLE')}}</small>
+                  <Textarea class="form-control mb-2" rows="3" cols="30" :placeholder="$t('BLOG.DESCRIPTION')" v-model="form.metaDescription" :invalid="submitted && !form.metaDescription" required="true"/>
+                  <small v-if="submitted && !form.metaDescription" class="text-red">{{$t('REQUIRED.META_DESCRIPTION')}}</small>
+                </template>
+            </CustomCard>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-3">
+        <CancelIconBtn  icon="mdi mdi-close" @click="reset" >
+          {{ $t('GLOBAL.BACK') }}
+        </CancelIconBtn>
+        <SaveIconBtn icon="mdi mdi-check" @click="saveData">
+          {{ $t('GLOBAL.SAVE') }}
+        </SaveIconBtn>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import FileUpload from 'primevue/fileupload';
+import { default as CustomCard } from 'primevue/card';
+import Editor from 'primevue/editor';
+import Button from 'primevue/button';
+import Textarea from 'primevue/textarea';
+import {$t } from "@/plugins/i18n";
 import BlogService from "@/services/business/BlogService";
 
 export default {
+  components: {
+    FileUpload,
+    CustomCard,
+    Editor,
+    Button,
+    Textarea
+  },
   data() {
     return {
-        blogService: new BlogService(),
-        blog: {}
+      src: null,
+      blog: {},
+      submitted: false,
+      form: {
+        title: '',
+        description: '',
+        photoUpload: '',
+        tags: [],
+        tag: '',
+        metaTitle: '',
+        metaDescription: ''
+      },
+      blogService: new BlogService(this, this.$router)
     }
   },
   methods: {
     getBlogDetail(id){
         this.blog = this.blogService.getBlogById(id);
+        this.form = {
+          title: this.blog.title,
+          description: this.blog.description,
+          photoUpload: '',
+          tags: this.blog.tags || [],
+          tag: '',
+          metaTitle: this.blog.meta.title,
+          metaDescription: this.blog.meta.description
+        }
+        this.src = this.blog.photoUrl;
     },
-    daysAgo(dateStr) {
-      const date = new Date(dateStr.split('/').reverse().join('-'));
-      const now = new Date();
-      const diff = Math.floor((now - date) / (1000 * 60 * 60 * 24));
-      return diff > 0 ? `${diff} day${diff > 1 ? 's' : ''}` : 'Today';
+    onFileSelect(event) {
+      const file = event.files[0];
+      const reader = new FileReader();
+
+      reader.onload = async (e) => {
+          this.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      this.form.photoUpload = file;
+    },
+    removeTag(idx) {
+      this.form.tags.splice(idx, 1);
+    },
+    saveData(){
+      this.submitted = true;
+      const isValid = this.form.title && this.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
+      && this.form.tags?.length > 0;
+      if (!isValid) return;
+      this.blogService.editBlogBlog(this.form,this.blog.id);
+    },reset(){
+      this.$router.push({ name: 'Blogs' });
     }
   },
   created() {
-    this.getBlogDetail(parseInt(this.$route.params.id));
+    this.getBlogDetail(this.$route.params.id);
   }
 }
 </script>

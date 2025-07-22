@@ -1,6 +1,6 @@
 <template>
     <Dialog v-model:visible="showDialog" :style="{ width: '600px' }" :header="idEdit?$t('BOOKING.MODIFICATION'):$t('BOOKING.ADD')" :modal="true" @after-hide="afterHide">
-        <div class="flex gap-6">
+        <div class="flex flex-col gap-6">
             <div class="flex-col">
                 <div>
                     <label for="lastname" class="block font-bold mb-3">{{$t('USER.FIRSTNAME')}}<span class="text-red">*</span></label>

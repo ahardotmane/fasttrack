@@ -42,6 +42,7 @@ declare module 'vue' {
     DragFileInput: typeof import('./src/components/inputs/DragFileInput.vue')['default']
     EditBookingBtn: typeof import('./src/components/buttons/EditBookingBtn.vue')['default']
     EditBookingIcon: typeof import('./src/components/icons/common/EditBookingIcon.vue')['default']
+    EditIcon: typeof import('./src/components/icons/common/EditIcon.vue')['default']
     EuroIcon: typeof import('./src/components/icons/sidebar/EuroIcon.vue')['default']
     ExpandedBtn: typeof import('./src/components/buttons/ExpandedBtn.vue')['default']
     FaCameraComponent: typeof import('./src/components/icons/sidebar/FaCameraComponent.vue')['default']

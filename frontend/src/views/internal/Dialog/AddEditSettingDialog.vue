@@ -88,7 +88,7 @@ export default {
         updateOne(data){
             this.afterHide();
             this.settingForm = {...data};
-            this.idEdit = data.id;
+            this.idEdit = data.name;
             this.showDialog = true;
         }
     }

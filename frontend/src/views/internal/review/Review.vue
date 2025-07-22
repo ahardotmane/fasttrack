@@ -26,11 +26,12 @@
         </thead>
         <tbody>
             <tr v-for="(review, index) in paginatedReviews" :key="index">
-            <td >{{ review.author }}</td>
-            <td>{{ review.date }}</td>
-            <td>{{ review.rating ?? $t('REVIEWS.NO_RATING') }} ⭐</td>
+            <td >{{ review.createdBy }}</td>
+            <td>{{ review.createdAt }}</td>
+            <td>{{ review.rate ?? $t('REVIEWS.NO_RATING') }} ⭐</td>
             <td>
-                <ShowMoreIcon :text="review.comment" :limit="25" />
+                {{ review.description.slice(0, 25)}} 
+                <a v-if="review.description.length > 25" @click="openViewCommentDialog(review.description)" class="link" style="cursor: pointer;"> {{ $t('GLOBAL.SEE_MORE') }}</a>
             </td>
             <td>
               <span class="pl-4">
@@ -47,6 +48,7 @@
         <PaginationComponent :total="filteredReviews?.length" v-model="pagination" />
     </div>
     <p v-else>{{ $t('GLOBAL.EMPTY') }}</p>
+    <ViewReviewComment ref="viewReviewComment" />
 </div>
 
 </template>
@@ -56,9 +58,11 @@ import { FILTERS } from '@/utils/RatingUtils';
 import { paginateData } from "@/utils/globalFunctions.ts";
 import notificationService from '@/services/common/NotificationService'
 import ReviewService from '@/services/business/ReviewService';
+import ViewReviewComment from '../Dialog/ViewReviewComment.vue';
 
 export default {
   name: 'RatingTable',
+  components:{ ViewReviewComment},
   emits: ['update:isHidden'],
   data() {
     return {
@@ -70,12 +74,13 @@ export default {
       reviews: [],
       FILTERS,
       reviewService: new ReviewService(),
+      viewReviewComment: null
     };
   },
   computed: {
     filteredReviews() { 
       if (this.selectedFilter === 'All') return this.reviews;
-      return this.reviews.filter(r => r.rating === this.selectedFilter);
+      return this.reviews.filter(r => r.rate === this.selectedFilter);
     },
     paginatedReviews() {
       return paginateData(this.filteredReviews, this.pagination.pageSize, this.pagination.currentPage);
@@ -93,12 +98,16 @@ export default {
       notificationService.confirm(text, {
         done: () => {
           this.paginatedReviews[index].isHidden = !this.paginatedReviews[index].isHidden;
+          this.reviewService.hideUnhideReview(this.paginatedReviews[index].id, this.paginatedReviews[index]);
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
         },
       });
-    }
+    },
+    openViewCommentDialog(comment){
+      this.$refs.viewReviewComment.consultComment(comment);  
+    },
   },
   created() {
     this.fetReviews();
