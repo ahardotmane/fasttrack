@@ -48,6 +48,7 @@ import FilterIcon from '@/components/icons/common/FilterIcon.vue';
 import PlaneIcon from '@/components/icons/sidebar/PlaneIcon.vue';
 import SettingIcon from '@/components/icons/sidebar/SettingIcon.vue';
 import EditBookingIcon from "@/components/icons/common/EditBookingIcon.vue";
+import MarketingIcon from "@/components/icons/sidebar/MarketingIcon.vue";
 import BlogIcon from "./sidebar/BlogIcon.vue";
 
 export default [
@@ -102,4 +103,5 @@ export default [
     {name: "SettingIcon", component: SettingIcon},
     {name: "EditBookingIcon", component: EditBookingIcon},
     {name: "BlogIcon", component: BlogIcon},
+    {name: "MarketingIcon", component:MarketingIcon}
 ]

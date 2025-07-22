@@ -20,6 +20,7 @@ import Setting from '@/views/internal/settings/Setting.vue';
 import Blog from '@/views/internal/blog/Blog.vue';
 import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
 import AddBlog from '@/views/internal/blog/AddBlog.vue';
+import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -32,6 +33,15 @@ const router = baseUrl => {
         component: Base,
         meta: { requiresAuth: false },
         children: [
+          {
+            path: '/marketing',
+            name:'marketing-send',
+            component: SendEmail,
+            meta: {
+              title: $t('MARKETING.TITLE_VIEW'),
+              roles: (roles)=>true
+            },
+          },
           {
             path: '/blogs',
             name:'Blogs',

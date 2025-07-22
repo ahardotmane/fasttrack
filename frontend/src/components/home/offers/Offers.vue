@@ -8,8 +8,8 @@
       </p>
     </div>
     <div class="w-fit flex flex-row gap-x-10 mx-auto my-10">
-      <card />
-      <card
+      <card-service />
+      <card-service
         package-name="Gold Package"
         badge-color="#FFD700"
         subtitleColor="#000000"
@@ -17,7 +17,7 @@
         subtitle="Exclusive comfort and service "
         description="Indulge in luxury at exclusive VIP Lounge, where you can enjoy premium amenities and personalized service in a shared environment. Experience the convenience of our tarmac car service, providing direct access to and from the aircraft."
       />
-      <card
+      <card-service
         package-name="Black Package"
         subtitleColor="#172476"
         badge-color="#000000"
