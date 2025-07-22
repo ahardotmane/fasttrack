@@ -2,6 +2,15 @@ import {$t} from "@/plugins/i18n"
 
 export default [
   {
+    "title": $t("BLOG.TITLE"),
+    "path": "/blogs",
+    "icons": null,
+    "roles": [],
+    "svg": 'BlogIcon',
+    "application": ['CT'],
+    "children": []
+  },
+  {
     "title": "Dashboard",
     "path": "/dashboard",
     "icon": "mdi mdi-view-dashboard",
@@ -53,6 +62,15 @@ export default [
     "icons":'',
     "roles": [],
     "svg": 'PlaneIcon',
+    "application": ['CT'],
+    "children": []
+  },
+  {
+    "title": $t("MARKETING.TITLE_VIEW"),
+    "path": "/marketing",
+    "icons":'',
+    "roles": [],
+    "svg": 'MarketingIcon',
     "application": ['CT'],
     "children": []
   }

@@ -1,7 +1,7 @@
 package com.fasttrack.config.security;
 
-import com.fasttrack.entites.auth.Privilege;
-import com.fasttrack.entites.auth.User;
+import com.fasttrack.entities.auth.Privilege;
+import com.fasttrack.entities.auth.User;
 import com.fasttrack.repositories.UserRepository;
 import com.fasttrack.utils.CollectionsUtil;
 import lombok.RequiredArgsConstructor;

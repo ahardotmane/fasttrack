@@ -34,16 +34,19 @@
             <td>{{ role.code }}</td>
             <td>{{ role.name }}</td>
             <td>
-              <span v-for="(access, k) in role.access" :key="k" class='pl-4'>
+              <span v-for="(access, k) in role.privileges" :key="k" class='pl-4'>
                 <Tag :value="access?.name" severity="info" class="mb-2"></Tag>
               </span>
             </td>
             <td>
-              <ActiveBtn
-                :class="role.active ? 'mdi-check-circle' : 'mdi-close'"
-                :isActive="role.active"
-                @update:activate="desactivateActivate(index)"
-              />
+              <div class="icons-wrapper">
+                <ActiveBtn
+                  :class="role.active ? 'mdi-check-circle' : 'mdi-close'"
+                  :isActive="role.active"
+                  @update:activate="desactivateActivate(index)"
+                />
+                <EditIcon :size="30" @click="openEditRoleDialog(role)" />
+              </div>
             </td>
           </tr>
         </tbody>
@@ -60,7 +63,7 @@
 
     <AddRoleDialog
       ref="dialogRef"
-      :access="availableAccess"
+      :privileges="availableAccess"
       @add="handleAddRole"
       @update="handleUpdateRole"
     />
@@ -80,7 +83,7 @@ import AccessService from "@/services/business/AccessService";
 export default {
   name: 'RoleTable',
   components: {AddRoleDialog},
-  emits: ['update:activate'],
+  emits: ['update:activate', 'add', 'update'],
   data() {
     return {
       dialogRef: null,
@@ -153,13 +156,23 @@ export default {
         code: roleData.code,
         name: roleData.name,
         active: roleData.active,
-        access: roleData.access
+        privileges: roleData.privileges.map(access => ( access.id ))
       };
-      this.roles.push(formattedRole);
+      //this.roleService.addRole(formattedRole);
+      this.roles.push({...formattedRole, privileges: roleData.privileges});
       this.$refs.dialogRef.hide();
     },
     handleUpdateRole({ data, id }) {
-      console.log('Role updated:', id, data);
+      const formattedRole = {
+        id: id,
+        code: data.code,
+        name: data.name,
+        active: data.active,
+        privileges: data.privileges.map(access => ( access.id ))
+      };
+      //this.roleService.addRole(formattedRole);
+      this.roles = this.roles.map(role => role.id === id ? {...formattedRole, privileges: data.privileges} : role);
+      this.$refs.dialogRef.hide();
     }
   },
   created() {
@@ -168,7 +181,7 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 .roles {
   max-width: 100%;
   padding: 1rem;
@@ -188,5 +201,10 @@ export default {
   margin-bottom: 1rem;
   display: flex;
   justify-content: flex-end;
+}
+
+.icons-wrapper {
+  display: flex;
+  align-items: flex-start;
 }
 </style>

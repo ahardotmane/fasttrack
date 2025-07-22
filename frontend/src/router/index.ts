@@ -22,7 +22,10 @@ import BlogDetails from '@/views/BlogDetails.vue';
 import {$t } from "@/plugins/i18n"
 import Booking from '@/views/internal/booking/Booking.vue';
 import Setting from '@/views/internal/settings/Setting.vue';
-
+import Blog from '@/views/internal/blog/Blog.vue';
+import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
+import AddBlog from '@/views/internal/blog/AddBlog.vue';
+import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -36,8 +39,44 @@ const router = baseUrl => {
         meta: { requiresAuth: false },
         children: [
           {
+            path: '/marketing',
+            name:'marketing-send',
+            component: SendEmail,
+            meta: {
+              title: $t('MARKETING.TITLE_VIEW'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/blogs',
+            name:'Blogs',
+            component: Blog,
+            meta: {
+              title: $t('BLOG.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/blogs/:id',
+            name:'BlogDetail',
+            component: BlogDetail,
+            meta: {
+              title: $t('BLOG.DETAIL'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/blog',
+            name:'AddBlog',
+            component: AddBlog,
+            meta: {
+              title: $t('BLOG.ADD'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
             path: '/reviews',
-            name:$t('REVIEWS.NAME'),
+            name: 'Reviews',
             component: Review,
             meta: {
               title: $t('REVIEWS.TITLE'),
@@ -46,7 +85,7 @@ const router = baseUrl => {
           },
           {
             path: '/users',
-            name:$t('USER.TITLE'),
+            name:'Users',
             component: User,
             meta: {
               title: $t ('USER.TITLE'),
@@ -55,7 +94,7 @@ const router = baseUrl => {
           },
           {
             path: '/roles',
-            name:$t('ROLE.TITLE'),
+            name: 'Roles',
             component: Role,
             meta: {
               title: $t ('ROLE.TITLE'),
@@ -64,7 +103,7 @@ const router = baseUrl => {
           },
           {
             path: '/bookings',
-            name:$t('BOOKING.TITLE'),
+            name: 'Booking',
             component: Booking,
             meta: {
               title: $t ('BOOKING.TITLE'),
@@ -73,7 +112,7 @@ const router = baseUrl => {
           },
           {
             path: '/settings',
-            name:$t('SETTINGS.TITLE'),
+            name: 'Settings',
             component: Setting,
             meta: {
               title: $t ('SETTINGS.TITLE'),

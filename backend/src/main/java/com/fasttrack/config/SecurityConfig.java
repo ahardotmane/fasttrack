@@ -64,7 +64,8 @@ public class SecurityConfig {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/**").authenticated()
+                        .requestMatchers("/api/**").permitAll()
+                        .requestMatchers("/swagger-ui/**","/v3/**").permitAll() //Swagger
                 )
                 .exceptionHandling(configurer -> configurer
                         .accessDeniedHandler(accessDeniedHandler)

@@ -1,6 +1,6 @@
 package com.fasttrack.repositories;
 
-import com.fasttrack.entites.auth.User;
+import com.fasttrack.entities.auth.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

@@ -7,7 +7,7 @@
     "luggageAssistance": false,
     "flightTickets": "Ticket 1; Ticket 2",
     "hasPet": true,
-    "status": "CREATED",
+    "status": "PENDING_PAYMENT",
     "note": "Line beyond its particularly.",
     "driverNote": "Whom local tend employee.",
     "firstname": "Megan",

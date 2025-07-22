@@ -14,6 +14,7 @@
 @import 'vue3-toastify/dist/index.css';
 @import 'sweetalert2/dist/sweetalert2.min.css';
 @import 'element-plus/dist/index.css';
+@import 'primeicons/primeicons.css';
 
 
 @import './override.css';
@@ -121,4 +122,22 @@ body{
 
 .ct-save-text{
   color:var(--fs-save-color)!important;
+}
+
+
+
+@media (max-width:900px){
+  .flex-mobile{
+    flex-direction: column!important;
+    gap:10px;
+  }
+  .flex-mobile-reverse{
+    flex-direction: column-reverse!important;
+    gap:10px;
+  }
+  .flex-mobile-stretch{
+    flex-direction: column!important;
+    gap:10px;
+    align-items: stretch!important;
+  }
 }

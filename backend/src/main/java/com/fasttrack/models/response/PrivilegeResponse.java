@@ -1,15 +1,16 @@
 package com.fasttrack.models.response;
 
+import lombok.Data;
 import lombok.Value;
 
 import java.io.Serializable;
 
 /**
- * DTO for {@link com.fasttrack.entites.auth.Privilege}
+ * DTO for {@link com.fasttrack.entities.auth.Privilege}
  */
-@Value
+@Data
 public class PrivilegeResponse implements Serializable {
-    Integer id;
-    String code;
-    String name;
+    private Integer id;
+    private String code;
+    private String name;
 }

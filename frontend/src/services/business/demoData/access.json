@@ -1,25 +1,31 @@
 [
     {
+        "id"   : 1,
         "name": "Create user",
         "code": "CREATE_USER"
     },
     {
+        "id"   : 2,
         "name": "Modify user",
         "code": "MODIFY_USER"
     },
     {
+        "id"   : 3,
         "name": "Delete user",
         "code": "DELETE_USER"
     },
     {
+        "id"   : 4,
         "name": "Full Access",
         "code": "FULL_ACCESS"
     },
     {
+        "id"   : 5,
         "name": "Consult user",
         "code": "CONSULT_USER"
     },
     {
+        "id"   : 6,
         "name": "Booking",
         "code": "BOOKING"
     }

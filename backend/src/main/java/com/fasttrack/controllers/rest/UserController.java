@@ -1,0 +1,66 @@
+package com.fasttrack.controllers.rest;
+
+import com.fasttrack.models.JWTAuthenticationSuccess;
+import com.fasttrack.models.PageDetails;
+import com.fasttrack.models.request.*;
+import com.fasttrack.models.response.*;
+import com.fasttrack.services.UserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/users")
+@RequiredArgsConstructor
+@Tag(name = "UserController")
+public class UserController {
+    private final UserService userService;
+
+    @GetMapping
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponse> getUser(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUser(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<UserResponse> createUser(@RequestBody UserRequest request) {
+        return ResponseEntity.ok(userService.createUser(request));
+    }
+
+    @PostMapping("/signup")
+    public ResponseEntity<JWTAuthenticationSuccess> signUp(
+            @RequestBody SignUpRequest request,
+            HttpServletRequest httpServletRequest) {
+        return ResponseEntity.ok(userService.signUp(request, httpServletRequest));
+    }
+
+    @PutMapping("/{userId}")
+    public ResponseEntity<UserResponse> updateUser(@PathVariable Long userId, @RequestBody UserRequest request) {
+        return ResponseEntity.ok(userService.updateUser(userId, request));
+    }
+
+    @PutMapping("/{userId}/roles")
+    public ResponseEntity<UserResponse> assignRoles(@PathVariable Long userId, @RequestBody AssignRolesRequest request) {
+        return ResponseEntity.ok(userService.assignRoles(userId, request));
+    }
+
+    @PatchMapping("/{userId}/toggle-status")
+    public ResponseEntity<UserResponse> toggleUserStatus(@PathVariable Long userId) {
+        return ResponseEntity.ok(userService.toggleUserStatus(userId));
+    }
+
+    @GetMapping("/paged")
+    public ResponseEntity<PageDetails> getUsers(
+            @RequestParam(defaultValue = "0") Integer page,
+            @RequestParam(defaultValue = "10") Integer size) {
+        return ResponseEntity.ok(userService.getUsers(page, size));
+    }
+}

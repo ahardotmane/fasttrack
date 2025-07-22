@@ -18,7 +18,11 @@
 
 <script>
 export default {
+<<<<<<<< HEAD:frontend/src/components/home/offers/cards/CardHome.vue
   name: 'CardHome',
+========
+  name: 'CardService',
+>>>>>>>> refs/heads/main:frontend/src/components/home/offers/cards/CardService.vue
   props: {
     packageName: {
       type: String,

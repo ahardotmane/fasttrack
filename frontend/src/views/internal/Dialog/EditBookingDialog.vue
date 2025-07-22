@@ -1,6 +1,6 @@
 <template>
     <Dialog v-model:visible="showDialog" :style="{ width: '600px' }" :header="idEdit?$t('BOOKING.MODIFICATION'):$t('BOOKING.ADD')" :modal="true" @after-hide="afterHide">
-        <div class="flex gap-6">
+        <div class="flex flex-col gap-6">
             <div class="flex-col">
                 <div>
                     <label for="lastname" class="block font-bold mb-3">{{$t('USER.FIRSTNAME')}}<span class="text-red">*</span></label>
@@ -17,11 +17,7 @@
                 <label for="email" class="block font-bold mb-3">{{$t('USER.EMAIL')}}<span class="text-red">*</span></label>
                 <InputText id="email"  type="email" v-model.trim="bookingForm.email" required autofocus :invalid="submitted && !bookingForm.email" fluid />
                 <small v-if="submitted && !bookingForm.email" class="text-red">{{$t('REQUIRED.EMAIL')}}</small>
-            </div>
-            <div>
-                <label for="phone" class="block font-bold mb-3">{{$t('USER.PHONE')}}<span class="text-red">*</span></label>
-                <PhoneInput id="phone"  type="telephone" v-model.trim="bookingForm.phone" required autofocus :invalid="submitted && !bookingForm.phone" fluid />
-                <small v-if="submitted && !bookingForm.phone" class="text-red">{{$t('REQUIRED.PHONE')}}</small>
+                <br /><small v-if="submitted && !isValidEmail(bookingForm.email)" class="text-red">{{$t('REQUIRED.EMAIL_FORMAT')}}</small>
             </div>
         
             <div>
@@ -47,6 +43,8 @@
 </template>
 
 <script>
+
+
     export default {
         emits:['add','update'],
         props:{
@@ -64,17 +62,35 @@
                 showDialog: false,
                 submitted: false,
                 idEdit:null,
-                bookingForm:{}
+                bookingForm:{
+                    lastname: '',
+                    firstname: '', 
+                    email: '',
+                    status: '',
+                    serviceType: ''
+                }
             }
         },
         methods:{
+            isValidEmail(email) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            },
             save(){
                 this.submitted = true;
+                const isValid = this.bookingForm.lastname 
+                    && this.bookingForm.firstname 
+                    && this.bookingForm.email 
+                    && this.bookingForm.status 
+                    && this.bookingForm.serviceType;
+                
+                const isEmailValid = isValidEmail(this.bookingForm.email);
+                if(!isValid || !isEmailValid) return;
+
                 if(this.idEdit){
                     this.$emit("update",{data:this.bookingForm,id:this.idEdit});
                 }
-                else
-                this.$emit("add",this.bookingForm);
+                else this.$emit("add",this.bookingForm);
             },
             hide(){
                 this.afterHide();

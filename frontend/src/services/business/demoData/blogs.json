@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1f647e50-5b7e-47b1-8452-cf86d3f88a75",
+    "title": "The Future of Web Development",
+    "description": "An overview of modern trends shaping the future of frontend and backend development.",
+    "time": "2025-07-16T21:35:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["web", "development", "trends"],
+    "meta": {
+      "title": "Web Trends 2025",
+      "description": "Insights into upcoming web technologies and practices."
+    }
+  },
+  {
+    "id": "b2f92d7a-8e4a-4e97-9063-94c77f291159",
+    "title": "Mastering Async JavaScript",
+    "description": "Learn how to handle asynchronous operations using promises, async/await, and more.",
+    "time": "2025-07-15T16:45:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["javascript", "async", "promises"],
+    "meta": {
+      "title": "Async in JS",
+      "description": "Improve your JavaScript skills with async programming."
+    }
+  },
+  {
+    "id": "8a34ef6b-3e01-40f3-bc89-c3e90a0d50de",
+    "title": "A Beginner’s Guide to Docker",
+    "description": "Everything you need to know to get started with Docker containers.",
+    "time": "2025-07-14T11:00:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["docker", "containers", "devops"],
+    "meta": {
+      "title": "Getting Started with Docker",
+      "description": "Learn how to use Docker to containerize your applications."
+    }
+  },
+  {
+    "id": "f0a4f7c3-631d-47a2-a8bc-c229735aa3c2",
+    "title": "CSS Grid vs Flexbox",
+    "description": "Comparing CSS Grid and Flexbox for layout design in modern web apps.",
+    "time": "2025-07-12T14:30:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["css", "grid", "flexbox"],
+    "meta": {
+      "title": "CSS Layout Systems",
+      "description": "Grid or Flexbox? Understand when to use each."
+    }
+  },
+  {
+    "id": "9c9932a1-ced8-4c92-9c89-f4f1a7a18665",
+    "title": "Improving Web Accessibility",
+    "description": "Make your websites more accessible to everyone by following WCAG guidelines.",
+    "time": "2025-07-10T09:15:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["accessibility", "a11y", "web"],
+    "meta": {
+      "title": "A11y Best Practices",
+      "description": "Create inclusive experiences on the web."
+    }
+  },
+  {
+    "id": "3e4f4cc2-fb1c-41a5-b0b2-3ff1a9d14c3d",
+    "title": "Getting Started with TypeScript",
+    "description": "Why and how to use TypeScript for large-scale JavaScript projects.",
+    "time": "2025-07-09T18:00:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["typescript", "javascript", "typing"],
+    "meta": {
+      "title": "TypeScript Intro",
+      "description": "Enhance JavaScript with static typing."
+    }
+  },
+  {
+    "id": "d9d80e1b-9300-4218-8168-7cd3f768f765",
+    "title": "What’s New in Vue 3",
+    "description": "Explore the powerful new features introduced in Vue.js 3.",
+    "time": "2025-07-08T10:20:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["vue", "vue3", "javascript"],
+    "meta": {
+      "title": "Vue 3 Features",
+      "description": "Composition API, performance, and more."
+    }
+  },
+  {
+    "id": "6f54f0e7-5c9c-4f9a-b195-9c2e62dc9f68",
+    "title": "Securing REST APIs",
+    "description": "Learn how to secure your RESTful APIs using best practices and JWT.",
+    "time": "2025-07-06T08:45:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["security", "api", "jwt"],
+    "meta": {
+      "title": "API Security",
+      "description": "Protect your APIs with proper authentication."
+    }
+  },
+  {
+    "id": "a57efbcc-22cd-487e-8d94-fb0412b02a1a",
+    "title": "Git Tips Every Developer Should Know",
+    "description": "Speed up your development workflow with these essential Git commands.",
+    "time": "2025-07-05T13:10:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["git", "version control", "tips"],
+    "meta": {
+      "title": "Git Mastery",
+      "description": "Work smarter with Git."
+    }
+  },
+  {
+    "id": "fb27eeb6-45cd-45e4-94b4-274b9b2bb5d2",
+    "title": "Optimizing Web Performance",
+    "description": "Tips and tools for making your website faster and more efficient.",
+    "time": "2025-07-03T17:00:00.000Z",
+    "photoUrl": "https://th.bing.com/th/id/R.73f13b0d7c8e1c34ce94d0120d4793f6?rik=P8VagpsQIHV4pw&pid=ImgRaw&r=0",
+    "tags": ["performance", "web", "optimization"],
+    "meta": {
+      "title": "Speed Matters",
+      "description": "Boost your site’s loading time and user experience."
+    }
+  }
+]

@@ -1,5 +1,5 @@
 <template>
-    <Dialog v-model:visible="showDialog" maximizable :style="{ width: '50vw' }" :breakpoints="{ '1199px': '75vw', '575px': '90vw' }" :header="$t('BOOKING.DETAIL')" :modal="true" @after-hide="afterHide">
+    <Dialog v-model:visible="showDialog" :style="{ width: '70vw' }" :breakpoints="{ '1199px': '75vw', '575px': '90vw' }" :header="$t('BOOKING.DETAIL')" :modal="true" @after-hide="afterHide">
         <div class="container my-5">
             <div class="card mb-4">
                 <div class="card-header bg-primary text-white">
@@ -89,9 +89,6 @@
                 </div>
             </div>
         </div>
-        <template #footer>
-            <Button :label="$t('GLOBAL.BACK')" severity="info" icon="mdi mdi-close" text @click="showDialog=false;" />
-        </template>
     </Dialog>
 </template>
 
@@ -122,6 +119,6 @@ import { $t } from '@primevue/themes';
 </script>
 
 
-<style lang="css" scoped>
+<style lang="css">
     
 </style>
