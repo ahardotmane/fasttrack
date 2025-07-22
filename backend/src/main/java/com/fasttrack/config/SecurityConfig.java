@@ -30,6 +30,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.security.authorization.AuthorizationDecision;
@@ -63,7 +64,17 @@ public class SecurityConfig {
 
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
+                .headers(headers -> headers
+                        .addHeaderWriter(new StaticHeadersWriter("Access-Control-Allow-Origin", "*"))
+                        .addHeaderWriter(new StaticHeadersWriter("Access-Control-Allow-Headers",
+                                "Origin, Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Wpp_custs, app_logo"))
+                        .addHeaderWriter(new StaticHeadersWriter("Access-Control-Expose-Headers",
+                                "Access-Control-Allow-Origin, Access-Control-Allow-Credentials, authorization"))
+                        .addHeaderWriter(new StaticHeadersWriter("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,PATCH"))
+                        .addHeaderWriter(new StaticHeadersWriter("X-Frame-Options", "ALLOW-FROM *"))
+                )
                 .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/**").permitAll()
                         .requestMatchers("/api/**").permitAll()
                         .requestMatchers("/swagger-ui/**","/v3/**").permitAll() //Swagger
                 )
@@ -83,19 +94,6 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager() {
         return authManagerBuilder.getOrBuild();
-    }
-
-    @Bean
-    public CorsFilter corsFilter() {
-        CorsConfiguration corsConfiguration = new CorsConfiguration();
-        corsConfiguration.addAllowedOriginPattern("*");
-        corsConfiguration.addAllowedHeader("*");
-        corsConfiguration.addAllowedMethod("*");
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", corsConfiguration);
-
-        return new CorsFilter(source);
     }
 
     @Bean
