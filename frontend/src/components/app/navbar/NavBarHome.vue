@@ -38,7 +38,7 @@
             }}</v-icon>
             {{ sessionService.isAuthenticated() ? 'Dashboard' : $t('USER.LOGIN') }}
           </router-link> -->
-          <router-link to="/customer-questions" class="nb-link">
+          <router-link to="/contact-us" class="nb-link">
             <v-icon>mdi-headset</v-icon> {{$t('NAVIGATION.CONTACT_US')}}
           </router-link>
         </div>
@@ -125,7 +125,7 @@
           <span>{{ sessionService.isAuthenticated() ? 'Dashboard' : $t('USER.LOGIN') }}</span>
         </router-link> -->
 
-        <router-link to="/customer-questions" class="mobile-link" @click="showMobile = false">
+        <router-link to="/contact-us" class="mobile-link" @click="showMobile = false">
           <v-icon>mdi-headset</v-icon>
           <span>{{$t('NAVIGATION.CONTACT_US')}}</span>
         </router-link>

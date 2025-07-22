@@ -149,7 +149,7 @@ const router = baseUrl => {
             component: BlogDetails,
           },
           {
-            path: '/customer-questions',
+            path: '/contact-us',
             name: 'Customer Questions',
             component: CustomerQuestions,
           },

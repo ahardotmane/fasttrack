@@ -330,7 +330,6 @@ export default {
       DESCRIPTION: 'We will be happy to answer any questions you may have and provide you with a quote for the services of your choice.'
     },
     PHONE_NUMBER: '+1 855 575 98 47',
-    EMAIL: 'reservations@usvipservices.com',
     WHATSAPP: 'Contact us via WhatsApp',
     WHATSAPP_MESSAGE: 'Hello, I would like to inquire about your VIP services.',
     FORM: {
