@@ -1,42 +1,50 @@
 [
     {   
+        "id": 1,
         "active": true, 
         "name": "ADMIN", 
         "code": "ADMIN", 
-        "access":[
-            {   
-                "name":"Full Access", 
-                "code":"FULL_ACCESS"
+        "privileges":[
+            {
+                "id"   : 1,
+                "name": "Create user",
+                "code": "CREATE_USER"
             }
         ]
     },
     {
+        "id": 2,
         "active": true, 
         "name": "Support", 
         "code": "SUPPORT", 
-        "access":[
+        "privileges":[
             {
-                "name":"Modify user", 
-                "code":"MODIFY_USER"
+                "id"   : 2,
+                "name": "Modify user",
+                "code": "MODIFY_USER"
             }, 
             {
-                "name": "Consult user", 
-                "code":"CONSULT_USER"
+                "id"   : 3,
+                "name": "Delete user",
+                "code": "DELETE_USER"
             }, 
             {
-                "name":"Create user", 
-                "code":"CREATE_USER"
+                "id"   : 4,
+                "name": "Full Access",
+                "code": "FULL_ACCESS"
             }
         ]
     },
     {
+        "id": 3,
         "active": true, 
         "name":"Customer", 
         "code": "CUSTOMER", 
-        "access":[
-            {
-                "name": "Booking", 
-                "code" :"BOOK"
+        "privileges":[
+             {
+                "id"   : 5,
+                "name": "Consult user",
+                "code": "CONSULT_USER"
             }
         ]
     }

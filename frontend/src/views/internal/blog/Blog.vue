@@ -1,57 +1,79 @@
 <template>
     <div class="card blogs">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
-            <AddNewElementBtn :text=" $t('BLOG.ADD')"  @click="redirectAddBlog" />
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-2">
+            <AddNewElementBtn :text=" $t('BLOG.ADD')"  @click="redirectAddBlog" class="mb-2"/>
+            <FloatLabel variant="on" class="w-90 w-md-50 w-lg-30 mb-2">
+                <IconField>
+                    <InputText v-model="filters.search" class="w-100" fluid size="small" />
+                    <InputIcon class="me-2">
+                        <i class="mdi mdi-book-search-outline"></i>
+                    </InputIcon>
+                </IconField>
+                <label for="dd-research">{{$t('BLOG.SEARCH_PLACEHOLDER')}}</label>
+            </FloatLabel>
         </div>
         <div class="row g-4">
-            <div class="col-12 col-md-6 col-lg-4" v-for="article in paginatedBlogs" :key="article.id">
-                <div class="card h-100 shadow-sm border-0">
-                <div class="position-relative">
-                    <img :src="article.image" class="card-img-top" style="height:180px; object-fit:cover;">
-                </div>
-                <div class="card-body pt-4">
-                    <h5 class="card-title">{{ article.title }}</h5>
-                    <p class="card-text">{{ article.description }}</p>
-                    <div class="d-flex justify-content-between align-items-center mt-3 fw-semibold">
-                        <span><i class="mdi mdi-comment-outline"></i> {{ article.comments_count }}</span>
-                        <span><i class="mdi mdi-clock-outline"></i> {{ article.date }}</span>
-                        <span class="mdi mdi-details" @click="getDetail(article.id)">{{ $t('BLOG.DETAIL') }}</span>
-                    </div>
-                </div>
-                </div>
+            <div class="col-12 col-md-6 col-lg-4" v-if="filterdBlogs.length" v-for="article in paginatedBlogs" :key="article.id">
+                <CustomCard class="h-100">
+                    <template #title>
+                        <div class="fw-bold mb-2">{{ article.title }}</div>
+                    </template>
+                    <template #content>
+                        <div class="d-flex flex-column h-100">
+                            <img :src="article.photoUrl" class="img-fluid mb-3" style="height:180px; object-fit:cover;">
+                            <h6 class="text-muted mb-2">{{ article.meta.title }}</h6>
+                            <p class="mb-3">{{ article.meta.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto fw-semibold">
+                                <span><i class="mdi mdi-clock-outline"></i> {{ daysAgo(article.time) }}</span>
+                                <span class="mdi mdi-book-edit-outline" style="cursor: pointer" @click="getDetail(article.id)"> {{  $t('BLOG.DETAIL') }}</span>
+                            </div>
+                        </div>
+                    </template>
+                </CustomCard>
+            </div>
+            <div class="col-12 text-center" v-else>
+                <p>{{ $t('GLOBAL.NO_RECORD_FOUND') }}</p>
             </div>
         </div>
-    <PaginationComponent :total="blogs.length" v-model="pagination" />
-  </div>
+        <PaginationComponent :total="filterdBlogs.length" v-model="pagination" />
+    </div>
 </template>
 
 <script>
+import { default as CustomCard } from 'primevue/card';
 import BlogService from "@/services/business/BlogService";
 import { paginateData } from "@/utils/globalFunctions.ts";
 import {$t } from "@/plugins/i18n"
 
 export default {
     name: "Blog",
+    components: { CustomCard },
     data() {
         return {
             blogs: [],
-            blogService: new BlogService(),
-            blogForm:{
-                image: '',
-                title: '',
-                description: '',
-                comments: '',
-                content: ''
-            },
+            blogService: new BlogService(this, this.$router),
             pagination: {
                 currentPage: 1,
-                pageSize: 6
+                pageSize: 6,
+            },
+            filters: {
+                search: ''
             },
         };
     },
     computed:{
-        paginatedBlogs() {
-            return paginateData(this.blogs, this.pagination.pageSize, this.pagination.currentPage);
+        filterdBlogs() {
+            return this.blogs.filter(blog => {
+                const searchTerm = this.filters.search.toLowerCase();
+                return blog.title.toLowerCase().includes(searchTerm) ||
+                       blog.meta.description.toLowerCase().includes(searchTerm) ||
+                       blog.tags.some(tag => tag.toLowerCase().includes(searchTerm)) ||
+                       blog.meta.description.toLowerCase().includes(searchTerm) ||
+                       blog.meta.title.toLowerCase().includes(searchTerm);
+            });
+        }
+        ,paginatedBlogs() {
+            return paginateData(this.filterdBlogs, this.pagination.pageSize, this.pagination.currentPage);
         }
     },
     methods: {
@@ -63,16 +85,22 @@ export default {
         },
         redirectAddBlog(){
             this.$router.push({ name: 'AddBlog' });
-        }
+        },
+        daysAgo(dateStr) {
+            const date = new Date(dateStr.split('/').reverse().join('-'));
+            const now = new Date();
+            const diff = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            return diff > 0 ? `${diff}  ${diff > 1 ? $t('GLOBAL.DAYS') : $t('GLOBAL.DAY')}` : $t('GLOBAL.TODAY');
+        },
     },
-    created(){
+    created() {
         this.fetchBlogs();
     }
 }
 
 </script>
 
-<style lang="css">
+<style scoped >
 .card {
   border-radius: 0.5rem;
 }

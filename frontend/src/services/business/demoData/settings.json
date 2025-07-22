@@ -1,14 +1,17 @@
 {
-    "phone":{
-        "value":"(212) 798-4323",
-        "inputType": "TELEPHONE"
-    },
-    "email":{
-        "value":"fasttrack@email.com",
-        "inputType":"EMAIL"
-    },
-    "address":{
-        "value":"Tanger, Mouwadafine",
-        "inputType":"TEXT"
+    "version": "1.0",
+    "data":{
+        "phone":{
+            "value":"(212) 798-4323",
+            "inputType": "TELEPHONE"
+        },
+        "email":{
+            "value":"fasttrack@email.com",
+            "inputType":"EMAIL"
+        },
+        "address":{
+            "value":"Tanger",
+            "inputType":"TEXT"
+        }
     }
 }

@@ -87,7 +87,7 @@ export default {
                 this.userForm.phone &&
                 this.userForm.password &&
                 this.userForm.roles?.length;
-            const isEmailValid = isValidEmail(this.userForm.email);
+            const isEmailValid = this.isValidEmail(this.userForm.email);
             if (!isValid || !isEmailValid) {
                 return; 
             }
@@ -113,6 +113,7 @@ export default {
         updateOne(data){
             this.afterHide();
             this.userForm = {...data};
+            console.log('Updating user with data:', this.userForm);
             this.idEdit = data.id;
             this.showDialog = true;
         }

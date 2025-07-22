@@ -4,7 +4,10 @@
       <AddNewElementBtn :text=" $t('SETTINGS.ADD')"  @click="openAddSettingDialog" />
     </div>
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-1">
+          <label class="block font-semibold mb-1 capitalize">{{ $t('GLOBAL.ACTIONS') }}</label>    
+        </div>
+        <div class="col-md-3">
           <label class="block font-semibold mb-1 capitalize">{{ $t('SETTINGS.LABEL') }}</label>
         </div>
         <div class="col-md-4">
@@ -16,7 +19,10 @@
     </div>
     <div v-for="(field, key) in settings" :key="key" class="mb-4">
       <div class="row">
-        <div class="col-md-4">
+        <div class="col-1">
+          <EditIcon :size="30"  @click="openEditSettingDialog({name: key, value: field.value, type: field.inputType})"></EditIcon>
+        </div>
+        <div class="col-md-3">
           <InputText 
             :id="key"
             :value="capitalizeFirstLetter(key)"
@@ -53,10 +59,16 @@
             size="small"
           />
         </div>
-        
       </div>
     </div>
-
+    <div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-3">
+      <CancelIconBtn  icon="mdi mdi-close" @click="reset" >
+        {{ $t('GLOBAL.BACK') }}
+      </CancelIconBtn>
+      <SaveIconBtn icon="mdi mdi-check" @click="saveData">
+        {{ $t('GLOBAL.SAVE') }}
+      </SaveIconBtn>
+    </div>
     <AddEditSettingDialog
       ref="dialogRef"
       :inputsType="inputsType"
@@ -72,6 +84,8 @@ import notificationService from "@/services/common/NotificationService";
 import AddEditSettingDialog from "../Dialog/AddEditSettingDialog.vue";
 import { $t } from "@/plugins/i18n";
 import AddNewElementBtn from "@/components/buttons/AddNewElementBtn.vue";
+import EditIcon from "@/components/icons/common/EditIcon.vue";
+import { th } from "element-plus/es/locale/index.mjs";
 
 export default {
   name: "Settings",
@@ -81,6 +95,7 @@ export default {
       dialogRef: null,
       settingService: new SettingService(),
       settings: {},
+      formSetting: {},
       inputsType: [ 
         { value: $t('SETTINGS.TEXT') , code :'TEXT'},
         { value: $t('SETTINGS.DATE') , code :'DATE'},
@@ -91,7 +106,8 @@ export default {
   },
   methods: {
     fetchSettings() {
-      this.settings = this.settingService.getSetting(); 
+      this.formSetting = this.settingService.getSetting();
+      this.settings = this.formSetting?.data; 
     },
     openAddSettingDialog() {
       this.$refs.dialogRef.addNew();
@@ -101,25 +117,41 @@ export default {
     },
     handleAddSetting(newSetting) {
       if (!newSetting.name) return;
-      this.settings[newSetting.name] = {
+      if (newSetting.name.toLowerCase() in this.settings) {
+        notificationService.errorSwal('Error', $t('SETTINGS.ERROR_LABEL'));
+        return;
+      }
+      this.settings[newSetting.name.toLowerCase()] = {
         value: newSetting.value,
         inputType: newSetting.type
       };
-      console.log(this.settings[newSetting.name]);
+      this.formSetting.data = this.settings;
+      //this.settingService.changeSetting(this.formSetting);
       this.$refs.dialogRef.hide();
-      notificationService.success($t('SETTINGS.SUCCES'));
     },
     handleUpdateSetting({ data, id }) {
-      console.log('Setting updated:', id, data);
+      this.settings[id.toLowerCase()] = {
+        value: data.value,
+        inputType: data.type
+      };
+      this.formSetting.data = this.settings;
+      //this.settingService.changeSetting(this.formSetting);
+      this.$refs.dialogRef.hide();
     },
     capitalizeFirstLetter(str) {
       if (!str) return '';
       return str.charAt(0).toUpperCase() + str.slice(1);
+    },
+    saveData() {
+      this.settingService.changeSetting(this.formSetting);
+    },
+    reset() {
+      notificationService.inform(this.$t('GLOBAL.CANCEL'));
+      window.location.reload();
     }
   },
   created() {
     this.fetchSettings();
-    console.log('settings ', this.settings);
   }
 };
 </script>

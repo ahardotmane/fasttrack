@@ -5,7 +5,9 @@
               <div class="col-md-6">
                 <Tag :value="$t('BOOKING.AVAILABLE')+ ' ' + bookings.length" severity="secondary" class="custom-tag created"></Tag>
               </div>
-              <div class="col-md-6">
+            </div>
+            <div class="row mt-2">
+              <div class="col-md-4 mt-2">
                   <FloatLabel variant="on">
                     <IconField>
                       <InputText v-model="filters.search" class="w-100" fluid size="small" />
@@ -15,24 +17,21 @@
                     </IconField>
                     <label for="dd-research">{{$t('BOOKING.SEARCH_PLACEHOLDER')}}</label>
                   </FloatLabel>
-                  
               </div>
-            </div>
-            <div class="row mt-2">
-              <div class="col">
-                  <FloatLabel class="w-full md:w-56" variant="on">
+              <div class="col-md-3 mt-2">
+                  <FloatLabel class="w-full" variant="on">
                     <Select v-model="filters.serviceType" class="w-100" size="small" inputId="dd-service" showClear :options="serviceType" optionLabel="name"></Select>
                     <label for="dd-service">{{$t('BOOKING.SERVICE_TYPE')}}</label>
                   </FloatLabel>
               </div>
-              <div class="col">
-                  <FloatLabel class="w-full md:w-56" variant="on">
+              <div class="col-md-3 mt-2">
+                  <FloatLabel class="w-full" variant="on">
                     <Select v-model="filters.status" class="w-100" size="small" inputId="dd-status"  showClear :options="bookingStatus" optionLabel="name"></Select>
                     <label for="dd-status">{{ $t('GLOBAL.STATUS') }}</label>
                   </FloatLabel>
               </div>
-              <div class="col">
-                  <FloatLabel class="w-full md:w-56" variant="on">
+              <div class="col-md-2 mt-2">
+                  <FloatLabel class="w-full" variant="on">
                     <Select v-model="filters.active" class="w-100" size="small" inputId="dd-active" :options="active" optionLabel="name"></Select>
                     <label for="dd-active">{{ $t('GLOBAL.ACTIVE') }}</label>
                   </FloatLabel>
@@ -126,7 +125,8 @@ export default {
        // {name : $t('GLOBAL.ALL'), value : ''},
         {name : $t('BOOKING.CREATED'), value : 'CREATED'},
         {name : $t('BOOKING.HANDLED'), value : 'HANDLED'}, 
-        {name : $t('BOOKING.CANCELED'), value : 'CANCELED'}
+        {name : $t('BOOKING.CANCELED'), value : 'CANCELED'},
+        {name : $t('BOOKING.PENDING_PAYMENT'), value : 'PENDING_PAYMENT'}
       ],
       serviceType: [ 
         //{value : '', name : $t('GLOBAL.ALL')},
@@ -185,6 +185,7 @@ export default {
       notificationService.confirm(msg, {
         done: () => {
           booking.active = !booking.active;
+          this.bookingService.changeStatus(booking.id);
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
@@ -206,7 +207,7 @@ export default {
             this.bookings[index].serviceType = data.serviceType;
             this.bookings[index].status = data.status;
             this.bookings[index].active = data.active;
-            console.log('Booking updated:', id, data);
+            this.bookingService.editBooking(id, data);
             this.$refs.dialogRefUpdate.hide();
         } else {
             console.warn('Booking not found:', id);
@@ -217,6 +218,7 @@ export default {
             case 'CREATED': return this.$t('BOOKING.CREATED');
             case 'HANDLED': return this.$t('BOOKING.HANDLED');
             case 'CANCELED': return this.$t('BOOKING.CANCELED');
+            case 'PENDING_PAYMENT': return this.$t('BOOKING.PENDING_PAYMENT');
             default: return status;
         }
     },
@@ -232,7 +234,8 @@ export default {
         return {
             CREATED: 'custom-tag created',
             HANDLED: 'custom-tag handled',
-            CANCELED: 'custom-tag canceled'
+            CANCELED: 'custom-tag canceled',
+            PENDING_PAYMENT: 'custom-tag pending-payment'
         }[status];
     }
   },
@@ -283,6 +286,11 @@ export default {
 .custom-tag.canceled {
   background-color: #ffeaea;
   color: #d32f2f;
+}
+
+.custom-tag.pending-payment {
+  background-color: #fff3cd;
+  color: #856404;
 }
 
 </style>
