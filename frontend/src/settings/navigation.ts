@@ -64,6 +64,15 @@ export default [
     "svg": 'PlaneIcon',
     "application": ['CT'],
     "children": []
+  },
+  {
+    "title": $t("MARKETING.TITLE_VIEW"),
+    "path": "/marketing",
+    "icons":'',
+    "roles": [],
+    "svg": 'MarketingIcon',
+    "application": ['CT'],
+    "children": []
   }
 ]
   

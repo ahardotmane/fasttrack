@@ -87,6 +87,7 @@ export default {
     CONFIRM_MODIFY: 'Êtes-vous sûr de vouloir modifier cet avis ?'
   },
   GLOBAL: {
+    SEND: 'Envoyer',
     SAVE: 'Enregistrer',
     EXIT_PAGE: 'Quitter la page',
     CANCEL: 'Annuler',
@@ -225,5 +226,20 @@ export default {
     PUBLISH: "Publication",
     STATUS: "Statut",
     VISIBILITY:"Visibilité",
+  },
+  MARKETING:{
+    TITLE:'Sujet d\'email',
+    CONTENT_LABEL:'Contenu d\'email',
+    MSECONDS:'ms',
+    TITLE_VIEW:'Email Marketing',
+    TIMEOUT:'Délai entre les lots',
+    BATCH:'Taille du lot',
+    TIMEOUT_TOOLTIP: "Temps d’attente entre l’envoi de chaque lot d’emails en millisecondes.",
+    BATCH_TOOLTIP: "Nombre d’emails envoyés en une seule fois dans un lot.",
+    ERROR_TITLE_REQUIRED: "Le titre est requis et doit comporter au moins 3 caractères.",
+    ERROR_CONTENT_REQUIRED: "Le contenu est requis et doit comporter au moins 10 caractères.",
+    ERROR_TIMEOUT_INVALID: "Le délai doit être supérieur ou égal à 0.",
+    ERROR_BATCH_INVALID: "La taille du lot doit être supérieure à 0.",
+    FORM_ERROR: "Veuillez corriger les erreurs dans le formulaire avant de le soumettre."
   }
 }

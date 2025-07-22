@@ -1230,3 +1230,19 @@ th{
 .flex-align-start{
     align-items: start!important;
 }
+
+.flex-1p{
+    flex:1;
+}
+
+.flex-2p{
+    flex:2;
+}
+
+.flex-3p{
+    flex:3;
+}
+
+.flex-start{
+    align-items: flex-start;
+}

@@ -26,7 +26,8 @@ declare module 'vue' {
     CameraIcon: typeof import('./src/components/icons/sidebar/CameraIcon.vue')['default']
     CancelBtn: typeof import('./src/components/buttons/CancelBtn.vue')['default']
     CancelIconBtn: typeof import('./src/components/buttons/icons/CancelIconBtn.vue')['default']
-    Card: typeof import('./src/components/home/offers/cards/Card.vue')['default']
+    Card: typeof import('primevue/card')['default']
+    CardService: typeof import('./src/components/home/offers/cards/CardService.vue')['default']
     CategoryIcon: typeof import('./src/components/icons/sidebar/CategoryIcon.vue')['default']
     CheckIcon: typeof import('./src/components/icons/common/CheckIcon.vue')['default']
     CogsIcon: typeof import('./src/components/icons/sidebar/CogsIcon.vue')['default']
@@ -84,6 +85,7 @@ declare module 'vue' {
     LoaderOverlay: typeof import('./src/components/loaders/LoaderOverlay.vue')['default']
     LocalisationIcon: typeof import('./src/components/icons/sidebar/LocalisationIcon.vue')['default']
     LocationsContainer: typeof import('./src/components/home/locations/LocationsContainer.vue')['default']
+    MarketingIcon: typeof import('./src/components/icons/sidebar/MarketingIcon.vue')['default']
     MultiSelect: typeof import('primevue/multiselect')['default']
     NavBarHome: typeof import('./src/components/app/navbar/NavBarHome.vue')['default']
     NormalBtn: typeof import('./src/components/buttons/NormalBtn.vue')['default']
@@ -146,5 +148,8 @@ declare module 'vue' {
     WhyFeatures: typeof import('./src/components/home/why-fasttrack/features/WhyFeatures.vue')['default']
     WorkingProgress: typeof import('./src/components/warning/WorkingProgress.vue')['default']
     ZoomerModeIcon: typeof import('./src/components/icons/common/ZoomerModeIcon.vue')['default']
+  }
+  export interface ComponentCustomProperties {
+    Tooltip: typeof import('primevue/tooltip')['default']
   }
 }

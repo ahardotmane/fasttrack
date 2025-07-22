@@ -53,6 +53,11 @@ public class MarketingServiceImp implements MarketingService {
         }
     }
 
+    @Override
+    public Long getMailingListNumber() {
+        return mailingListRepository.count();
+    }
+
     /********** private Utils ************/
     private Set<String> getList(){
         return mailingListRepository.findAll()

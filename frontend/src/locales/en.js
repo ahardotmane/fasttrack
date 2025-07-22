@@ -87,6 +87,7 @@ export default {
     CONFIRM_MODIFY: 'Are you sure you want to edit this review?'
   },
   GLOBAL: {
+    SEND: 'Send',
     SAVE: 'Save',
     EXIT_PAGE: 'Leave the page',
     CANCEL: 'Cancel',
@@ -131,7 +132,9 @@ export default {
     ACTIVE: 'Active',
     DESACTIVE: 'Inactive',
     FILTER: 'Filter',
-    STATUS: 'Status'
+    STATUS: 'Status',
+    DONE: "Done",
+    OPERATION_SUCCESS:"Operation is successfully done."
   },
   REQUIRED: {
     ROLE: 'Role is required',
@@ -224,5 +227,20 @@ export default {
     PUBLISH: "Publish",
     STATUS: "Status",
     VISIBILITY:"Visibility",
+  },
+  MARKETING:{
+    TITLE:'Email Subject',
+    CONTENT_LABEL:'Email Content:',
+    MSECONDS:'ms',
+    TITLE_VIEW:'Email Marketing',
+    TIMEOUT:'Delay Between Batches',
+    BATCH:'Batch size',
+    TIMEOUT_TOOLTIP: "Time to wait between sending each batch of emails in milliseconds.",
+    BATCH_TOOLTIP: "Number of emails sent together in one batch.",
+    ERROR_TITLE_REQUIRED: "Title is required and must be at least 3 characters.",
+    ERROR_CONTENT_REQUIRED: "Content is required and must be at least 10 characters.",
+    ERROR_TIMEOUT_INVALID: "Timeout must be 0 or more.",
+    ERROR_BATCH_INVALID: "Batch size must be greater than 0.",
+    FORM_ERROR: "Please correct the errors in the form before submitting."
   }
 }
