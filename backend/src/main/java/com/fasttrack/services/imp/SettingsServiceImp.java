@@ -20,6 +20,7 @@ import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -78,5 +79,18 @@ public class SettingsServiceImp implements SettingsService {
         } catch (JsonProcessingException e) {
             throw new GenericApplicationException(e);
         }
+    }
+
+    @Override
+    public Map<String, String> getSettingsPublic() {
+        Map<String, Object> rawData = getSettings().getData();
+        Map<String, String> result = new HashMap<>();
+        for (Map.Entry<String, Object> entry : rawData.entrySet()) {
+            if (entry.getValue() instanceof Map<?, ?> valueMap) {
+                Object value = valueMap.get("value");
+                result.put(entry.getKey(), ""+value);
+            }
+        }
+        return result;
     }
 }

@@ -11,5 +11,6 @@ public interface RoleService {
     RoleResponse updateRole(Long id,RoleRequest request);
     List<RoleResponse> getAllRoles();
     void deleteRole(Long id);
+    RoleResponse toggleRoleStatus(Long id);
     List<PrivilegeResponse> getAllPrivileges();
 }

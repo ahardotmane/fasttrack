@@ -39,7 +39,7 @@ public class LoggedUserServiceImp implements LoggedUserService {
     @Override
     public User getCurrentUser() {
         String username = getUsername();
-        User user = userRepository.findByUsername(username);
+        User user = userRepository.findByEmail(username);
         if(user==null)
             throw new AuthenticationFailedException();
         return user;
@@ -50,7 +50,7 @@ public class LoggedUserServiceImp implements LoggedUserService {
         try
         {
             String username = getUsername();
-            return userRepository.findByUsername(username);
+            return userRepository.findByEmail(username);
         }catch (Throwable e)
         {
             return null;
@@ -83,7 +83,7 @@ public class LoggedUserServiceImp implements LoggedUserService {
         Date expiredAt = new Date(System.currentTimeMillis() + SECURITY_CONSTANT.getExpirationTime());
         String jwtToken = JWT.create()
                 .withIssuer(request.getRequestURI())
-                .withSubject(user.getUsername())
+                .withSubject(user.getEmail())
                 .withArrayClaim(SECURITY_CONSTANT.getClaimName(), roles.toArray(new String[roles.size()]))
                 .withExpiresAt(expiredAt)
                 .sign(Algorithm.HMAC256(SECURITY_CONSTANT.getSecret()));

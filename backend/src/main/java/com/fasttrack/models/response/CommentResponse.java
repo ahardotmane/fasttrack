@@ -9,5 +9,5 @@ public class CommentResponse {
     private Integer id;
     private String comment;
     private Date time;
-    private UserResponse creator;
+    private UnitUserResponse creator;
 }
