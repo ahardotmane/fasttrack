@@ -242,8 +242,8 @@ export default {
         </thead>
         <tbody v-if="filteredUsers.length">
           <tr v-for="(user, index) in paginatedUsers" :key="index">
-            <td>{{ user.lastname }}</td>
-            <td>{{ user.firstname }}</td>
+            <td>{{ user.lastName }}</td>
+            <td>{{ user.firstName }}</td>
             <td>{{ user.phone }}</td>
             <td>{{ user.email }}</td>
             <td>
@@ -318,7 +318,7 @@ export default {
         role: '',
         active: {value : '', name : $t('GLOBAL.ALL')}
       },
-      usersService: new UsersService(),
+      usersService: new UsersService(this),
       roleService: new RoleService(),
       users: [],
     };
@@ -344,19 +344,26 @@ export default {
   },
   methods: {
     fetUsers(){
-      this.users = this.usersService.getUsers();
+      this.usersService.getUsers({
+        beforeSend: () => { console.log("Fetching users..."); },
+        onSuccess: (data) => { this.users = data; },
+        onError: (error) => { notificationService.error(this.$t('USER.ERROR_FETCHING_USERS')); },
+        onComplete: () => { console.log("Finished fetching users."); }
+    });
       this.availableRoles = this.roleService.getRoles();
     },
     desactivateActivate(index) {
       const user = this.paginatedUsers[index];
-      const msg = user.active
-        ? this.$t('USER.CONFIRM_DESACTIVATE_USER')
-        : this.$t('USER.CONFIRM_ACTIVATE_USER');
-
+      const msg = user.active ? this.$t('USER.CONFIRM_DESACTIVATE_USER') : this.$t('USER.CONFIRM_ACTIVATE_USER');
       notificationService.confirm(msg, {
         done: () => {
-          this.usersService.changeStatus(user.id, user.active);
-          user.active = !user.active;
+          this.usersService.changeStatus(user.id, user.active, {
+            onSuccess: (data) => { 
+              this.paginatedUsers[index].active = data.active; 
+              notificationService.success(this.$t('USER.MODIFICATION_SUCCEED'));
+            },
+            onError: (error) => { notificationService.error(this.$t('USER.ERROR_MODIFYING_USER')); }
+          });
         }, 
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
@@ -371,8 +378,8 @@ export default {
     },
     handleAddUser(userData) {
       const formattedUser = {
-        firstname: userData.firstname,
-        lastname: userData.lastname,
+        firstName: userData.firstname,
+        lastName: userData.lastname,
         phone: userData.phone,
         email: userData.email,
         active: userData.active,
@@ -386,8 +393,8 @@ export default {
     handleUpdateUser({ data, id }) {
       const formattedUser = {
         id: id,
-        firstname: data.firstname,
-        lastname: data.lastname,
+        firstName: data.firstname,
+        lastName: data.lastname,
         phone: data.phone,
         email: data.email,
         active: data.active,

@@ -25,13 +25,13 @@ export default class BookingService extends ContextService {
     this.getApp().blockScreen();
     this.axios.patch(`${BOOKINGS_PATH}/${id}`)
       .then(response => {
-        NotificationService.successSwal('Success', $t('BOOKING.MODIFICATION_SUCCEED'));
+        NotificationService.success($t('BOOKING.MODIFICATION_SUCCEED'));
         if (callback) {
           callback.onSuccess(response.data);
         }
       })
       .catch(error => {
-        NotificationService.errorSwal('Error', error.response.data?.message);
+        NotificationService.error(error.response.data?.message);
         if (callback) {
           callback.onError(error);
         }

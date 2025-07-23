@@ -11,14 +11,20 @@ export default class UsersService extends ContextService {
     super(app)
   }
 
-  public getUsers(){
-    try {
-      const data = users;
-      return data;
-    } catch (error) {
-      console.error('Error loading users:', error);
-      return [];
-    }
+  public getUsers(callback: HttpCallback){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.get(`${USERS_PATH}`)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
   };
 
   public changeStatus(id: number, active: boolean, callback: HttpCallback) {
@@ -28,7 +34,7 @@ export default class UsersService extends ContextService {
         if (callback) {
           callback.onSuccess(response.data);
         }
-        NotificationService.successSwal('Success', $t('USER.MODIFICATION_SUCCEED'));
+        NotificationService.success($t('USER.MODIFICATION_SUCCEED'));
       })
       .catch(error => {
         if (callback) {

@@ -147,7 +147,7 @@ export default {
         metaDescription: ''
       };
       this.submitted = false;
-      this.$router.push({ name: 'Blogs' });
+      this.$router.push({ name: 'Blog' });
     },
   }
 }

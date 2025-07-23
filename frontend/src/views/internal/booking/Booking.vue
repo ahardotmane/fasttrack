@@ -184,8 +184,15 @@ export default {
 
       notificationService.confirm(msg, {
         done: () => {
-          booking.active = !booking.active;
-          this.bookingService.changeStatus(booking.id);
+          this.bookingService.changeStatus(booking.id, {
+              onSuccess: (data) => {
+                booking.active = !booking.active;
+              },
+              onError: (error) => {
+                console.log('Error changing booking status:', error);
+              }
+            }
+          );
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));

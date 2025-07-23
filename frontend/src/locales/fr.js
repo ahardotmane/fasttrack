@@ -37,6 +37,8 @@ export default {
     CONFIRM_ACTIVATE_USER: 'Voulez-vous vraiment activer ce compte ?',
     MODIFICATION_SUCCEED: 'Utilisateur modifié avec succès',
     ADDED_SUCCES: 'Utilisateur ajouté avec succès',
+    ERROR_FETCHING_USERS: 'Échec du chargement des utilisateurs. Veuillez réessayer ultérieurement.',
+    ERROR_MODIFYING_USER: 'Une erreur s\'est produite lors de la modification de l\'utilisateur',
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -62,6 +64,9 @@ export default {
     CONFIRM_ACTIVATE_ROLE: 'Êtes-vous sûr de vouloir activer cet rôle?',
     MODIFICATION_SUCCEED: 'Rôle modifié avec succès',
     ADDED_SUCCES: 'Rôle ajouté avec succès',
+    ERROR_FETCHING_ROLES: 'Échec du chargement des rôles. Veuillez réessayer ultérieurement.',
+    ERROR_MODIFYING_ROLE: 'Une erreur s\'est produite lors de la modification du rôle',
+    ROLE_EXIST: 'Ce rôle existe déjà',
   },
   REVIEWS: {
     TITLE: 'Avis',

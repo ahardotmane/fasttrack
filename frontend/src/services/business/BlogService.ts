@@ -14,13 +14,14 @@ export default class BlogService extends ContextService {
       this.router = router;
   }
 
+
   public getBlogs(callback: HttpCallback) {
     this.getApp().blockScreen();
     callback?.beforeSend();
 
     this.axios.get(`${BLOGS_PATH}`)
       .then(response => {
-        callback?.onSuccess(response.data);
+        callback?.onSuccess(response.data);  
       })
       .catch(error => {
         callback?.onError(error);
@@ -46,6 +47,7 @@ export default class BlogService extends ContextService {
         callback?.onComplete();
       });
   }
+
   public saveBlog(blog: any, callback: HttpCallback, link?: string) {
     this.getApp().blockScreen();
     this.axios.post(BLOGS_PATH, blog)

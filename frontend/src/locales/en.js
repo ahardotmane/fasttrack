@@ -37,6 +37,8 @@ export default {
     CONFIRM_ACTIVATE_USER: 'Are you sure you want to activate this account?',
     MODIFICATION_SUCCEED: 'User modified successfully',
     ADDED_SUCCES: 'User added successfully',
+    ERROR_FETCHING_USERS: 'Failed to load users. Please try again later.',
+    ERROR_MODIFYING_USER: 'An error occurred while modifying the user',
   },
   PROFILE: {
     PROFILE: 'Profile',
@@ -62,6 +64,9 @@ export default {
     CONFIRM_ACTIVATE_ROLE: 'Are you sure you want to activate this role?',
     MODIFICATION_SUCCEED: 'Role modified successfully',
     ADD_SUCCEED: 'Role added successfully',
+    ERROR_FETCHING_ROLES: 'Failed to load roles. Please try again later.',
+    ERROR_MODIFYING_ROLE: 'An error occurred while modifying the role',
+    ROLE_EXIST: 'This role already exists',
   },
   REVIEWS: {
     TITLE: 'Reviews',
