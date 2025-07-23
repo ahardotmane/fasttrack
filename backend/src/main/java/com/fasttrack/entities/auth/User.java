@@ -1,6 +1,7 @@
 package com.fasttrack.entities.auth;
 
 import com.fasttrack.entities.audit.AbstractAudit;
+import com.fasttrack.entities.audit.TimeAudit;
 import com.fasttrack.utils.CollectionsUtil;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -19,7 +20,7 @@ import java.util.Set;
 @Setter
 @DynamicUpdate
 @DynamicInsert
-public class User extends AbstractAudit {
+public class User extends TimeAudit {
     @Id
     @Column(name = "id", nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,9 +31,6 @@ public class User extends AbstractAudit {
 
     @Column(name = "lastname")
     private String lastName;
-
-    @Column(name = "username", unique = true)
-    private String username;
 
     @Column(name = "email", unique = true)
     private String email;

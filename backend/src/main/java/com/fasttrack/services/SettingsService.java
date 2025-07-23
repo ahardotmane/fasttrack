@@ -7,4 +7,5 @@ import java.util.Map;
 public interface SettingsService {
     VersionedData<Map<String,Object>> saveSettings(VersionedData<Map<String,Object>> input);
     VersionedData<Map<String,Object>> getSettings();
+    Map<String,String> getSettingsPublic();
 }

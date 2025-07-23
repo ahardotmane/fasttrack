@@ -54,6 +54,13 @@ public class RoleServiceImp implements RoleService {
     }
 
     @Override
+    public RoleResponse toggleRoleStatus(Long id) {
+        Role role = getOne(id);
+        role.setActive(!role.getActive());
+        return roleMapper.toResponse(roleRepository.save(role));
+    }
+
+    @Override
     public List<PrivilegeResponse> getAllPrivileges() {
         return privilegeRepository.findAll().stream().map(roleMapper::toResponse).toList();
     }

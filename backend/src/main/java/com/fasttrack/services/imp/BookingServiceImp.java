@@ -11,13 +11,16 @@ import com.fasttrack.mappers.BookingMapper;
 import com.fasttrack.models.request.BookingRequest;
 import com.fasttrack.models.response.BookingResponse;
 import com.fasttrack.models.response.PlanResponse;
+import com.fasttrack.models.response.UnitBookingResponse;
 import com.fasttrack.repositories.*;
 import com.fasttrack.services.BookingService;
+import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.utils.enumeration.BookingStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -31,6 +34,7 @@ public class BookingServiceImp implements BookingService {
     private final PrimaryPassengerRepository primaryPassengerRepository;
     private final MailingListRepository mailingListRepository;
     private final BookingMapper bookingMapper;
+    private final LoggedUserService loggedUserService;
 
     @Override
     @Transactional
@@ -91,6 +95,138 @@ public class BookingServiceImp implements BookingService {
     @Override
     public List<PlanResponse> getAllPlans() {
         return planRepository.findAllActive().stream().map(bookingMapper::toResponse).toList();
+    }
+
+    @Override
+    public BookingResponse getBookingById(String id) {
+        return bookingMapper.toResponse(bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found")));
+    }
+
+    @Override
+    public List<UnitBookingResponse> getAllBookings() {
+        return bookingRepository.findAll().stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public BookingResponse updateBooking(String id, BookingRequest request) {
+        Booking existing = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        Booking updated = bookingMapper.partialUpdate(request,existing);
+        return bookingMapper.toResponse(bookingRepository.save(updated));
+    }
+
+    @Override
+    public void deleteBooking(String id) {
+        bookingRepository.deleteById(id);
+    }
+
+    @Override
+    public BookingResponse changeStatus(String id, BookingStatus status) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        booking.setStatus(status);
+        return bookingMapper.toResponse(bookingRepository.save(booking));
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByStatus(BookingStatus status) {
+        return bookingRepository.findByStatus(status).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByEmail(String email) {
+        return bookingRepository.findByEmail(email).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByAirport(String airport) {
+        return bookingRepository.findByAirport(airport).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByDateRange(LocalDateTime from, LocalDateTime to) {
+        return bookingRepository.findByCreatedAtBetween(from, to).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByPlanId(Integer planId) {
+        return bookingRepository.findByPlanId(planId).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByPrimaryPassengerId(Integer primaryPassengerId) {
+        return bookingRepository.findByPrimaryPassengerId(primaryPassengerId).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getBookingsByCreatorId(Integer userId) {
+        return bookingRepository.findByCreatorId(userId).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public List<UnitBookingResponse> getMyBookings() {
+        return bookingRepository.findByCreator(loggedUserService.getCurrentUser()).stream().map(bookingMapper::toUnitResponse).toList();
+    }
+
+    @Override
+    public BookingResponse toggleActive(String id, boolean active) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        booking.setActive(active);
+        return bookingMapper.toResponse(bookingRepository.save(booking));
+    }
+
+    @Override
+    public BookingResponse updateLuggageAssistance(String id, boolean luggageAssistance) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        booking.setLuggageAssistance(luggageAssistance);
+        return bookingMapper.toResponse(bookingRepository.save(booking));
+    }
+
+    @Override
+    public BookingResponse updateHasPet(String id, boolean hasPet) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        booking.setHasPet(hasPet);
+        return bookingMapper.toResponse(bookingRepository.save(booking));
+    }
+
+    @Override
+    public BookingResponse updateNote(String id, String note) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        booking.setNote(note);
+        return bookingMapper.toResponse(bookingRepository.save(booking));
+    }
+
+    @Override
+    public BookingResponse updateDriverNote(String id, String driverNote) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
+        booking.setDriverNote(driverNote);
+        return bookingMapper.toResponse(bookingRepository.save(booking));
+    }
+
+    @Override
+    public long countBookings() {
+        return bookingRepository.count();
+    }
+
+    @Override
+    public long countByStatus(BookingStatus status) {
+        return bookingRepository.countByStatus(status);
+    }
+
+    @Override
+    public long countByAirport(String airport) {
+        return bookingRepository.countByAirport(airport);
+    }
+
+    @Override
+    public long countByPlanId(Integer planId) {
+        return bookingRepository.countByPlanId(planId);
     }
 
     /***************** private Utils ***********/

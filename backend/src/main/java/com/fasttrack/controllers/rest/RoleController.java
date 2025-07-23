@@ -43,4 +43,9 @@ public class RoleController {
         roleService.deleteRole(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/{id}/active")
+    public ResponseEntity<RoleResponse> toggleRoleActive(@PathVariable Long id) {
+        return ResponseEntity.ok(roleService.toggleRoleStatus(id));
+    }
 }
