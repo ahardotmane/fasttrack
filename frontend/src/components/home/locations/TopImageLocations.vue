@@ -1,15 +1,15 @@
 <template>
     <div class="airport-vip-container mt-10">
       <div class="background-overlay flex flex-col">
-        <h1 class="text-white mx-auto">World's leading Meet & Greet service</h1>
-        <p class="text-white mx-auto mt-4">We offer our services in all of the following locations</p>
+        <h1 class="text-white mx-auto">{{ $t("AIRPORT.title") }}</h1>
+        <p class="text-white mx-auto mt-4">{{ $t("AIRPORT.subtitle") }}</p>
         
         <div class="search-container">
           <IconField class="">
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="pi pi-search my-auto" />
             <InputText 
               v-model="searchValue" 
-              placeholder="Search for Country or Airport" 
+              :placeholder="$t('AIRPORT.searchPlaceholder')"
               class="w-full search-input"
               @input="filterAirports"
               @focus="showDropdown = true"
@@ -20,7 +20,7 @@
           <!-- Dropdown Results -->
           <div v-if="showDropdown && (filteredAirports.length > 0 || searchValue)" class="search-dropdown">
             <div v-if="filteredAirports.length > 0" class="dropdown-section">
-              <h3 class="section-title">POPULAR AIRPORTS</h3>
+              <h3 class="section-title">{{ $t("AIRPORT.popularAirports") }}</h3>
               <div 
                 v-for="airport in filteredAirports.slice(0, 10)" 
                 :key="airport.code"
@@ -35,7 +35,7 @@
               </div>
             </div>
             <div v-else-if="searchValue" class="no-results">
-              No airports found matching "{{ searchValue }}"
+              {{ $t("AIRPORT.noResults") }} "{{ searchValue }}"
             </div>
           </div>
         </div>

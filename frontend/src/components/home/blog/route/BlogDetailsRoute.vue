@@ -1,110 +1,158 @@
 <template>
   <div class="blog-details">
-    <!-- Hero Section -->
-    <div class="hero-section">
-      <div class="hero-overlay">
-        <div class="container mx-auto px-4">
-          <div class="hero-content">
-            <div class="breadcrumbs">
-              <router-link to="/blog" class="breadcrumb-link">Blog</router-link>
-              <span class="breadcrumb-separator">/</span>
-              <span class="breadcrumb-current">{{ blog.title }}</span>
-            </div>
+    <!-- Loading State -->
+    <div v-if="loading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading blog post...</p>
+    </div>
 
-            <h1 class="blog-title">{{ blog.title }}</h1>
+    <!-- Error State -->
+    <div v-else-if="error" class="error-container">
+      <div class="error-message">
+        <v-icon class="error-icon">mdi-alert-circle</v-icon>
+        <h2>{{ $t("ERRORS.BLOG_FETCH_FAILED_DETAILS") }}</h2>
+        <p>{{ error }}</p>
+        <button @click="fetchBlog" class="retry-button">{{ $t("ERRORS.TRY_AGAIN") }}</button>
+      </div>
+    </div>
 
-            <div class="blog-meta">
-              <div class="meta-item">
-                <v-icon class="meta-icon">mdi-calendar</v-icon>
-                <span>{{ formatDate(blog.publishedAt) }}</span>
+    <!-- Blog Content -->
+    <div v-else-if="blog">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-overlay">
+          <div class="container mx-auto px-4">
+            <div class="hero-content">
+              <div class="breadcrumbs">
+                <router-link to="/articles" class="breadcrumb-link">{{ $t("NAVIGATION.BLOG") }}</router-link>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">{{ blog.title }}</span>
               </div>
-              <div class="meta-item">
-                <v-icon class="meta-icon">mdi-clock-outline</v-icon>
-                <span>{{ blog.readTime }} min read</span>
-              </div>
-              <div class="meta-item">
-                <v-icon class="meta-icon">mdi-tag</v-icon>
-                <span>{{ blog.category }}</span>
+
+              <h1 class="blog-title">{{ blog.title }}</h1>
+
+              <div class="blog-meta">
+                <div class="meta-item">
+                  <v-icon class="meta-icon">mdi-calendar</v-icon>
+                  <span>{{ formatDate(blog.time) }}</span>
+                </div>
+                <div class="meta-item">
+                  <v-icon class="meta-icon">mdi-tag</v-icon>
+                  <span v-for="tag in blog.tags" :key="tag" class="text-white">
+                    {{ tag }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <img :src="this.generateR2Link(blog.photoUrl)" :alt="blog.title" class="hero-image" />
       </div>
-      <img :src="blog.mainImage" :alt="blog.title" class="hero-image" />
-    </div>
 
-    <!-- Content Section -->
-    <div class="content-section">
-      <div class="container mx-auto px-4">
-        <div class="content-grid">
-          <!-- Main Content -->
-          <article class="main-content">
-            <!-- Article Summary -->
-            <div class="article-summary">
-              <p class="summary-text">{{ blog.summary }}</p>
-            </div>
-
-            <!-- Article Content -->
-            <div class="article-content" v-html="blog.content"></div>
-
-            <!-- Tags -->
-            <div class="tags-section">
-              <h3 class="tags-title">Tags</h3>
-              <div class="tags-list">
-                <span v-for="tag in blog.tags" :key="tag" class="tag">
-                  {{ tag }}
-                </span>
+      <!-- Content Section -->
+      <div class="content-section">
+        <div class="container mx-auto px-4">
+          <div class="content-grid">
+            <!-- Main Content -->
+            <article class="main-content">
+              <!-- Article Summary -->
+              <div class="article-summary flex">
+                <p class="summary-text mx-auto">{{ blog.title }}</p>
               </div>
-            </div>
-          </article>
+
+              <!-- Article Content -->
+              <div class="article-content" v-html="blog.description"></div>
+
+              <!-- Tags -->
+              <div class="tags-section">
+                <h3 class="tags-title">Tags</h3>
+                <div class="tags-list">
+                  <span v-for="tag in blog.tags" :key="tag" class="tag">
+                    {{ tag }}
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
   
-  <script>
+<script>
+import BlogService from '@/services/business/BlogService'
+
 export default {
   name: 'BlogDetails',
   data() {
     return {
-      blog: {
-        id: 1,
-        title: 'The Future of Web Development: Trends to Watch in 2025',
-        summary:
-          'Explore the latest trends and technologies shaping the future of web development, from AI integration to progressive web apps.',
-        content: `
-            <h2 id="introduction">Introduction</h2>
-            <p>Web development continues to evolve at a rapid pace, with new technologies and frameworks emerging regularly. As we move into 2025, several key trends are shaping the landscape of modern web development.</p>
-            
-            <h2 id="ai-integration">AI Integration in Web Development</h2>
-            <p>Artificial Intelligence is revolutionizing how we build and interact with websites. From chatbots to personalized user experiences, AI is becoming an integral part of modern web applications.</p>
-            
-            <h2 id="progressive-web-apps">Progressive Web Apps</h2>
-            <p>PWAs continue to bridge the gap between web and mobile applications, offering native-like experiences with the accessibility of web technologies.</p>
-            
-            <h2 id="serverless-architecture">Serverless Architecture</h2>
-            <p>The adoption of serverless computing is changing how we deploy and scale web applications, offering cost-effective and scalable solutions.</p>
-            
-            <h2 id="conclusion">Conclusion</h2>
-            <p>The future of web development is exciting and full of possibilities. By staying informed about these trends, developers can create more engaging and efficient web experiences.</p>
-          `,
-        mainImage:
-          'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
-        author: 'John Doe',
-        authorImage:
-          'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&q=80',
-        authorBio:
-          'John is a senior web developer with over 8 years of experience in building scalable web applications. He specializes in modern JavaScript frameworks and cloud technologies.',
-        publishedAt: '2024-12-15T10:30:00Z',
-        category: 'Technology',
-        readTime: 8,
-        tags: ['Web Development', 'AI', 'PWA', 'Serverless', 'JavaScript']
-      }
+      blog: null,
+      loading: false,
+      error: null,
+      blogService: new BlogService(this)
+    }
+  },
+
+  created() {
+    this.fetchBlog()
+  },
+  watch: {
+    $route() {
+      this.fetchBlog()
     }
   },
   methods: {
+    fetchBlog() {
+      const blogId = this.$route.params.id
+
+      // Check if blogId is present
+      if (!blogId) {
+        this.error = 'Blog ID is required'
+        this.loading = false
+        return
+      }
+
+      // Since blogId is a UUID, treat it as a string (no parsing)
+      const id = blogId
+
+      // Define the callback for BlogService
+      const callback = {
+        beforeSend: () => {
+          this.loading = true
+          this.error = null
+          console.log('Fetching blog with ID:', id)
+        },
+        onSuccess: (data) => {
+          console.log('Blog data received:', data)
+          if (data) {
+            this.blog = data
+            console.log('Generated R2 URL:', this.generateR2Link(data.photoUrl))
+          } else {
+            this.error = 'Blog post not found'
+          }
+        },
+        onError: (error) => {
+          console.error('Error fetching blog:', error)
+          if (error.response?.status === 404) {
+            this.error = 'Blog post not found'
+          } else if (error.response?.status === 500) {
+            this.error = 'Server error. Please try again later.'
+          } else {
+            this.error = error.message || 'Failed to load blog post'
+          }
+        },
+        onComplete: () => {
+          this.loading = false
+        }
+      }
+
+      // Fetch the blog using BlogService with UUID
+      this.blogService.getBlogByIdR2(id, callback)
+    },
+
     formatDate(dateString) {
+      if (!dateString) return ''
       const date = new Date(dateString)
       return date.toLocaleDateString('en-US', {
         year: 'numeric',
@@ -116,10 +164,87 @@ export default {
 }
 </script>
   
-  <style scoped>
+<style scoped>
 .blog-details {
   min-height: 100vh;
-  background: #f8f [!important]9fa;
+  background: #f8f9fa;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 20px;
+}
+
+.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #d4af37;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error State */
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+}
+
+.error-icon {
+  font-size: 48px;
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+
+.error-message h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.error-message p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.retry-button {
+  background: #d4af37;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.retry-button:hover {
+  background: #b8941f;
 }
 
 /* Hero Section */

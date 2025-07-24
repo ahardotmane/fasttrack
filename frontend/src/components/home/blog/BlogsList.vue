@@ -194,7 +194,7 @@ export default {
     checkMobile() {
       this.isMobile = window.innerWidth <= 768
       // Keep cardsToShow as 2 for desktop, 1 for mobile
-      this.cardsToShow = this.isMobile ? 1 : 2
+      this.cardsToShow = this.isMobile ? 2 : 2
     },
     handleResize() {
       this.checkMobile()
@@ -289,9 +289,9 @@ export default {
 
 @media (max-width: 768px) {
   .blog-card {
-    width: calc(100% - 20px);
-    min-width: calc(100% - 20px);
-    max-width: calc(100% - 20px);
+    width: calc(35% - 20px);
+    min-width: calc(35% - 20px);
+    max-width: calc(35% - 20px);
   }
 }
 

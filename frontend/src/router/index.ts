@@ -139,12 +139,12 @@ const router = baseUrl => {
             component: ServicesDetails,
           },
           {
-            path: '/blogs',
+            path: '/articles',
             name: 'Blogs',
             component: Blogs
           },
           {
-            path: '/blogs/:id',
+            path: '/articles/:id',
             name: 'Blog Details',
             component: BlogDetails,
           },

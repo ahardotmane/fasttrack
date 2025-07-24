@@ -29,7 +29,7 @@
           <router-link to="/locations" class="nb-link">
             <v-icon>mdi-map-marker-radius-outline</v-icon> {{$t('NAVIGATION.LOCATION')}}
           </router-link>
-          <router-link to="/blogs" class="nb-link">
+          <router-link to="/articles" class="nb-link">
             <v-icon>mdi-post</v-icon> {{ $t('NAVIGATION.BLOG') }}
           </router-link>
           <!-- <router-link v-if="!isWPPApp" to="/login" class="nb-link">
