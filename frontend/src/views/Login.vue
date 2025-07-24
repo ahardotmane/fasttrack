@@ -212,7 +212,6 @@
 </template>
   
 <script>
-import axios from 'axios'
 import AuthService from '@/services/common/AuthService'
 import { useAuth } from '@/stores/auth'
 import { mapActions } from 'pinia'
@@ -238,7 +237,7 @@ export default {
       // Form state
       isSignUp: false,
       redirected: null,
-      authService: new AuthService(this, axios, this.$router),
+      authService: new AuthService(this, this.$router),
       // Error states
       errors: {
         username: '',

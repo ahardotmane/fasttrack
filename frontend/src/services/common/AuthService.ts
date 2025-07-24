@@ -14,20 +14,20 @@ export default class AuthService extends ContextService{
     login(username:string,password:string,link:string){
         this.getApp().blockScreen();
         this.axios.post('/login',{username:username,password:password},
-        {headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          }})
+            {headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            }})
         .then(response => {
             let redirection = link?link:'/dashboard';
-            SessionService.storeLoginData(response.data)
+            SessionService.storeLoginData(response.data);
             if(this.router) {
-                this.router.push(redirection);
+                this.router?.push(redirection);
                 return;
             }
             window.location.href = redirection;
         })
         .catch(error => {
-            NotificationService.errorSwal('Error',error.response.data?.message);
+            NotificationService.errorSwal('Error',error.response?.data?.message);
         }).finally(()=>{
             this.getApp().releaseScreen();
         });
