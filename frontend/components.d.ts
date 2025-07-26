@@ -86,6 +86,7 @@ declare module 'vue' {
     InputMask: typeof import('primevue/inputmask')['default']
     InputNumber: typeof import('primevue/inputnumber')['default']
     InputText: typeof import('primevue/inputtext')['default']
+    InternalImage: typeof import('./src/components/common/InternalImage.vue')['default']
     KeyIcon: typeof import('./src/components/icons/sidebar/KeyIcon.vue')['default']
     LargeLogo: typeof import('./src/components/icons/common/LargeLogo.vue')['default']
     LifecycleIcon: typeof import('./src/components/icons/sidebar/LifecycleIcon.vue')['default']

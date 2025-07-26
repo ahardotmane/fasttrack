@@ -1,13 +1,13 @@
 <template>
   <div class="2xl:w-[92%] xl:w-[70%] mx-auto px-4">
-    <h1 class="text-3xl 2xl:text-5xl font-bold text-center my-10">Blog Articles</h1>
+  <h1 class="text-3xl 2xl:text-5xl font-bold text-center my-10">{{$t('BLOG_ARTICLES.TITLE')}}</h1>
     <p class="text-center 2xl:text-2xl text-gray-600 mb-10">
-      Explore our latest articles and insights from trusted partners.
+      {{$t('BLOG_ARTICLES.DESCRIPTION')}}
     </p>
     
     <!-- Loading state -->
     <div v-if="loading" class="flex justify-center items-center min-h-[200px]">
-      <div class="text-xl text-gray-600">Loading articles...</div>
+      <div class="text-xl text-gray-600">{{$t('BLOG_ARTICLES.LOADING')}}</div>
     </div>
     
     <!-- Error state -->

@@ -140,7 +140,7 @@ export default {
     FILTER: 'Filter',
     STATUS: 'Status',
     DONE: "Done",
-    OPERATION_SUCCESS:"Operation is successfully done.",
+    OPERATION_SUCCESS: "Operation is successfully done.",
     TODAY: 'Today',
     DAY: 'Day',
     DAYS: 'Days',
@@ -163,7 +163,7 @@ export default {
     EMAIL_FORMAT: 'Invalid email!',
     INVALID_CODE: 'The Label must contains only one word',
     TITLE: 'Title is required',
-    DESCRIPTION: 'Description is required', 
+    DESCRIPTION: 'Description is required',
     META_TITLE: 'Meta title is required',
     META_DESCRIPTION: 'Meta description is required',
     TAG: 'Tag is required',
@@ -231,7 +231,7 @@ export default {
     SUCCES: 'The element information has been successfully added',
     ERROR_LABEL: 'Label already exists',
   },
-  BLOG:{
+  BLOG: {
     TITLE: "BLOGS",
     ADD: 'Add New Blog',
     MODIFICATION: 'Edit Blog',
@@ -248,15 +248,16 @@ export default {
     META: "Metadata",
     PUBLISH: "Publish",
     STATUS: "Status",
-    VISIBILITY:"Visibility",
+    VISIBILITY: "Visibility",
+
   },
-  MARKETING:{
-    TITLE:'Email Subject',
-    CONTENT_LABEL:'Email Content:',
-    MSECONDS:'ms',
-    TITLE_VIEW:'Email Marketing',
-    TIMEOUT:'Delay Between Batches',
-    BATCH:'Batch size',
+  MARKETING: {
+    TITLE: 'Email Subject',
+    CONTENT_LABEL: 'Email Content:',
+    MSECONDS: 'ms',
+    TITLE_VIEW: 'Email Marketing',
+    TIMEOUT: 'Delay Between Batches',
+    BATCH: 'Batch size',
     TIMEOUT_TOOLTIP: "Time to wait between sending each batch of emails in milliseconds.",
     BATCH_TOOLTIP: "Number of emails sent together in one batch.",
     ERROR_TITLE_REQUIRED: "Title is required and must be at least 3 characters.",
@@ -403,20 +404,22 @@ export default {
     HOME: "Home",
     LOCATION: "Location",
     CONTACT_US: "Contact Us",
-    BLOG:"Blog"
+    BLOG: "Blog"
   },
   ARTICLES: {
     LATEST: "Some Latest Articles",
     READ_MORE: "Read More",
     SHOW_MORE: "Show more articles"
   },
-  airport: {
+  AIRPORT: {
     title: "World's leading Meet & Greet service",
     subtitle: "We offer our services in all of the following locations",
     searchPlaceholder: "Search for Country or Airport",
     popularAirports: "POPULAR AIRPORTS",
-    noResults: "No airports found matching \"{searchValue}\"",
-    
+    noResults: "No airports found matching ",
+    POPULAR_PLACES: "Popular Places",
+    MOROCCO: "Morocco",
+
     // Moroccan airports
     cities: {
       casablanca: "Casablanca",
@@ -436,24 +439,24 @@ export default {
       zagora: "Zagora",
       tetouan: "Tetouan"
     },
-    
-    airportNames: {
-      cmn: "Mohammed V International Airport",
-      rak: "Marrakech Menara Airport",
-      aga: "Agadir-Al Massira Airport",
-      fez: "Fès–Saïs Airport",
-      tng: "Tangier Ibn Battouta Airport",
-      rba: "Rabat-Salé Airport",
-      oud: "Oujda Angads Airport",
-      ndr: "Nador International Airport",
-      ozz: "Ouarzazate Airport",
-      esu: "Essaouira Mogador Airport",
-      ahu: "Al Hoceima Airport",
-      erh: "Errachidia Airport",
-      eun: "Hassan I Airport",
-      vil: "Dakhla Airport",
-      zag: "Zagora Airport",
-      ttu: "Tetouan Sania Ramel Airport"
+
+    AIRPORTNAMES: {
+      CMN: "Mohammed V International Airport",
+      RAK: "Marrakech Menara Airport",
+      AGA: "Agadir-Al Massira Airport",
+      FEZ: "Fès–Saïs Airport",
+      TNG: "Tangier Ibn Battouta Airport",
+      RBA: "Rabat-Salé Airport",
+      OUD: "Oujda Angads Airport",
+      NDR: "Nador International Airport",
+      OZZ: "Ouarzazate Airport",
+      ESU: "Essaouira Mogador Airport",
+      AHU: "Al Hoceima Airport",
+      ERH: "Errachidia Airport",
+      EUN: "Hassan I Airport",
+      VIL: "Dakhla Airport",
+      ZAG: "Zagora Airport",
+      TTU: "Tetouan Sania Ramel Airport"
     }
   },
   LANGUAGES: {
@@ -462,8 +465,15 @@ export default {
     SELECT_PLACEHOLDER: "Select language",
     AVAILABLE_LANGUAGES: "Available Languages",
   },
-  ERRORS:{
-    FETCH_REVIEWS:"Failed to load reviews. Please try again later.",
-    BLOG_FETCH_FAILED: "Failed to load articles. Please try again later."
+  ERRORS: {
+    FETCH_REVIEWS: "Failed to load reviews. Please try again later.",
+    BLOG_FETCH_FAILED: "Failed to load articles. Please try again later.",
+    BLOG_FETCH_FAILED_DETAILS: "Error Loading Blog Post. Please try again later.",
+    TRY_AGAIN: "Try again.",
+  },
+  BLOG_ARTICLES: {
+    TITLE: "Blog Articles",
+    DESCRIPTION: "Explore our latest articles and insights from trusted partners.",
+    LOADING: "Loading articles...",
   }
 };

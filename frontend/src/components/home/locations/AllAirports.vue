@@ -2,18 +2,18 @@
   <top-image-locations />
   <div class="p-6 max-w-4xl mx-auto">
     <popular-places-list />
-    <h1 class="text-2xl font-bold text-gray-800 mb-6">All locations</h1>
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">{{ $t("AIRPORT.POPULAR_PLACES") }}</h1>
 
     <div class="space-y-4">
       <div class="flex items-center space-x-2">
-        <span class="text-lg">&#x1f1f2;&#x1f1e6;</span>
-        <h2 class="text-lg font-semibold text-gray-800">Morocco</h2>
+        <span class="text-lg">🇲🇦</span>
+        <h2 class="text-lg font-semibold text-gray-800">{{ $t("AIRPORT.MOROCCO") }}</h2>
       </div>
 
       <ul class="grid grid-cols-3 space-y-2">
         <li v-for="airport in airports" :key="airport.code" class="text-sm text-gray-700">
           <span class="text-blue-600 hover:text-blue-800 cursor-pointer">
-            {{ airport.city }} {{ airport.name }}
+            {{ airport.city }} {{ $t(`AIRPORT.AIRPORTNAMES.${airport.code}`) }}
           </span>
           <span class="text-gray-500 font-medium">, {{ airport.code }}</span>
         </li>

@@ -6,6 +6,7 @@ import type HttpCallback from '@/utils/HttpCallback'
 import blogs from './demoData/blogs.json';
 import {$t } from "@/plugins/i18n";
 import { BLOGS_PATH } from '@/settings/backend-routes';
+import axiosStorageInstance from '@/plugins/axios-storage';
 
 export default class BlogService extends ContextService {
   private router:Router;
@@ -31,10 +32,26 @@ export default class BlogService extends ContextService {
       });
   }
 
+  public getBlogByIdR2(id: number, callback: HttpCallback) {
+    this.getApp().blockScreen();
+    callback?.beforeSend();
+    axiosStorageInstance.get(`/blogs/${id}.json`)
+      .then(response => {
+        callback?.onSuccess(response.data);
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  }
+
   public getBlogById(id: number, callback: HttpCallback) {
     this.getApp().blockScreen();
     callback?.beforeSend();
-    this.axios.get(`${BLOGS_PATH}/${id}`)
+    axiosStorageInstance.get(`${BLOGS_PATH}/${id}`)
       .then(response => {
         callback?.onSuccess(response.data);
       })
