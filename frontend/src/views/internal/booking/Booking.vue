@@ -86,7 +86,7 @@
                 <tbody v-else>
                     <tr>
                         <td colspan="11">
-                            <p>{{ $t('GLOBAL.NO_RECORD_FOUND') }}</p>
+                          <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
                         </td>
                     </tr>
                 </tbody>

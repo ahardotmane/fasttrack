@@ -266,7 +266,9 @@ export default {
         <tbody v-else>
           <tr>
               <td colspan="6">
-                <p>{{ $t('GLOBAL.NO_RECORD_FOUND') }}</p>
+                <div class="d-flex flex-center">
+                  <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
+                </div>
               </td>
           </tr>
         </tbody>

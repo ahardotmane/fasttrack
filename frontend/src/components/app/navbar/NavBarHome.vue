@@ -38,7 +38,7 @@
             }}</v-icon>
             {{ sessionService.isAuthenticated() ? 'Dashboard' : $t('USER.LOGIN') }}
           </router-link> -->
-          <router-link to="/customer-questions" class="nb-link">
+          <router-link to="/contact-us" class="nb-link">
             <v-icon>mdi-headset</v-icon> {{$t('NAVIGATION.CONTACT_US')}}
           </router-link>
         </div>
@@ -125,7 +125,7 @@
           <span>{{ sessionService.isAuthenticated() ? 'Dashboard' : $t('USER.LOGIN') }}</span>
         </router-link> -->
 
-        <router-link to="/customer-questions" class="mobile-link" @click="showMobile = false">
+        <router-link to="/contact-us" class="mobile-link" @click="showMobile = false">
           <v-icon>mdi-headset</v-icon>
           <span>{{$t('NAVIGATION.CONTACT_US')}}</span>
         </router-link>
@@ -270,7 +270,7 @@ export default {
 }
 
 .nb-link:hover {
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .nav-btn {
@@ -280,7 +280,7 @@ export default {
 }
 
 a.router-link-active.nb-link {
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .logo {
@@ -296,8 +296,8 @@ a.router-link-active.nb-link {
 }
 
 .language-chooser :deep(.p-select:focus) {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 1px #d4af37;
+  border-color: var(--fs-lux-color);
+  box-shadow: 0 0 0 1px var(--fs-lux-color);
 }
 
 .language-chooser :deep(.p-select-dropdown) {
@@ -371,11 +371,11 @@ a.router-link-active.nb-link {
 
 .mobile-link:hover {
   background-color: #f5f5f5;
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .mobile-link.router-link-active {
-  color: #d4af37;
+  color: var(--fs-lux-color);
   background-color: #f5f5f5;
 }
 
@@ -407,8 +407,8 @@ a.router-link-active.nb-link {
 }
 
 .mobile-language-chooser :deep(.p-select:focus) {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 1px #d4af37;
+  border-color: var(--fs-lux-color);
+  box-shadow: 0 0 0 1px var(--fs-lux-color);
 }
 
 /* Hide desktop nav on mobile */

@@ -1,8 +1,10 @@
 package com.fasttrack.entities.booking;
 
+import com.fasttrack.entities.audit.AbstractAudit;
 import com.fasttrack.entities.plan.Plan;
 import com.fasttrack.entities.auth.User;
 import com.fasttrack.entities.embeddables.PhoneNumber;
+import com.fasttrack.entities.support.Ticket;
 import com.fasttrack.utils.converters.StringListColonConverter;
 import com.fasttrack.utils.enumeration.BookingStatus;
 import com.fasttrack.utils.enumeration.ServiceType;
@@ -23,7 +25,7 @@ import java.util.List;
 @Setter
 @DynamicUpdate
 @DynamicInsert
-public class Booking {
+public class Booking extends AbstractAudit {
     @Id
     @GeneratedValue
     @UuidGenerator
@@ -77,6 +79,9 @@ public class Booking {
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "booking", cascade = CascadeType.ALL)
     private List<Passenger> passengers = new ArrayList<>();
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "booking", cascade = CascadeType.ALL)
+    private List<Ticket> tickets = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "plan_id")

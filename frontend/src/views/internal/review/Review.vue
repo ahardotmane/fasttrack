@@ -47,7 +47,9 @@
         </table>
         <PaginationComponent :total="filteredReviews?.length" v-model="pagination" />
     </div>
-    <p v-else>{{ $t('GLOBAL.EMPTY') }}</p>
+    <div v-else class="empty-skelet-container">
+      <el-empty :description="$t('GLOBAL.EMPTY')" />
+    </div>
     <ViewReviewComment ref="viewReviewComment" />
 </div>
 

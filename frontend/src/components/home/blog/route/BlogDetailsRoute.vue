@@ -350,7 +350,7 @@ export default {
   padding: 20px;
   background: #f8f9fa;
   border-radius: 8px;
-  border-left: 4px solid #d4af37;
+  border-left: 4px solid var(--fs-lux-color);
 }
 
 .summary-text {
@@ -397,7 +397,7 @@ export default {
 }
 
 .tag {
-  background: #d4af37;
+  background: var(--fs-lux-color);
   color: white;
   padding: 6px 12px;
   border-radius: 20px;

@@ -21,6 +21,11 @@ public class SettingsController {
         return ResponseEntity.ok(settingsService.getSettings());
     }
 
+    @GetMapping("/public")
+    public ResponseEntity<Map<String, String>> getPublicSettings() {
+        return ResponseEntity.ok(settingsService.getSettingsPublic());
+    }
+
     @PostMapping
     public ResponseEntity<VersionedData<Map<String, Object>>> saveSettings(@RequestBody VersionedData<Map<String, Object>> input) {
         return ResponseEntity.ok(settingsService.saveSettings(input));

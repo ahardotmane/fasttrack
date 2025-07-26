@@ -1246,3 +1246,10 @@ th{
 .flex-start{
     align-items: flex-start;
 }
+
+.empty-skelet-container{
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

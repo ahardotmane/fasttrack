@@ -11,15 +11,34 @@ export default {
 </script>
 <style lang="css" scoped>
 .go-back {
-    background: linear-gradient(rgb(var(--v-theme-primary)) 0 0) var(--p, 0) / var(--p, 0) no-repeat;
-    transition: .6s, background-position 0s;
-    width: fit-content;
+    position: relative;
+    background-color: var(--fs-lux-color); /* Your solid base color */
+    color: #fff; 
     border-radius: 20px;
     padding: 10px;
+    width: fit-content;
+    cursor: pointer;
+    overflow: hidden;
+    transition: color 0.3s ease;
 }
 
-.go-back:hover {
-    --p: 100%;
-    color: #fff;
+.go-back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--v-theme-primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease-in-out;
+    z-index: 0;
+}
+
+.go-back:hover::before {
+    transform: scaleX(1);
+}
+
+.go-back > * {
+    position: relative;
+    z-index: 1;
 }
 </style>

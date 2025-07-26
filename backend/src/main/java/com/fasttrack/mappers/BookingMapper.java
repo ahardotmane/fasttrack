@@ -22,6 +22,8 @@ public abstract class BookingMapper {
     // Booking
     @Mapping(source = "status", target = "statusLabel",qualifiedByName = "adaptStatus")
     public abstract BookingResponse toResponse(Booking booking);
+    @Mapping(source = "status", target = "statusLabel",qualifiedByName = "adaptStatus")
+    public abstract UnitBookingResponse toUnitResponse(Booking booking);
     public abstract Booking fromRequest(BookingRequest request);
     public abstract Booking partialUpdate(BookingRequest request, @MappingTarget Booking booking);
 
