@@ -53,7 +53,9 @@
         <tbody v-else>
           <tr>
               <td colspan="6">
-                <p>{{ $t('GLOBAL.EMPTY') }}</p>
+                <div class="d-flex flex-center">
+                  <el-empty :description="$t('GLOBAL.EMPTY')" />
+                </div>
               </td>
           </tr>
         </tbody>

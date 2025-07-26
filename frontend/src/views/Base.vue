@@ -94,8 +94,7 @@ provide('scrollBottom', scrollBottomEmitter);
       </div>
       <div class="post-header d-flex gap-15">
         <Select 
-          v-model="selectedLanguage" 
-          v-if="!$vuetify.display.smAndDown"
+          v-model="selectedLanguage"
           :options="languages" 
           optionLabel="name" 
           optionValue="code"

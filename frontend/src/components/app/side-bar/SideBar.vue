@@ -98,6 +98,11 @@ export default {
     cursor: pointer;
     margin-right: 10px;
   }
+  .side-bar-img img {
+      max-width: 50%;
+      margin-left: auto!important;
+      margin-right: auto!important;
+  }
 }
 @media (width> 768px){
   .side-bar {
@@ -129,13 +134,14 @@ export default {
     display: flex;
     align-items: center;
     width: 100%;
+    margin-top: 10px;
+    margin-bottom: 15px;
   }
-  .side-bar-img svg {
-      width: 270px;
+  .side-bar-img img {
+      width: 200px;
       height: 100px;
-      min-width: 270px;
+      min-width: 200px;
       min-height: 100px;
-      margin: 14.75px;
       display: block;
   }
 }
