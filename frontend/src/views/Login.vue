@@ -1,5 +1,8 @@
 <template>
-  <div class="d-flex flex flex-row login-form-container relative max-h-[100%] overflow-hidden">
+  <div class="d-flex flex flex-row login-form-container relative max-h-[100%] overflow-hidden" :class="{'sign-up':isSignUp}">
+    <div class="return-btn-login">
+      <GoBackBtn icon="mdi-home" route-name="Home"/>
+    </div>
     <!-- Form Container with Transition -->
     <div
       class="form-wrapper transition-all duration-700 ease-in-out"
@@ -12,7 +15,7 @@
         class="d-flex md:w-[50vw] z-10 2xl:gap-15 flex-column login-form lg:text-sm 2xl:text-base"
       >
         <router-link to="/" class="text-center mt-auto">
-          <large-logo class="mx-auto lg:scale-75 2xl:scale-125 w-fit" />
+          <large-logo class="mx-auto lg:scale-75 w-fit login-logo" />
         </router-link>
 
         <h2 class="text-2xl font-bold text-center mb-6 text-gray-800 2xl:mt-2">{{ $t('AUTH.SIGN_IN') }}</h2>
@@ -80,7 +83,7 @@
         class="d-flex md:w-[50vw] max-md:ml-[-100%]  z-10 flex-column login-form signup-form lg:text-sm 2xl:text-base"
       >
         <router-link to="/" class="text-center mt-auto">
-          <large-logo class="mx-auto lg:scale-75 2xl:scale-125 w-fit" />
+          <large-logo class="mx-auto lg:scale-75 login-logo w-fit" />
         </router-link>
 
         <h2 class="text-2xl font-bold text-center mb-6 text-gray-800 2xl:mt-2">{{ $t('AUTH.SIGN_UP') }}</h2>
@@ -424,5 +427,21 @@ export default {
 /* Ensure PrimeVue Password component input matches InputText styling */
 :deep(.p-password input) {
   width: 100%;
+}
+
+.login-logo{
+  max-width: 500px!important;
+}
+
+.return-btn-login {
+    position: absolute;
+    z-index: 100;
+    top: 10px;
+    left:10px;
+}
+
+.sign-up .return-btn-login {
+    right:10px;
+    left: unset!important;
 }
 </style>
