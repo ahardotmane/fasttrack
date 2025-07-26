@@ -25,6 +25,7 @@
                             <p class="mb-3">{{ article.meta.description }}</p>
                             <div class="d-flex justify-content-between align-items-center mt-auto fw-semibold">
                                 <span><i class="mdi mdi-clock-outline"></i> {{ daysAgo(article.time) }}</span>
+                                <span class="mdi mdi-delete-circle" style="cursor: pointer" @click="deleteBlog(article.id)">{{  $t('GLOBAL.DELETE') }}</span>
                                 <span class="mdi mdi-book-edit-outline" style="cursor: pointer" @click="getDetail(article.id)"> {{  $t('BLOG.DETAIL') }}</span>
                             </div>
                         </div>
@@ -42,6 +43,7 @@
 <script>
 import { default as CustomCard } from 'primevue/card';
 import BlogService from "@/services/business/BlogService";
+import notificationService from '@/services/common/NotificationService'
 import { paginateData } from "@/utils/globalFunctions.ts";
 import {$t } from "@/plugins/i18n"
 
@@ -51,7 +53,7 @@ export default {
     data() {
         return {
             blogs: [],
-            blogService: new BlogService(this, this.$router),
+            blogService: new BlogService(this),
             pagination: {
                 currentPage: 1,
                 pageSize: 6,
@@ -78,7 +80,10 @@ export default {
     },
     methods: {
         fetchBlogs() {
-            this.blogs = this.blogService.getBlogs(); 
+            this.blogService.getBlogs({
+                onSuccess: (data) => { this.blogs = data;},
+                onError: (error) => {notificationService.error(error.message);}
+            }); 
         },
         getDetail(blogId){
             this.$router.push({ name: 'BlogDetail', params: { id: blogId } });

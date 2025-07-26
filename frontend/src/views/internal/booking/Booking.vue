@@ -184,8 +184,11 @@ export default {
 
       notificationService.confirm(msg, {
         done: () => {
-          booking.active = !booking.active;
-          this.bookingService.changeStatus(booking.id);
+          this.bookingService.toggleActive(booking.id, !booking.active,{
+              onSuccess: (data) => { this.paginatedBookings[index].active = data.active;},
+              onError: (error) => { notificationService.error(error.message) }
+            }
+          );
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
@@ -199,28 +202,30 @@ export default {
       this.$refs.dialogRef.consultBooking(booking);  
     },
     handleUpdateBooking({ data, id }) {
-        const index = this.bookings.findIndex(booking => booking.id === id);
-        if (index !== -1) {
-            this.bookings[index].lastname = data.lastname;
-            this.bookings[index].firstname = data.firstname;
-            this.bookings[index].email = data.email;
-            this.bookings[index].serviceType = data.serviceType;
-            this.bookings[index].status = data.status;
-            this.bookings[index].active = data.active;
-            this.bookingService.editBooking(id, data);
-            this.$refs.dialogRefUpdate.hide();
-        } else {
-            console.warn('Booking not found:', id);
-        }  
+      const index = this.bookings.findIndex(booking => booking.id === id);
+      this.bookings[index].lastname = data.lastname;
+      this.bookings[index].firstname = data.firstname;
+      this.bookings[index].email = data.email;
+      this.bookings[index].serviceType = data.serviceType;
+      this.bookings[index].status = data.status;
+      this.bookings[index].active = data.active;
+      this.bookingService.editAdminBooking(id, this.bookings[index], {
+        onSuccess: (response) => {
+          notificationService.success(this.$t('BOOKING.MODIFICATION_SUCCEED'));
+          this.bookings[index] = {...this.bookings[index], ...response};
+        },
+        onError: (error) => { notificationService.error(error.message); }
+      });
+      this.$refs.dialogRefUpdate.hide();
     },
     statusLabel(status) {
-        switch (status) {
-            case 'CREATED': return this.$t('BOOKING.CREATED');
-            case 'HANDLED': return this.$t('BOOKING.HANDLED');
-            case 'CANCELED': return this.$t('BOOKING.CANCELED');
-            case 'PENDING_PAYMENT': return this.$t('BOOKING.PENDING_PAYMENT');
-            default: return status;
-        }
+      switch (status) {
+        case 'CREATED': return this.$t('BOOKING.CREATED');
+        case 'HANDLED': return this.$t('BOOKING.HANDLED');
+        case 'CANCELED': return this.$t('BOOKING.CANCELED');
+        case 'PENDING_PAYMENT': return this.$t('BOOKING.PENDING_PAYMENT');
+        default: return status;
+      }
     },
     statusSeverity(status) {
         switch (status) {

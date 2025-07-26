@@ -26,7 +26,7 @@
         </thead>
         <tbody>
             <tr v-for="(review, index) in paginatedReviews" :key="index">
-            <td >{{ review.createdBy }}</td>
+            <td >{{ review.createdBy.firstName || review.createdBy.lastName }}</td>
             <td>{{ review.createdAt }}</td>
             <td>{{ review.rate ?? $t('REVIEWS.NO_RATING') }} ⭐</td>
             <td>
@@ -35,7 +35,7 @@
             </td>
             <td>
               <span class="pl-4">
-                <Tag v-if="review.isHidden" :value="$t('GLOBAL.YES')" severity="danger" class="mb-2"></Tag>
+                <Tag v-if="review.hidden" :value="$t('GLOBAL.YES')" severity="danger" class="mb-2"></Tag>
                 <Tag v-else :value="$t('GLOBAL.NO')" severity="success" class="mb-2"></Tag>
               </span>
             </td>
@@ -75,7 +75,7 @@ export default {
       },
       reviews: [],
       FILTERS,
-      reviewService: new ReviewService(),
+      reviewService: new ReviewService(this),
       viewReviewComment: null
     };
   },
@@ -90,17 +90,26 @@ export default {
   },
   methods: {
     fetReviews(){
-      this.reviews = this.reviewService.getReviews();
+      this.reviews = this.reviewService.getReviews({
+        onSuccess: (data) => { this.reviews = data; },
+        onError: (error) => { notificationService.error(error.message); }
+      });
     },
     hideReview(index) {
-      const text = this.paginatedReviews[index].isHidden
+      const text = this.paginatedReviews[index].hidden
         ? this.$t('REVIEWS.CONFIRM_UNHIDE')
         : this.$t('REVIEWS.CONFIRM_HIDE');
 
       notificationService.confirm(text, {
         done: () => {
-          this.paginatedReviews[index].isHidden = !this.paginatedReviews[index].isHidden;
-          this.reviewService.hideUnhideReview(this.paginatedReviews[index].id, this.paginatedReviews[index]);
+          this.reviewService.hideReview(this.paginatedReviews[index].id, {
+            onSuccess: (response) => {
+              this.paginatedReviews[index].hidden = response.hidden;
+              notificationService.inform(this.$t('REVIEWS.HIDDEN_SUCCES'));
+            },onError: (error) => {
+              notificationService.error(error.message);
+            }
+          });
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
