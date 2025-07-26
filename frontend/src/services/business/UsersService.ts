@@ -5,6 +5,7 @@ import type { Axios } from "axios";
 import {$t } from "@/plugins/i18n";
 import users from './demoData/users.json';
 import NotificationService from '../common/NotificationService';
+import { ca } from 'element-plus/es/locale/index.mjs';
 
 export default class UsersService extends ContextService {
   constructor(app: any) {
@@ -34,7 +35,6 @@ export default class UsersService extends ContextService {
         if (callback) {
           callback.onSuccess(response.data);
         }
-        NotificationService.success($t('USER.MODIFICATION_SUCCEED'));
       })
       .catch(error => {
         if (callback) {
@@ -45,14 +45,14 @@ export default class UsersService extends ContextService {
       });
   }
 
-  public editUser(user: any, idUser: number) {
+  public editUser(user: any, idUser: number, callback: HttpCallback) {
     this.getApp().blockScreen();
     this.axios.put(`${USERS_PATH}/${idUser}`, user)
       .then(response => {
-        NotificationService.successSwal('Success', $t('USER.MODIFICATION_SUCCEED'));
+        callback.onSuccess(response.data);
       }) 
       .catch(error => {
-        NotificationService.errorSwal('Error', error.response.data?.message);
+        callback.onError(error);
       }).finally(() => {
         this.getApp().releaseScreen();
       });

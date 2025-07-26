@@ -3,12 +3,12 @@
         <div class="flex flex-col gap-6">
             <div>
                 <label for="type" class="block font-bold mb-3">{{$t('SETTINGS.TYPE')}}<span class="text-red">*</span></label>
-                <Select id="type" size="small" v-model="settingForm.type" :options="inputsType" option-label="value" option-value="code" filter fluid display="chip"></Select>
+                <Select id="type" size="small" v-model="settingForm.type" :options="inputsType" option-label="value" option-value="code" filter fluid display="chip" @change="settingForm.value = ''"></Select>
                 <small v-if="submitted && !settingForm.type" class="text-red">{{$t('REQUIRED.TYPE')}}</small>
             </div>
             <div>
                 <label for="code" class="block font-bold mb-3">{{$t('SETTINGS.LABEL')}}<span class="text-red">*</span></label>
-                <InputText id="code" size="small" v-model.trim="settingForm.name" required autofocus :invalid="submitted && !settingForm.name" fluid />
+                <InputText id="code" size="small" v-model.trim="settingForm.name" required autofocus :invalid="submitted && !settingForm.name" fluid disabled="true"/>
                 <small v-if="submitted && !settingForm.name" class="text-red">{{$t('REQUIRED.CODE')}}</small>
                 <br /><small v-if="submitted && hasMultipleWords(settingForm.name)" class="text-red">{{ $t('REQUIRED.INVALID_CODE') }}</small>
             </div>

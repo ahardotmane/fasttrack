@@ -105,7 +105,7 @@ export default {
     SEARCH: 'Rechercher',
     NO_RECORD_FOUND: 'Aucun élément trouvé',
     CONFIRMATION: 'Confirmation',
-    DELETE_MESSAGE: 'Êtes-vous sûr de bien vouloir deletedr cet enregistrement (',
+    DELETE_MESSAGE: 'Êtes-vous sûr de bien vouloir deletedr cet enregistrement?',
     VALIDATE: 'Valider',
     ADDING_DATE: 'Date de création ',
     MODIFING_DATE: 'Date de modification',
@@ -149,6 +149,8 @@ export default {
     DAYS: 'Jours',
     SEE_MORE: 'Voir plus',
     SEE_LESS: 'Voir moins',
+    DELETE: 'Supprimer',
+    DELETED_SUCCES: 'Supprimé avec succès',
   },
   REQUIRED: {
     ROLE: 'Le rôle est obligatoire',

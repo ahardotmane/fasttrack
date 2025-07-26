@@ -151,6 +151,8 @@ export default {
     DAYS: 'Days',
     SEE_MORE: 'See more',
     SEE_LESS: 'See less',
+    DELETE: 'Delete',
+    DELETED_SUCCES: 'Deleted successfully',
   },
   REQUIRED: {
     ROLE: 'Role is required',
