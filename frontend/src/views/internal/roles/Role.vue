@@ -104,8 +104,8 @@ export default {
         acces: '',
         active: {value : '', name : $t('GLOBAL.ALL')}
       },
-      roleService:  new RoleService(),
-      access: new AccessService(),
+      roleService:  new RoleService(this),
+      access: new AccessService(this),
       roles: [],
       availableAccess: [],
     };
@@ -114,7 +114,7 @@ export default {
     filteredRoles() {
       return this.roles.filter(role => {
         const match = (val, filter) => !filter || val?.toLowerCase().includes(filter.toLowerCase());
-        const matchAcces = this.filters.acces ? role.access.some(r => r.name.toLowerCase().includes(this.filters.acces.toLowerCase())) : true;
+        const matchAcces = this.filters.acces ? role.privileges.some(r => r.name.toLowerCase().includes(this.filters.acces.toLowerCase())) : true;
         const matchStatus = this.filters.active?.value === '' ? true : role.active === this.filters.active?.value;
         return (
           match(role.code, this.filters.code) &&
@@ -129,8 +129,14 @@ export default {
   },
   methods: {
     fetRoles(){
-      this.roles = this.roleService.getRoles();
-      this.availableAccess = this.access.getAccess();
+        this.roleService.getRoles({
+        onSuccess: (response) => { this.roles = response; },
+        onError: (error) => {notificationService.error(error.message);}
+      });
+      this.access.getAccess({
+        onSuccess: (response) => { this.availableAccess = response; },
+        onError: (error) => {notificationService.error(error.message);}
+      });
     },
     desactivateActivate(index) {
       const role = this.paginatedRoles[index];
@@ -140,7 +146,16 @@ export default {
 
       notificationService.confirm(msg, {
         done: () => {
-          role.active = !role.active;
+          this.roleService.changeStatus(role.id, {
+            onSuccess: (response) => {
+              this.paginatedRoles[index].active = response.active; 
+              notificationService.success(this.$t('ROLE.MODIFICATION_SUCCEED'));
+            },
+            onError: (error) => {
+               this.paginatedRoles[index].active = role.active;
+              notificationService.error(error.message);
+            }
+          });
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
@@ -158,10 +173,15 @@ export default {
         code: roleData.code,
         name: roleData.name,
         active: roleData.active,
-        privileges: roleData.privileges.map(access => ( access.id ))
+        privilegeIds: roleData.privileges.map(access => ( access.id ))
       };
-      //this.roleService.addRole(formattedRole);
-      this.roles.push({...formattedRole, privileges: roleData.privileges});
+      this.roleService.addRole(formattedRole, {
+        onSuccess: (response) => { 
+          this.roles.push(response);
+          notificationService.success(this.$t('ROLE.ADD_SUCCEED'));
+        },
+        onError: (error) => { notificationService.error(error.message); }
+      });
       this.$refs.dialogRef.hide();
     },
     handleUpdateRole({ data, id }) {
@@ -170,10 +190,15 @@ export default {
         code: data.code,
         name: data.name,
         active: data.active,
-        privileges: data.privileges.map(access => ( access.id ))
+        privilegeIds: data.privileges.map(access => ( access.id ))
       };
-      //this.roleService.addRole(formattedRole);
-      this.roles = this.roles.map(role => role.id === id ? {...formattedRole, privileges: data.privileges} : role);
+      this.roleService.editRole(formattedRole, id, {
+        onSuccess: (response) => { 
+          this.roles = this.roles.map(role => role.id === response.id ? {...role, ...response} : role);
+          notificationService.success(this.$t('ROLE.MODIFICATION_SUCCEED'));
+        },
+        onError: (error) => { notificationService.error(error.message); }
+      });
       this.$refs.dialogRef.hide();
     }
   },

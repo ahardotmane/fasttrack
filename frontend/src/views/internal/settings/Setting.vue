@@ -61,14 +61,14 @@
         </div>
       </div>
     </div>
-    <div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-3">
+   <!-- <div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-3">
       <CancelIconBtn  icon="mdi mdi-close" @click="reset" >
         {{ $t('GLOBAL.BACK') }}
       </CancelIconBtn>
       <SaveIconBtn icon="mdi mdi-check" @click="saveData">
         {{ $t('GLOBAL.SAVE') }}
       </SaveIconBtn>
-    </div>
+    </div>-->
     <AddEditSettingDialog
       ref="dialogRef"
       :inputsType="inputsType"
@@ -93,7 +93,7 @@ export default {
   data() {
     return {
       dialogRef: null,
-      settingService: new SettingService(),
+      settingService: new SettingService(this),
       settings: {},
       formSetting: {},
       inputsType: [ 
@@ -106,8 +106,15 @@ export default {
   },
   methods: {
     fetchSettings() {
-      this.formSetting = this.settingService.getSetting();
-      this.settings = this.formSetting?.data; 
+      this.settingService.getSetting({
+        onSuccess: (response) => {
+          this.formSetting = response;
+          this.settings = this.formSetting?.data; 
+        },
+        onError: (error) => {
+          notificationService.error(error.message);
+        }
+      });
     },
     openAddSettingDialog() {
       this.$refs.dialogRef.addNew();
@@ -121,12 +128,22 @@ export default {
         notificationService.errorSwal('Error', $t('SETTINGS.ERROR_LABEL'));
         return;
       }
+
       this.settings[newSetting.name.toLowerCase()] = {
         value: newSetting.value,
         inputType: newSetting.type
       };
       this.formSetting.data = this.settings;
-      //this.settingService.changeSetting(this.formSetting);
+      this.settingService.changeSetting(this.formSetting, {
+        onSuccess: (response) => {
+          this.formSetting = response;
+          this.settings = this.formSetting?.data; 
+          notificationService.success($t('SETTINGS.SUCCES'));
+        },
+        onError: (error) => {
+          notificationService.error(error.message);
+        }
+      });
       this.$refs.dialogRef.hide();
     },
     handleUpdateSetting({ data, id }) {
@@ -135,7 +152,16 @@ export default {
         inputType: data.type
       };
       this.formSetting.data = this.settings;
-      //this.settingService.changeSetting(this.formSetting);
+      this.settingService.changeSetting(this.formSetting, {
+        onSuccess: (response) => {
+          this.formSetting = response;
+          this.settings = this.formSetting?.data; 
+          notificationService.success($t('SETTINGS.SUCCES'));
+        },
+        onError: (error) => {
+          notificationService.error(error.message);
+        }
+      });
       this.$refs.dialogRef.hide();
     },
     capitalizeFirstLetter(str) {
@@ -143,7 +169,16 @@ export default {
       return str.charAt(0).toUpperCase() + str.slice(1);
     },
     saveData() {
-      this.settingService.changeSetting(this.formSetting);
+      this.settingService.changeSetting(this.formSetting, {
+        onSuccess: (response) => {
+          this.formSetting = response;
+          this.settings = this.formSetting?.data; 
+          notificationService.success($t('SETTINGS.SUCCES'));
+        },
+        onError: (error) => {
+          notificationService.error(error.message);
+        }
+      });
     },
     reset() {
       notificationService.inform(this.$t('GLOBAL.CANCEL'));

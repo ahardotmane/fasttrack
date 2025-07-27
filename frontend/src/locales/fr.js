@@ -37,6 +37,8 @@ export default {
     CONFIRM_ACTIVATE_USER: 'Voulez-vous vraiment activer ce compte ?',
     MODIFICATION_SUCCEED: 'Utilisateur modifié avec succès',
     ADDED_SUCCES: 'Utilisateur ajouté avec succès',
+    ERROR_FETCHING_USERS: 'Échec du chargement des utilisateurs. Veuillez réessayer ultérieurement.',
+    ERROR_MODIFYING_USER: 'Une erreur s\'est produite lors de la modification de l\'utilisateur',
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -62,6 +64,9 @@ export default {
     CONFIRM_ACTIVATE_ROLE: 'Êtes-vous sûr de vouloir activer cet rôle?',
     MODIFICATION_SUCCEED: 'Rôle modifié avec succès',
     ADDED_SUCCES: 'Rôle ajouté avec succès',
+    ERROR_FETCHING_ROLES: 'Échec du chargement des rôles. Veuillez réessayer ultérieurement.',
+    ERROR_MODIFYING_ROLE: 'Une erreur s\'est produite lors de la modification du rôle',
+    ROLE_EXIST: 'Ce rôle existe déjà',
   },
   REVIEWS: {
     TITLE: 'Avis',
@@ -100,7 +105,7 @@ export default {
     SEARCH: 'Rechercher',
     NO_RECORD_FOUND: 'Aucun élément trouvé',
     CONFIRMATION: 'Confirmation',
-    DELETE_MESSAGE: 'Êtes-vous sûr de bien vouloir deletedr cet enregistrement (',
+    DELETE_MESSAGE: 'Êtes-vous sûr de bien vouloir deletedr cet enregistrement?',
     VALIDATE: 'Valider',
     ADDING_DATE: 'Date de création ',
     MODIFING_DATE: 'Date de modification',
@@ -144,6 +149,8 @@ export default {
     DAYS: 'Jours',
     SEE_MORE: 'Voir plus',
     SEE_LESS: 'Voir moins',
+    DELETE: 'Supprimer',
+    DELETED_SUCCES: 'Supprimé avec succès',
   },
   REQUIRED: {
     ROLE: 'Le rôle est obligatoire',

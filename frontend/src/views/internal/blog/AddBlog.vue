@@ -133,8 +133,13 @@ export default {
       const isValid = this.form.title && this.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
       && this.form.tags?.length > 0;
       if (!isValid) return;
-      this.blogService.saveBlog(this.form);
-      this.reset();
+      this.blogService.saveBlog(this.form, {
+        onSuccess: (data) => {
+          notificationService.success(this.$t('BLOG.CREATED_SUCCESS'));
+          this.reset();
+        },
+        onError: (error) => { notificationService.error(error.message); }
+      });
     },
     reset() {
       this.form = {
@@ -147,7 +152,7 @@ export default {
         metaDescription: ''
       };
       this.submitted = false;
-      this.$router.push({ name: 'Blogs' });
+      this.$router.push({ name: 'Blog' });
     },
   }
 }

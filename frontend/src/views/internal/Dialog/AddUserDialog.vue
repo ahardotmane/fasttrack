@@ -2,28 +2,20 @@
     <Dialog v-model:visible="showDialog" :style="{ width: '450px' }" :header="idEdit?$t('USER.MODIFICATION'):$t('USER.ADD')" :modal="true" @after-hide="afterHide">
         <div class="flex flex-col gap-6">
             <div>
-                <label for="firstname" class="block font-bold mb-3">{{$t('USER.FIRSTNAME')}}<span class="text-red">*</span></label>
-                <InputText id="firstname" v-model.trim="userForm.firstname" required autofocus :invalid="submitted && !userForm.firstname" fluid />
-                <small v-if="submitted && !userForm.firstname" class="text-red">{{$t('REQUIRED.FIRSTNAME')}}</small>
+                <label for="firstName" class="block font-bold mb-3">{{$t('USER.FIRSTNAME')}}<span class="text-red">*</span></label>
+                <InputText id="firstName" v-model.trim="userForm.firstName" required autofocus :invalid="submitted && !userForm.firstName" fluid />
+                <small v-if="submitted && !userForm.firstName" class="text-red">{{$t('REQUIRED.FIRSTNAME')}}</small>
             </div>
             <div>
-                <label for="lastname" class="block font-bold mb-3">{{$t('USER.LASTNAME')}}<span class="text-red">*</span></label>
-                <InputText id="lastname" v-model.trim="userForm.lastname" required autofocus :invalid="submitted && !userForm.lastname" fluid />
-                <small v-if="submitted && !userForm.lastname" class="text-red">{{$t('REQUIRED.LASTNAME')}}</small>
+                <label for="lastName" class="block font-bold mb-3">{{$t('USER.LASTNAME')}}<span class="text-red">*</span></label>
+                <InputText id="lastName" v-model.trim="userForm.lastName" required autofocus :invalid="submitted && !userForm.lastName" fluid />
+                <small v-if="submitted && !userForm.lastName" class="text-red">{{$t('REQUIRED.LASTNAME')}}</small>
             </div>
             <div>
                 <label for="email" class="block font-bold mb-3">{{$t('USER.EMAIL')}}<span class="text-red">*</span></label>
                 <InputText id="email"  type="email" v-model.trim="userForm.email" required autofocus :invalid="submitted && !userForm.email" fluid />
                 <small v-if="submitted && !userForm.email" class="text-red">{{$t('REQUIRED.EMAIL')}}</small>
                 <br /><small v-if="submitted && !isValidEmail(userForm.email)" class="text-red">{{$t('REQUIRED.EMAIL_FORMAT')}}</small>
-            </div>
-            <div>
-                <label for="phone" class="block font-bold mb-3">{{$t('USER.PHONE')}}<span class="text-red">*</span></label>
-                <!--
-                <PhoneInput id="phone"  type="telephone" v-model.trim="userForm.phone" required autofocus :invalid="submitted && !userForm.phone" fluid />
-                -->
-                <InputMask id="phone" v-model.trim="userForm.phone" required mask="(999) 999-9999" placeholder="(999) 999-9999" :invalid="submitted && !userForm.phone" fluid />
-                <small v-if="submitted && !userForm.phone" class="text-red">{{$t('REQUIRED.PHONE')}}</small>
             </div>
             <div>
                 <label for="roles" class="block font-bold mb-3">{{$t('USER.ROLE')}}<span class="text-red">*</span></label>
@@ -62,10 +54,9 @@ export default {
             submitted: false,
             idEdit:null,
             userForm: {
-                firstname: '',
-                lastname: '',
+                firstName: '',
+                lastName: '',
                 email: '',
-                phone: '',
                 password: '',
                 roles: [],
                 active: false
@@ -81,10 +72,9 @@ export default {
             this.submitted = true;
 
             const isValid =
-                this.userForm.firstname &&
-                this.userForm.lastname &&
+                this.userForm.firstName &&
+                this.userForm.lastName &&
                 this.userForm.email &&
-                this.userForm.phone &&
                 this.userForm.password &&
                 this.userForm.roles?.length;
             const isEmailValid = this.isValidEmail(this.userForm.email);

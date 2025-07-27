@@ -11,14 +11,18 @@ export default class SettingService extends ContextService {
     super(app)
   }
 
-  public getSetting(){
-    try {
-      const data = settings;
-      return data;
-    } catch (error) {
-      console.error('Error loading roles:', error);
-      return [];
-    }
+  public getSetting(callback?: HttpCallback){
+    this.getApp().blockScreen();
+    this.axios.get(SETTINGS_PATH)
+      .then(response => {
+        callback?.onSuccess(response.data);
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+      });
   };
 
   // New method to fetch public settings from API
@@ -42,16 +46,10 @@ export default class SettingService extends ContextService {
       this.getApp().blockScreen();
       this.axios.post(SETTINGS_PATH, setting)
         .then(response => {
-          NotificationService.successSwal('Success', $t('SETTINGS.SUCCES'));
-          if (callback) {
-            callback.onSuccess(response.data);
-          }
+          callback.onSuccess(response.data);
         })
         .catch(error => {
-          NotificationService.errorSwal('Error', error.response.data?.message);
-          if (callback) {
-            callback.onError(error);
-          }
+          callback.onError(error);
         }).finally(() => {
           this.getApp().releaseScreen();
         });

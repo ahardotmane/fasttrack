@@ -50,7 +50,7 @@ const router = baseUrl => {
           },
           {
             path: '/blogs/management',
-            name:'Blogs',
+            name:'Blog',
             component: Blog,
             meta: {
               title: $t('BLOG.TITLE'),
@@ -58,7 +58,7 @@ const router = baseUrl => {
             },
           },
           {
-            path: '/blogs/:id',
+            path: '/blogs/management/:id',
             name:'BlogDetail',
             component: BlogDetail,
             meta: {
@@ -67,7 +67,7 @@ const router = baseUrl => {
             },
           },
           {
-            path: '/blog',
+            path: '/blog/management',
             name:'AddBlog',
             component: AddBlog,
             meta: {
