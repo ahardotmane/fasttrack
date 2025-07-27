@@ -9,5 +9,5 @@ import java.util.Set;
 @Data
 public class AssignRolesRequest implements Serializable {
     @NotEmpty(message = "{roles.empty}")
-    private Set<Long> roles;
+    private Set<Integer> roles;
 }

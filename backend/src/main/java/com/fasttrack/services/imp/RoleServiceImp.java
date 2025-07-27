@@ -34,7 +34,7 @@ public class RoleServiceImp implements RoleService {
     }
 
     @Override
-    public RoleResponse updateRole(Long id, RoleRequest request) {
+    public RoleResponse updateRole(Integer id, RoleRequest request) {
         Role role = getOne(id);
         role = roleMapper.partialUpdate(request,role);
         assignPrivileges(request,role);
@@ -47,14 +47,14 @@ public class RoleServiceImp implements RoleService {
     }
 
     @Override
-    public void deleteRole(Long id) {
+    public void deleteRole(Integer id) {
         Role role = getOne(id);
         role.setActive(false);
         roleRepository.save(role);
     }
 
     @Override
-    public RoleResponse toggleRoleStatus(Long id) {
+    public RoleResponse toggleRoleStatus(Integer id) {
         Role role = getOne(id);
         role.setActive(!role.getActive());
         return roleMapper.toResponse(roleRepository.save(role));
@@ -75,7 +75,7 @@ public class RoleServiceImp implements RoleService {
         }
     }
 
-    private Role getOne(final Long id){
+    private Role getOne(final Integer id){
         return roleRepository.findById(id).orElseThrow(()->new EntityNotFoundException(
                 String.format(localeService.getMessage("role.not.found"),id)
         ));

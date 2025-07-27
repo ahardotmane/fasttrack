@@ -4,12 +4,11 @@ import com.fasttrack.entities.auth.Privilege;
 import com.fasttrack.entities.auth.Role;
 import com.fasttrack.entities.auth.User;
 import com.fasttrack.exceptions.EntityNotFoundException;
+import com.fasttrack.exceptions.ValidationException;
 import com.fasttrack.mappers.UserMapper;
 import com.fasttrack.models.JWTAuthenticationSuccess;
 import com.fasttrack.models.PageDetails;
-import com.fasttrack.models.request.AssignRolesRequest;
-import com.fasttrack.models.request.SignUpRequest;
-import com.fasttrack.models.request.UserRequest;
+import com.fasttrack.models.request.*;
 import com.fasttrack.models.response.UserResponse;
 import com.fasttrack.repositories.RoleRepository;
 import com.fasttrack.repositories.UserRepository;
@@ -26,6 +25,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import static java.util.Collections.emptyList;
@@ -49,12 +49,13 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
-    public UserResponse getUser(Long id) {
+    public UserResponse getUser(Integer id) {
         return userMapper.toResponse(getOne(id));
     }
 
     @Override
     public UserResponse createUser(UserRequest userRequest) {
+        checkEmail(userRequest.getEmail(),null);
         User user = userMapper.fromRequest(userRequest);
         if(CollectionsUtil.isNotEmpty(userRequest.getRolesIds()))
         {
@@ -68,6 +69,7 @@ public class UserServiceImp implements UserService {
 
     @Override
     public JWTAuthenticationSuccess signUp(SignUpRequest request, HttpServletRequest httpServletRequest) {
+        checkEmail(request.getEmail(),null);
         User user = userMapper.fromRequest(request);
         user.setPassword(passwordEncoder.encode(request.getRawPassword()));
         user.setRoles(
@@ -78,21 +80,46 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
-    public UserResponse updateUser(Long id, UserRequest request) {
+    public UserResponse updateUser(Integer id, UpdateUserRequest request) {
+        checkEmail(request.getEmail(),id);
         User user = getOne(id);
         user = userMapper.partialUpdate(request,user);
         return userMapper.toResponse(userRepository.save(user));
     }
 
     @Override
-    public UserResponse assignRoles(Long userId, AssignRolesRequest request) {
+    public UserResponse updateUserPassword(Integer userId, UpdatePasswordRequest request) {
+        User user = getOne(userId);
+        user.setPassword(passwordEncoder.encode(request.getRawPassword()));
+        return userMapper.toResponse(userRepository.save(user));
+    }
+
+    @Override
+    public void updateUserPassword(UpdatePasswordConfirmationRequest request) {
+        User user = loggedUserService.getCurrentUser();
+        if(!passwordEncoder.matches(request.getOldPassword(),user.getPassword()))
+            throw new ValidationException("old.password.not.match");
+        user.setPassword(passwordEncoder.encode(request.getRawPassword()));
+        userRepository.save(user);
+    }
+
+    @Override
+    public void updateProfile(UpdateProfileRequest request) {
+        User user = loggedUserService.getCurrentUser();
+        checkEmail(request.getEmail(),user.getId());
+        user = userMapper.partialUpdate(request,user);
+        userRepository.save(user);
+    }
+
+    @Override
+    public UserResponse assignRoles(Integer userId, AssignRolesRequest request) {
         User user = getOne(userId);
         linkRoles(user,request.getRoles());
         return userMapper.toResponse(userRepository.save(user));
     }
 
     @Override
-    public UserResponse toggleUserStatus(Long userId) {
+    public UserResponse toggleUserStatus(Integer userId) {
         User user = getOne(userId);
         user.setActive(!user.getActive());
         return userMapper.toResponse(userRepository.save(user));
@@ -111,7 +138,7 @@ public class UserServiceImp implements UserService {
     }
 
     /*********************** HELP METHODS *****************/
-    private void linkRoles(User user, Set<Long> ids){
+    private void linkRoles(User user, Set<Integer> ids){
         List<Role> roles = roleRepository.findAllById(ids);
         if(!CollectionsUtil.hasSameSize(roles,ids)){
             List<Integer> excluded = roles.stream()
@@ -125,7 +152,7 @@ public class UserServiceImp implements UserService {
         user.setRoles(CollectionsUtil.toSet(roles));
     }
 
-    private User getOne(Long id){
+    private User getOne(Integer id){
         return userRepository.findById(id).orElseThrow(()-> new EntityNotFoundException(String.format(localeService.getMessage("user.not.found"), id)));
     }
 
@@ -136,5 +163,17 @@ public class UserServiceImp implements UserService {
                 .flatMap(e->e.getPrivileges().stream())
                 .map(Privilege::getCode)
                 .toList();
+    }
+
+    private void checkEmail(String email,Integer id){
+        ValidationException toThrow = new ValidationException("email.already_exists");
+        if(id==null){
+            if(userRepository.countByEmail(email)>0)
+                throw toThrow;
+            return;
+        }
+        Integer foundId = userRepository.findIdByEmail(email);
+        if(!Objects.equals(foundId, id))
+            throw toThrow;
     }
 }

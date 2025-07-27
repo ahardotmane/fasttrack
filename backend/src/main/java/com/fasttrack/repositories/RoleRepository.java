@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 @Repository
-public interface RoleRepository extends JpaRepository<Role,Long> {
+public interface RoleRepository extends JpaRepository<Role,Integer> {
     @Query(" SELECT r FROM Role r WHERE r.code IN (:codes) ")
     Set<Role> findRolesByCodes(@Param("codes") List<String> codes);
 

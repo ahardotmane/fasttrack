@@ -2,6 +2,8 @@ package com.fasttrack.mappers;
 
 import com.fasttrack.entities.auth.User;
 import com.fasttrack.models.request.SignUpRequest;
+import com.fasttrack.models.request.UpdateProfileRequest;
+import com.fasttrack.models.request.UpdateUserRequest;
 import com.fasttrack.models.request.UserRequest;
 import com.fasttrack.models.response.UserResponse;
 import org.mapstruct.*;
@@ -12,4 +14,6 @@ public interface UserMapper {
     User fromRequest(UserRequest request);
     User fromRequest(SignUpRequest request);
     User partialUpdate(UserRequest request,@MappingTarget User user);
+    User partialUpdate(UpdateUserRequest request,@MappingTarget User user);
+    User partialUpdate(UpdateProfileRequest request, @MappingTarget User user);
 }
