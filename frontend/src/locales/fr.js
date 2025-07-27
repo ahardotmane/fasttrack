@@ -409,7 +409,7 @@ export default {
     HOME: "Acceuil",
     LOCATION: "emplacements",
     CONTACT_US: "Contactez nous",
-    BLOG:"Blog"
+    BLOG:"Article"
   },
   ARTICLES: {
     LATEST: "Quelques derniers articles",
@@ -417,12 +417,14 @@ export default {
     SHOW_MORE: "Afficher plus d'articles"
 
   },
-  airport: {
+  AIRPORT: {
     title: "Service d'accueil et d'assistance leader mondial",
     subtitle: "Nous offrons nos services dans tous les lieux suivants",
     searchPlaceholder: "Rechercher un pays ou un aéroport",
     popularAirports: "AÉROPORTS POPULAIRES",
-    noResults: "Aucun aéroport trouvé correspondant à \"{searchValue}\"",
+    noResults: "Aucun aéroport trouvé correspondant à ",
+    POPULAR_PLACES: "Lieux populaires",
+    MOROCCO: "Maroc",
     
     // Moroccan airports
     cities: {
@@ -444,23 +446,23 @@ export default {
       tetouan: "Tétouan"
     },
     
-    airportNames: {
-      cmn: "Aéroport international Mohammed V",
-      rak: "Aéroport Marrakech Ménara",
-      aga: "Aéroport Agadir-Al Massira",
-      fez: "Aéroport Fès-Saïs",
-      tng: "Aéroport Tanger Ibn Battouta",
-      rba: "Aéroport Rabat-Salé",
-      oud: "Aéroport d'Oujda Angads",
-      ndr: "Aéroport international de Nador",
-      ozz: "Aéroport d'Ouarzazate",
-      esu: "Aéroport Essaouira Mogador",
-      ahu: "Aéroport d'Al Hoceima",
-      erh: "Aéroport d'Errachidia",
-      eun: "Aéroport Hassan Ier",
-      vil: "Aéroport de Dakhla",
-      zag: "Aéroport de Zagora",
-      ttu: "Aéroport Tétouan Sania Ramel"
+    AIRPORTNAMES: {
+      CMN: "Aéroport international Mohammed V",
+      RAK: "Aéroport Marrakech Ménara",
+      AGA: "Aéroport Agadir-Al Massira",
+      FEZ: "Aéroport Fès-Saïs",
+      TNG: "Aéroport Tanger Ibn Battouta",
+      RBA: "Aéroport Rabat-Salé",
+      OUD: "Aéroport d'Oujda Angads",
+      NDR: "Aéroport international de Nador",
+      OZZ: "Aéroport d'Ouarzazate",
+      ESU: "Aéroport Essaouira Mogador",
+      AHU: "Aéroport d'Al Hoceima",
+      ERH: "Aéroport d'Errachidia",
+      EUN: "Aéroport Hassan Ier",
+      VIL: "Aéroport de Dakhla",
+      ZAG: "Aéroport de Zagora",
+      TTU: "Aéroport Tétouan Sania Ramel"
     }
   },
   LANGUAGES: {
@@ -471,6 +473,13 @@ export default {
   },
   ERRORS:{
     FETCH_REVIEWS:"Échec du chargement des avis. Veuillez réessayer ultérieurement.",
-    BLOG_FETCH_FAILED: "Échec du chargement des articles. Veuillez réessayer plus tard."
+    BLOG_FETCH_FAILED: "Échec du chargement des articles. Veuillez réessayer plus tard.",
+    BLOG_FETCH_FAILED_DETAILS: "Échec de chargement de cet article. Veuillez réessayer plus tard.",
+    TRY_AGAIN: "Veuillez réessayer.",
+  },
+  BLOG_ARTICLES: {
+    TITLE: "Articles de blog",
+    DESCRIPTION: "Découvrez nos derniers articles de blog sur les services VIP, les tendances de voyage et plus encore.",
+    LOADING: "Chargement des articles...",
   }
 };

@@ -13,5 +13,5 @@ public class UserRequest {
     private String lastName;
     private String email;
     private String rawPassword;
-    private Set<Long> rolesIds;
+    private Set<Integer> rolesIds;
 }

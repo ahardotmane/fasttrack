@@ -6,7 +6,7 @@ import type HttpCallback from '@/utils/HttpCallback'
 import blogs from './demoData/blogs.json';
 import {$t } from "@/plugins/i18n";
 import { BLOGS_PATH } from '@/settings/backend-routes';
-import { ca } from 'element-plus/es/locale/index.mjs';
+import axiosStorageInstance from '@/plugins/axios-storage';
 
 export default class BlogService extends ContextService {
   constructor(app: any) {
@@ -18,23 +18,47 @@ export default class BlogService extends ContextService {
     this.getApp().blockScreen();
     this.axios.get(BLOGS_PATH)
       .then(response => {
-        callback?.onSuccess(response.data);  
+        callback?.onSuccess(response.data);
       })
       .catch(error => {
         callback?.onError(error);
       })
       .finally(() => {
         this.getApp().releaseScreen();
-        
+
+      });
+  }
+
+  public getBlogByIdR2(id: number, callback: HttpCallback) {
+    this.getApp().blockScreen();
+    callback?.beforeSend();
+    axiosStorageInstance.get(`/blogs/${id}.json`)
+      .then(response => {
+        callback?.onSuccess(response.data);
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
       });
   }
 
   public getBlogById(id: number, callback: HttpCallback) {
     this.getApp().blockScreen();
-    this.axios.get(`${BLOGS_PATH}/${id}`)
-      .then(response => { callback?.onSuccess(response.data); })
-      .catch(error => { callback?.onError(error); })
-      .finally(() => { this.getApp().releaseScreen(); });
+    callback?.beforeSend();
+    axiosStorageInstance.get(`${BLOGS_PATH}/${id}`)
+      .then(response => {
+        callback?.onSuccess(response.data);
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
   }
 
   public saveAdminBlog(blog: any, callback: HttpCallback, link?: string) {

@@ -26,7 +26,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> getUser(@PathVariable Long id) {
+    public ResponseEntity<UserResponse> getUser(@PathVariable Integer id) {
         return ResponseEntity.ok(userService.getUser(id));
     }
 
@@ -43,17 +43,17 @@ public class UserController {
     }
 
     @PutMapping("/{userId}")
-    public ResponseEntity<UserResponse> updateUser(@PathVariable Long userId, @RequestBody UserRequest request) {
+    public ResponseEntity<UserResponse> updateUser(@PathVariable Integer userId, @RequestBody UpdateUserRequest request) {
         return ResponseEntity.ok(userService.updateUser(userId, request));
     }
 
     @PutMapping("/{userId}/roles")
-    public ResponseEntity<UserResponse> assignRoles(@PathVariable Long userId, @RequestBody AssignRolesRequest request) {
+    public ResponseEntity<UserResponse> assignRoles(@PathVariable Integer userId, @RequestBody AssignRolesRequest request) {
         return ResponseEntity.ok(userService.assignRoles(userId, request));
     }
 
     @PatchMapping("/{userId}/toggle-status")
-    public ResponseEntity<UserResponse> toggleUserStatus(@PathVariable Long userId) {
+    public ResponseEntity<UserResponse> toggleUserStatus(@PathVariable Integer userId) {
         return ResponseEntity.ok(userService.toggleUserStatus(userId));
     }
 
@@ -62,5 +62,24 @@ public class UserController {
             @RequestParam(defaultValue = "0") Integer page,
             @RequestParam(defaultValue = "10") Integer size) {
         return ResponseEntity.ok(userService.getUsers(page, size));
+    }
+
+    @PatchMapping("/{userId}/password")
+    public ResponseEntity<UserResponse> updateUserPassword(
+            @PathVariable Integer userId,
+            @RequestBody UpdatePasswordRequest request) {
+        return ResponseEntity.ok(userService.updateUserPassword(userId, request));
+    }
+
+    @PostMapping("/password/update")
+    public ResponseEntity<Void> updateUserPassword(@RequestBody UpdatePasswordConfirmationRequest request) {
+        userService.updateUserPassword(request);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/profile")
+    public ResponseEntity<Void> updateProfile(@RequestBody UpdateProfileRequest request) {
+        userService.updateProfile(request);
+        return ResponseEntity.noContent().build();
     }
 }

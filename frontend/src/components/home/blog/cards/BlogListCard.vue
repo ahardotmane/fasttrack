@@ -1,8 +1,11 @@
 <template>
-  <div class="relative h-[22rem] w-[26rem] max-md:max-w-[18rem] max-md:h-[18rem] rounded-2xl p-3 flex flex-col cursor-pointer">
+  <div 
+    class="relative h-[22rem] w-[26rem] max-md:max-w-[18rem] max-md:h-[18rem] rounded-2xl p-3 flex flex-col cursor-pointer hover:shadow-lg transition-shadow duration-300"
+    @click="navigateToBlog"
+  >
     <div class="relative w-full h-[80%] max-md:max-w-[18rem] overflow-hidden rounded-3xl">
       <img 
-        :src="blog.photoUrl || '/dubai.jpeg'" 
+        :src="this.generateR2Link(blog.photoUrl)" 
         :alt="blog.title"
         class="absolute h-full w-full object-cover hover:scale-110 transition-all duration-500 max-md:max-w-[18rem]"
         @error="handleImageError"
@@ -37,6 +40,7 @@
 
 <script setup>
 import { defineProps } from 'vue'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   blog: {
@@ -44,6 +48,12 @@ const props = defineProps({
     required: true
   }
 })
+
+const router = useRouter()
+
+const navigateToBlog = () => {
+  router.push(`/articles/${props.blog.id}`)
+}
 
 const handleImageError = (event) => {
   // Fallback to default image if the blog image fails to load

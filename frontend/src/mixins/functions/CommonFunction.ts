@@ -1,6 +1,17 @@
 import NotificationService from '@/services/common/NotificationService'
+import {R2_URL} from '@/config/env'
 export default {
   methods: {
+    generateR2Link(path) {
+      let url = R2_URL;
+      if (R2_URL.endsWith('/')) {
+        url = R2_URL.slice(0, -1);
+      }
+      if (!path.startsWith('/')) {
+        path = '/' + path;
+      }
+      return url + path;
+    },
     removeLastEmpty(list){
       if(!list||!(list?.length>0)) return;
       const last = list[list?.length-1];

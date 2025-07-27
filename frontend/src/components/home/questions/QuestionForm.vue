@@ -1,16 +1,28 @@
 <template>
-  <div class="flex flex-col w-[80%] 2xl:w-[60%] mx-auto h-fit gap-y-10">
-    <h1 class="mx-auto mt-10">{{ $t('CONTACT.TITLE') }}</h1>
-    <h2 class="mx-auto -mt-6 font-normal text-lg">{{ $t('CONTACT.SUBTITLE') }}</h2>
-    
-    <!-- Contact Information Container -->
-    <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+  <div class="flex flex-col lg:flex-row w-[80%] lg:w-full 2xl:w-[90%] lg:px-[2rem] mx-auto h-fit gap-y-10 lg:gap-x-6">
+    <!-- Main Content Area -->
+    <div class="lg:w-[70%] lg:mr-[32%] flex flex-col gap-y-10">
+      <h1 class="mx-auto mt-10">{{ $t('CONTACT.TITLE') }}</h1>
+      <h2 class="mx-auto -mt-6 font-normal text-lg">{{ $t('CONTACT.SUBTITLE') }}</h2>
+
+      <!-- Contact Information Container - Fixed Sidebar on Desktop -->
+    <div class="lg:fixed lg:right-4 lg:top-4 lg:w-[30%] lg:h-[calc(74vh-2rem)] lg:my-[6rem] lg:overflow-y-auto bg-gray-50 rounded-lg p-6 border border-gray-200">
       <h3 class="text-lg font-semibold mb-4 text-gray-800">{{ $t('CONTACT.GENERAL_INFO.TITLE') }}</h3>
       <p class="text-gray-600 mb-6 text-sm">
         {{ $t('CONTACT.GENERAL_INFO.DESCRIPTION') }}
       </p>
       
-      <div class="flex flex-col sm:flex-row gap-4 mb-4">
+      <!-- Display dynamic address if available -->
+      <div v-if="contactSettings.address" class="relative mb-3 p-2 bg-blue-50 rounded-lg border border-blue-200 flex">
+        <div class="flex items-center gap-2 mb-1 mx-auto">
+          <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+          </svg>
+          <span class="font-medium text-blue-800 ">{{ contactSettings.address }}</span>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-4 mb-4">
         <!-- Phone Button -->
         <button 
           @click="makePhoneCall"
@@ -21,7 +33,9 @@
               <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
             </svg>
           </div>
-          <span class="font-medium text-gray-800">{{ $t('CONTACT.PHONE_NUMBER') }}</span>
+          <span class="font-medium text-gray-800">
+            {{ contactSettings.phone || $t('CONTACT.PHONE_NUMBER') }}
+          </span>
         </button>
         
         <!-- Email Button -->
@@ -35,7 +49,9 @@
               <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
             </svg>
           </div>
-          <span class="font-medium text-gray-800">reservations@usvipservices.com</span>
+          <span class="font-medium text-gray-800">
+            {{ contactSettings.email || $t('CONTACT.EMAIL') }}
+          </span>
         </button>
       </div>
       
@@ -50,48 +66,52 @@
         <span class="font-medium text-gray-800">{{ $t('CONTACT.WHATSAPP') }}</span>
       </button>
     </div>
+      
+      <h1 class="mx-auto">{{ $t('CONTACT.FORM.TITLE') }}</h1>
+      <div class="flex flex-row gap-6 w-full">
+        <FloatLabel variant="on" class="w-full">
+          <InputText id="first_name" v-model="formData.firstName" class="w-full" />
+          <label for="first_name">{{ $t('CONTACT.FORM.FIRST_NAME') }}</label>
+        </FloatLabel>
+        <FloatLabel variant="on" class="w-full">
+          <InputText id="last_name" v-model="formData.lastName" class="w-full" />
+          <label for="last_name">{{ $t('CONTACT.FORM.LAST_NAME') }}</label>
+        </FloatLabel>
+      </div>
+      <FloatLabel variant="on" class="w-full">
+        <InputText id="email" v-model="formData.email" class="w-full" />
+        <label for="email">{{ $t('CONTACT.FORM.EMAIL') }}</label>
+      </FloatLabel>
+      <FloatLabel variant="on" class="w-full">
+        <Textarea
+          id="question"
+          v-model="formData.question"
+          rows="5"
+          cols="30"
+          style="resize: none"
+          class="w-full"
+        />
+        <label for="question">{{ $t('CONTACT.FORM.QUESTION') }}</label>
+      </FloatLabel>
+      <h1 class="text-black text-3xl font-bold">{{ $t('CONTACT.FAQ.TITLE') }}</h1>
+      <div class="w-full mx-auto bg-white">
+        <FAQItem
+          v-for="(faq, index) in translatedFAQs"
+          :key="index"
+          :title="faq.title"
+          :description="faq.description"
+          :initially-expanded="faq.expanded || false"
+        />
+      </div>
+    </div>
+
     
-    <h1 class="mx-auto">{{ $t('CONTACT.FORM.TITLE') }}</h1>
-    <div class="flex flex-row gap-6 w-full">
-      <FloatLabel variant="on" class="w-full">
-        <InputText id="first_name" v-model="formData.firstName" class="w-full" />
-        <label for="first_name">{{ $t('CONTACT.FORM.FIRST_NAME') }}</label>
-      </FloatLabel>
-      <FloatLabel variant="on" class="w-full">
-        <InputText id="last_name" v-model="formData.lastName" class="w-full" />
-        <label for="last_name">{{ $t('CONTACT.FORM.LAST_NAME') }}</label>
-      </FloatLabel>
-    </div>
-    <FloatLabel variant="on" class="w-full">
-      <InputText id="email" v-model="formData.email" class="w-full" />
-      <label for="email">{{ $t('CONTACT.FORM.EMAIL') }}</label>
-    </FloatLabel>
-    <FloatLabel variant="on" class="w-full">
-      <Textarea
-        id="question"
-        v-model="formData.question"
-        rows="5"
-        cols="30"
-        style="resize: none"
-        class="w-full"
-      />
-      <label for="question">{{ $t('CONTACT.FORM.QUESTION') }}</label>
-    </FloatLabel>
-    <h1 class="text-black text-3xl font-bold">{{ $t('CONTACT.FAQ.TITLE') }}</h1>
-    <div class="w-full mx-auto bg-white">
-      <FAQItem
-        v-for="(faq, index) in translatedFAQs"
-        :key="index"
-        :title="faq.title"
-        :description="faq.description"
-        :initially-expanded="faq.expanded || false"
-      />
-    </div>
   </div>
 </template>
     
 <script>
 import FAQItem from '../services-details/common/FAQItem.vue'
+import SettingService from '@/services/business/SettingService'
 
 export default {
   components: {
@@ -104,6 +124,11 @@ export default {
         lastName: '',
         email: '',
         question: ''
+      },
+      contactSettings: {
+        address: '',
+        phone: '',
+        email: ''
       },
       faqKeys: [
         {
@@ -131,17 +156,42 @@ export default {
       }))
     }
   },
+  mounted() {
+    this.loadContactSettings();
+  },
   methods: {
+    loadContactSettings() {
+      const settingService = new SettingService(this);
+      settingService.getPublicSettings({
+        onSuccess: (data) => {
+          this.contactSettings = {
+            address: data.address || '',
+            phone: data.phone || '',
+            email: data.email || ''
+          };
+        },
+        onError: (error) => {
+          console.error('Failed to load contact settings:', error);
+          // Keep default empty values if API fails
+        }
+      });
+    },
     makePhoneCall() {
-      window.open('tel:+18555759847', '_self')
+      const phoneNumber = this.contactSettings.phone || '+18555759847';
+      // Remove any non-numeric characters except + for the tel: link
+      const cleanPhone = phoneNumber.replace(/[^\d+]/g, '');
+      window.open(`tel:${cleanPhone}`, '_self');
     },
     sendEmail() {
-      window.open('mailto:reservations@usvipservices.com', '_self')
+      const email = this.contactSettings.email || 'reservations@usvipservices.com';
+      window.open(`mailto:${email}`, '_self');
     },
     openWhatsApp() {
-      const message = encodeURIComponent(this.$t('CONTACT.WHATSAPP_MESSAGE'))
-      const phoneNumber = '18555759847'
-      window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank')
+      const message = encodeURIComponent(this.$t('CONTACT.WHATSAPP_MESSAGE'));
+      const phoneNumber = this.contactSettings.phone || '18555759847';
+      // Clean phone number for WhatsApp (remove special characters)
+      const cleanPhone = phoneNumber.replace(/[^\d]/g, '');
+      window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
     }
   }
 }

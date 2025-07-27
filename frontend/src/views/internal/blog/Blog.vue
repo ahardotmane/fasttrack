@@ -32,8 +32,8 @@
                     </template>
                 </CustomCard>
             </div>
-            <div class="col-12 text-center" v-else>
-                <p>{{ $t('GLOBAL.NO_RECORD_FOUND') }}</p>
+            <div class="col-12 empty-skelet-containerty" v-else>
+                  <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
             </div>
         </div>
         <PaginationComponent :total="filterdBlogs.length" v-model="pagination" />

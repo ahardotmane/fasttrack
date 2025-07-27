@@ -29,7 +29,7 @@
           <router-link to="/locations" class="nb-link">
             <v-icon>mdi-map-marker-radius-outline</v-icon> {{$t('NAVIGATION.LOCATION')}}
           </router-link>
-          <router-link to="/blogs" class="nb-link">
+          <router-link to="/articles" class="nb-link">
             <v-icon>mdi-post</v-icon> {{ $t('NAVIGATION.BLOG') }}
           </router-link>
           <!-- <router-link v-if="!isWPPApp" to="/login" class="nb-link">
@@ -270,7 +270,7 @@ export default {
 }
 
 .nb-link:hover {
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .nav-btn {
@@ -280,7 +280,7 @@ export default {
 }
 
 a.router-link-active.nb-link {
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .logo {
@@ -296,8 +296,8 @@ a.router-link-active.nb-link {
 }
 
 .language-chooser :deep(.p-select:focus) {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 1px #d4af37;
+  border-color: var(--fs-lux-color);
+  box-shadow: 0 0 0 1px var(--fs-lux-color);
 }
 
 .language-chooser :deep(.p-select-dropdown) {
@@ -371,11 +371,11 @@ a.router-link-active.nb-link {
 
 .mobile-link:hover {
   background-color: #f5f5f5;
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .mobile-link.router-link-active {
-  color: #d4af37;
+  color: var(--fs-lux-color);
   background-color: #f5f5f5;
 }
 
@@ -407,8 +407,8 @@ a.router-link-active.nb-link {
 }
 
 .mobile-language-chooser :deep(.p-select:focus) {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 1px #d4af37;
+  border-color: var(--fs-lux-color);
+  box-shadow: 0 0 0 1px var(--fs-lux-color);
 }
 
 /* Hide desktop nav on mobile */
