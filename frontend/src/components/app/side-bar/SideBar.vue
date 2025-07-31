@@ -70,7 +70,7 @@ export default {
     position: fixed;
     background-color: var(--fs-secondary-bg);
     color: var(--fs-secondary-color-1);
-    z-index: 10002;
+    z-index: 900;
     height: 100vh !important;
     left: 0;
     top: 0;
@@ -111,7 +111,7 @@ export default {
     height: 100%;
     background-color: var(--fs-secondary-bg);
     color: var(--fs-secondary-color-1);
-    z-index: 10002;
+    z-index: 900;
     box-shadow: 0 0 3px #0000005c;
     overflow: hidden;
     transition: width .6s ease;

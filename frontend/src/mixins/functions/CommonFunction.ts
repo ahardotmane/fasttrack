@@ -315,6 +315,27 @@ export default {
       for(let key of keys){
         target[key]=source[key];
       }
+    },
+    checkImage(r2Url, callback) {
+      const xhr = new XMLHttpRequest();
+      xhr.open('HEAD', r2Url, true);
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          const contentType = xhr.getResponseHeader('Content-Type');
+          if (xhr.status >= 200 && xhr.status < 400 && contentType && contentType.startsWith('image/')) {
+            callback(true);
+          } else {
+            callback(false);
+          }
+        }
+      };
+
+      xhr.onerror = function () {
+        callback(false);
+      };
+
+      xhr.send();
     }
   }
 }

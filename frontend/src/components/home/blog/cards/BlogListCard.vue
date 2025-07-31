@@ -5,7 +5,7 @@
   >
     <div class="relative w-full h-[80%] max-md:max-w-[18rem] overflow-hidden rounded-3xl">
       <img 
-        :src="this.generateR2Link(blog.photoUrl)" 
+        :src="generateR2Link(blog.photoUrl)" 
         :alt="blog.title"
         class="absolute h-full w-full object-cover hover:scale-110 transition-all duration-500 max-md:max-w-[18rem]"
         @error="handleImageError"

@@ -82,4 +82,9 @@ public class UserController {
         userService.updateProfile(request);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/profile")
+    public ResponseEntity<UserProfileResponse> getMyProfile() {
+        return ResponseEntity.ok(userService.getMyProfile());
+    }
 }

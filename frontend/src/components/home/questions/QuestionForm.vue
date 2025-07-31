@@ -6,7 +6,7 @@
       <h2 class="mx-auto -mt-6 font-normal text-lg">{{ $t('CONTACT.SUBTITLE') }}</h2>
 
       <!-- Contact Information Container - Fixed Sidebar on Desktop -->
-    <div class="lg:fixed lg:right-4 lg:top-4 lg:w-[30%] lg:h-[calc(74vh-2rem)] lg:my-[6rem] lg:overflow-y-auto bg-gray-50 rounded-lg p-6 border border-gray-200">
+    <div class="lg:fixed lg:right-4 lg:top-4 lg:w-[30%] lg:my-[6rem] lg:overflow-y-auto bg-gray-50 rounded-lg p-6 border border-gray-200">
       <h3 class="text-lg font-semibold mb-4 text-gray-800">{{ $t('CONTACT.GENERAL_INFO.TITLE') }}</h3>
       <p class="text-gray-600 mb-6 text-sm">
         {{ $t('CONTACT.GENERAL_INFO.DESCRIPTION') }}

@@ -14,7 +14,7 @@
           </v-icon>
 
           <!-- Logo -->
-          <router-link to="/home" class="nav-logo d-flex flex-center">
+          <router-link to="/" class="nav-logo d-flex flex-center">
             <img src="/logo.png" class="logo" />
           </router-link>
         </div>
@@ -173,7 +173,7 @@
 
         <!-- Mobile Login Button -->
         <router-link
-          to="/support?demo=1"
+          to="/login"
           :class="{ hidden: hideLogin }"
           @click="showMobile = false"
         >

@@ -9,6 +9,7 @@ import com.fasttrack.mappers.UserMapper;
 import com.fasttrack.models.JWTAuthenticationSuccess;
 import com.fasttrack.models.PageDetails;
 import com.fasttrack.models.request.*;
+import com.fasttrack.models.response.UserProfileResponse;
 import com.fasttrack.models.response.UserResponse;
 import com.fasttrack.repositories.RoleRepository;
 import com.fasttrack.repositories.UserRepository;
@@ -137,6 +138,11 @@ public class UserServiceImp implements UserService {
         );
     }
 
+    @Override
+    public UserProfileResponse getMyProfile() {
+        return userMapper.toResponseProfile(loggedUserService.getCurrentUser());
+    }
+
     /*********************** HELP METHODS *****************/
     private void linkRoles(User user, Set<Integer> ids){
         List<Role> roles = roleRepository.findAllById(ids);
@@ -173,7 +179,7 @@ public class UserServiceImp implements UserService {
             return;
         }
         Integer foundId = userRepository.findIdByEmail(email);
-        if(!Objects.equals(foundId, id))
+        if(foundId!=null&&!Objects.equals(foundId, id))
             throw toThrow;
     }
 }

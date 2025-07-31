@@ -27,6 +27,7 @@ import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
 import AddBlog from '@/views/internal/blog/AddBlog.vue';
 import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 import BasePublic from '@/views/BasePublic.vue';
+import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -54,7 +55,7 @@ const router = baseUrl => {
             component: Blog,
             meta: {
               title: $t('BLOG.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -63,7 +64,7 @@ const router = baseUrl => {
             component: BlogDetail,
             meta: {
               title: $t('BLOG.DETAIL'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -72,7 +73,7 @@ const router = baseUrl => {
             component: AddBlog,
             meta: {
               title: $t('BLOG.ADD'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -81,7 +82,7 @@ const router = baseUrl => {
             component: Review,
             meta: {
               title: $t('REVIEWS.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -90,7 +91,7 @@ const router = baseUrl => {
             component: User,
             meta: {
               title: $t ('USER.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -99,7 +100,7 @@ const router = baseUrl => {
             component: Role,
             meta: {
               title: $t ('ROLE.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -108,7 +109,7 @@ const router = baseUrl => {
             component: Booking,
             meta: {
               title: $t ('BOOKING.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -117,7 +118,16 @@ const router = baseUrl => {
             component: Setting,
             meta: {
               title: $t ('SETTINGS.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/profile/update',
+            name: 'UpdateProfile',
+            component: UpdateProfile,
+            meta: {
+              title: $t ('PROFILE.TITLE'),
+              roles: (roles)=>true
             },
           }
         ]

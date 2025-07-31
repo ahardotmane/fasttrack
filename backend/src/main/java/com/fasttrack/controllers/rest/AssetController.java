@@ -1,6 +1,7 @@
 package com.fasttrack.controllers.rest;
 
 import com.fasttrack.models.WrappedUnit;
+import com.fasttrack.models.response.AssetResponse;
 import com.fasttrack.services.AssetService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -24,16 +25,16 @@ public class AssetController {
     private final AssetService assetService;
 
     @PostMapping("/upload")
-    public ResponseEntity<WrappedUnit<String>> uploadAsset(@RequestParam("file") MultipartFile file) {
-        return ResponseEntity.ok(WrappedUnit.of(assetService.uploadAsset(file)));
+    public ResponseEntity<AssetResponse> uploadAsset(@RequestParam("file") MultipartFile file) {
+        return ResponseEntity.ok(assetService.uploadAsset(file));
     }
 
     @GetMapping
-    public ResponseEntity<List<String>> getAllAssets() {
+    public ResponseEntity<List<AssetResponse>> getAllAssets() {
         return ResponseEntity.ok(assetService.getAllAssets());
     }
 
-    @DeleteMapping("")
+    @DeleteMapping
     public ResponseEntity<Void> deleteAsset(@RequestParam("key") String key) {
         String decodedKey = decodeKey(key);
         assetService.deleteAsset(decodedKey);

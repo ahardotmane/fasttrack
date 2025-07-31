@@ -126,17 +126,17 @@ export default {
   methods: {
     fetUsers(){
       this.usersService.getUsers({
-        beforeSend: () => { console.log("Fetching users..."); },
+        beforeSend: () => {  },
         onSuccess: (data) => { this.users = data; },
         onError: (error) => { notificationService.error(error.message); },
-        onComplete: () => { console.log("Finished fetching users."); }
+        onComplete: () => {  }
     });
     this.roleService.getRoles(
       {
-        beforeSend: () => { console.log("Fetching roles..."); },
+        beforeSend: () => {  },
         onSuccess: (data) => { this.availableRoles = data; },
         onError: (error) => { notificationService.error(error.message); },
-        onComplete: () => { console.log("Finished fetching roles."); }
+        onComplete: () => {  }
       }
     );
     },

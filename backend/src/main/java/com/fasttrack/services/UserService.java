@@ -3,6 +3,7 @@ package com.fasttrack.services;
 import com.fasttrack.models.JWTAuthenticationSuccess;
 import com.fasttrack.models.PageDetails;
 import com.fasttrack.models.request.*;
+import com.fasttrack.models.response.UserProfileResponse;
 import com.fasttrack.models.response.UserResponse;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -20,4 +21,5 @@ public interface UserService {
     UserResponse assignRoles(Integer userId, AssignRolesRequest request);
     UserResponse toggleUserStatus(Integer userId);
     PageDetails getUsers(Integer page, Integer size);
+    UserProfileResponse getMyProfile();
 }

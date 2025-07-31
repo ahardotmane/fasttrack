@@ -103,7 +103,6 @@ export default {
         updateOne(data){
             this.afterHide();
             this.userForm = {...data};
-            console.log('Updating user with data:', this.userForm);
             this.idEdit = data.id;
             this.showDialog = true;
         }

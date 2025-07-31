@@ -224,7 +224,7 @@ export default {
 <style scoped>
 .airport-vip-container {
   @apply relative max-md:w-[90%] md:w-full md:max-w-[1300px] mx-auto min-h-[600px] text-white rounded-[40px] mt-2.5;
-  background-image: url('/flight-attendant.webp');
+  background-image: url('/flight-attendent.webp');
   background-size: cover;
   background-position: center;
 }

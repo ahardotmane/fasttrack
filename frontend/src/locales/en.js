@@ -49,7 +49,11 @@ export default {
     CHANGE_PASSWORD: 'Change my password',
     NO_IDENTICAL_PASSWORD: 'Passwords do not match',
     ENTER_NEW_PASSWORD: 'New password',
-    CONFIRM_NEW_PASSWORD: 'Confirm new password'
+    CONFIRM_NEW_PASSWORD: 'Confirm new password',
+    TITLE:'Update Profile',
+    TITLE_PASSWORD_UPDATE: 'Update Password',
+    PROFILE_UPDATED: 'Profile updated with success.',
+    PASSWORD_CHANGED: 'Password is changed with sucess.'
   },
   ROLE: {
     TITLE: 'Roles',
@@ -100,12 +104,13 @@ export default {
   GLOBAL: {
     SEND: 'Send',
     SAVE: 'Save',
+    UPDATE: 'Update',
     EXIT_PAGE: 'Leave the page',
     CANCEL: 'Cancel',
     SEARCH: 'Search',
     NO_RECORD_FOUND: 'No record found',
     CONFIRMATION: 'Confirmation',
-    DELETE_MESSAGE: 'Are you sure you want to delete this record (',
+    DELETE_MESSAGE: 'Are you sure you want to delete this record?',
     VALIDATE: 'Validate',
     ADDING_DATE: 'Creation date',
     MODIFING_DATE: 'Modification date',
@@ -153,6 +158,8 @@ export default {
     SEE_LESS: 'See less',
     DELETE: 'Delete',
     DELETED_SUCCES: 'Deleted successfully',
+    DELETED_ERROR: 'Object is not deleted.',
+    FORM_INVALID: 'Form is not valid, check inputs.'
   },
   REQUIRED: {
     ROLE: 'Role is required',
@@ -386,6 +393,8 @@ export default {
     ALREADY_HAVE_ACCOUNT: 'Already have an account?',
     USERNAME_PLACEHOLDER: 'Username',
     PASSWORD_PLACEHOLDER: 'Password',
+    OLD_PASSWORD_PLACEHOLDER: 'Old Password',
+    CONFIRMATION_PASSWORD_PLACEHOLDER: 'Password Confirmation',
     FIRST_NAME_PLACEHOLDER: 'First name',
     LAST_NAME_PLACEHOLDER: 'Last name',
     EMAIL_PLACEHOLDER: 'Email',
@@ -404,7 +413,9 @@ export default {
       EMAIL_REQUIRED: 'Email is required',
       EMAIL_INVALID: 'Invalid email format',
       CONFIRM_PASSWORD_REQUIRED: 'Password confirmation is required',
-      PASSWORDS_NOT_MATCH: 'Passwords do not match'
+      PASSWORDS_NOT_MATCH: 'Passwords do not match',
+      OLD_PASSWORD_REQUIRED: 'Old password is required',
+      PASSWORD_WEAK: 'Password must be at least 8 characters long and include a number'
     }
   },
   NAVIGATION: {
@@ -482,5 +493,11 @@ export default {
     TITLE: "Blog Articles",
     DESCRIPTION: "Explore our latest articles and insights from trusted partners.",
     LOADING: "Loading articles...",
+  },
+  ASSETS:{
+    TITLE:'Attachments',
+    UPLOAD: "Upload",
+    UPLOADED: "File uploaded with success",
+    UPLOADED_ERROR: "File could not uploaded",
   }
-};
+}

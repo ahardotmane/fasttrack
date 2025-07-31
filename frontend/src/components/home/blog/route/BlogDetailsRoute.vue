@@ -46,7 +46,7 @@
             </div>
           </div>
         </div>
-        <img :src="this.generateR2Link(blog.photoUrl)" :alt="blog.title" class="hero-image" />
+        <img :src="generateR2Link(blog.photoUrl)" :alt="blog.title" class="hero-image" />
       </div>
 
       <!-- Content Section -->
@@ -121,13 +121,10 @@ export default {
         beforeSend: () => {
           this.loading = true
           this.error = null
-          console.log('Fetching blog with ID:', id)
         },
         onSuccess: (data) => {
-          console.log('Blog data received:', data)
           if (data) {
             this.blog = data
-            console.log('Generated R2 URL:', this.generateR2Link(data.photoUrl))
           } else {
             this.error = 'Blog post not found'
           }

@@ -137,7 +137,6 @@ export default {
     },
     saveData(){
       this.submitted = true;
-      console.log(this.form);
       const isValid = this.form.title && this.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
       && this.form.tags?.length > 0;
       if (!isValid) return;
