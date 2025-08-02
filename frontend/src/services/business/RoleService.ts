@@ -11,6 +11,7 @@ export default class RoleService extends ContextService {
 
   public getRoles(callback: HttpCallback) {
     this.getApp().blockScreen();
+    callback.beforeSend();
     this.axios.get(`${ROLES_PATH}`)
     .then(response => {
       callback?.onSuccess(response.data);  
@@ -18,6 +19,7 @@ export default class RoleService extends ContextService {
       callback?.onError(error);
     }).finally(() => {
       this.getApp().releaseScreen();
+      callback.onComplete();
     });
   };
 

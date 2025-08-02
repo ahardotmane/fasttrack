@@ -1,0 +1,68 @@
+{
+  "statuses": {
+    "PENDING_PAYMENT": {
+      "label": "Pending Payment",
+      "value": 10
+    },
+    "CREATED": {
+      "label": "Created",
+      "value": 6
+    },
+    "CANCELED": {
+      "label": "Canceled",
+      "value": 8
+    },
+    "HANDLED": {
+      "label": "Handled",
+      "value": 12
+    }
+  },
+  "year": {
+    "MARCH": 10,
+    "NOVEMBER": 24,
+    "JULY": 15,
+    "APRIL": 18,
+    "OCTOBER": 14,
+    "FEBRUARY": 19,
+    "AUGUST": 20,
+    "JUNE": 23,
+    "SEPTEMBER": 30,
+    "DECEMBER": 50,
+    "MAY": 11,
+    "JANUARY": 44
+  },
+  "users": {
+    "Active": 20,
+    "Inactive": 4
+  },
+  "tickets": {
+    "IN_PROGRESS": {
+      "label": "In progress",
+      "value": 12
+    },
+    "WAITING_FOR_CUSTOMER": {
+      "label": "Waiting for customer response",
+      "value": 13
+    },
+    "CLOSED": {
+      "label": "Closed",
+      "value": 34
+    },
+    "RESOLVED": {
+      "label": "Resolved",
+      "value": 12
+    },
+    "CANCELED": {
+      "label": "Canceled",
+      "value": 10
+    },
+    "OPEN": {
+      "label": "Open",
+      "value": 30
+    },
+    "ESCALATED": {
+      "label": "Escalated",
+      "value": 40
+    }
+  }
+}

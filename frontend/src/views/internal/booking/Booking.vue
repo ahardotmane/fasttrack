@@ -1,5 +1,8 @@
 <template>
-    <div class="card bookings">
+      <div v-if="loading" class="card bookings">
+        <SkeletonTable v-if="loading" :nbColumn="5"></SkeletonTable>
+      </div>
+      <div v-else class="card bookings">
         <div class="table">
             <div class="row">
               <div class="col-md-6">
@@ -38,61 +41,60 @@
               </div>
             </div>
         </div>
-
-          <div class="table-wrapper">
-            <table class="table table-hover table-striped table-bordered">
-                <thead>
-                    <tr>
-                        <th>{{ $t('USER.FULLNAME') }}</th>
-                        <th>{{ $t('USER.PHONE') }}</th>
-                        <th>{{ $t('BOOKING.AIRPORT') }}</th>
-                        <th>{{ $t('BOOKING.PRIMARY_PASSENGER')}}</th>
-                        <th>{{ $t('BOOKING.PRICE')}}</th>
-                        <th>{{ $t('BOOKING.CREATOR')}}</th>
-                        <th>{{ $t('BOOKING.SERVICE_TYPE') }}</th>
-                        <th>{{ $t('GLOBAL.STATUS') }}</th>
-                        <th>{{ $t('GLOBAL.ACTION') }}</th>
-                    </tr>
-                </thead>
-                <tbody v-if="filteredBookings.length">
-                    <tr v-for="(booking, index) in paginatedBookings" :key="index">
-                        <td>{{ booking.lastname + ' ' + booking.firstname }}</td>
-                        <td>{{ booking.phone }}</td>
-                        <td>{{ booking.airport }}</td>
-                        <td>{{ booking.primaryPassenger.lastname + ' ' +  booking.primaryPassenger.firstname}}</td>
-                        <td>{{ booking.plan.price }}</td>
-                        <td>{{ booking.creator.lastname + ' ' +  booking.creator.firstname}}</td>
-                        <td>
-                           <PrimaryIconBtn :icon="booking.serviceType === 'DEPARTURE' ? 'mdi-airplane-takeoff' : ( booking.serviceType === 'ARRIVAL' ? 'mdi-airplane-landing' : 'mdi-transit-connection-horizontal') ">
-                              {{ $t('BOOKING.' + booking.serviceType ) }}
-                           </PrimaryIconBtn> 
-                        </td>
-                        <td>
-                            <Tag :value="statusLabel(booking.status)" :class="statusClass(booking.status)"></Tag>
-                        </td>
-                        <td>
-                            <div class="icons-wrapper">
-                                <ActiveBtn
-                                    :class="booking.active ? 'mdi-check-circle' : 'mdi-close'"
-                                    :isActive="booking.active"
-                                    @update:activate="desactivateActivate(index)"
-                                />
-                                <EditBookingBtn :size="30" @click="openEditBookingDialog(booking)" />
-                                <ConsultBookingDetailBtn :size="30" @click="openConsultBookingDialog(booking)"></ConsultBookingDetailBtn>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-                <tbody v-else>
-                    <tr>
-                        <td colspan="11">
-                          <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <PaginationComponent :total="filteredBookings.length" v-model="pagination" />
-          </div>
+        <div class="table-wrapper">
+          <table class="table table-hover table-striped table-bordered">
+              <thead>
+                  <tr>
+                      <th>{{ $t('USER.FULLNAME') }}</th>
+                      <th>{{ $t('USER.PHONE') }}</th>
+                      <th>{{ $t('BOOKING.AIRPORT') }}</th>
+                      <th>{{ $t('BOOKING.PRIMARY_PASSENGER')}}</th>
+                      <th>{{ $t('BOOKING.PRICE')}}</th>
+                      <th>{{ $t('BOOKING.CREATOR')}}</th>
+                      <th>{{ $t('BOOKING.SERVICE_TYPE') }}</th>
+                      <th>{{ $t('GLOBAL.STATUS') }}</th>
+                      <th>{{ $t('GLOBAL.ACTION') }}</th>
+                  </tr>
+              </thead>
+              <tbody v-if="filteredBookings.length">
+                  <tr v-for="(booking, index) in paginatedBookings" :key="index">
+                      <td>{{ booking.lastname + ' ' + booking.firstname }}</td>
+                      <td>{{ booking.phone }}</td>
+                      <td>{{ booking.airport }}</td>
+                      <td>{{ booking.primaryPassenger.lastname + ' ' +  booking.primaryPassenger.firstname}}</td>
+                      <td>{{ booking.plan.price }}</td>
+                      <td>{{ booking.creator.lastname + ' ' +  booking.creator.firstname}}</td>
+                      <td>
+                          <PrimaryIconBtn :icon="booking.serviceType === 'DEPARTURE' ? 'mdi-airplane-takeoff' : ( booking.serviceType === 'ARRIVAL' ? 'mdi-airplane-landing' : 'mdi-transit-connection-horizontal') ">
+                            {{ $t('BOOKING.' + booking.serviceType ) }}
+                          </PrimaryIconBtn> 
+                      </td>
+                      <td>
+                          <Tag :value="statusLabel(booking.status)" :class="statusClass(booking.status)"></Tag>
+                      </td>
+                      <td>
+                          <div class="icons-wrapper">
+                              <ActiveBtn
+                                  :class="booking.active ? 'mdi-check-circle' : 'mdi-close'"
+                                  :isActive="booking.active"
+                                  @update:activate="desactivateActivate(index)"
+                              />
+                              <EditBookingBtn :size="30" @click="openEditBookingDialog(booking)" />
+                              <ConsultBookingDetailBtn :size="30" @click="openConsultBookingDialog(booking)"></ConsultBookingDetailBtn>
+                          </div>
+                      </td>
+                  </tr>
+              </tbody>
+              <tbody v-else>
+                  <tr>
+                      <td colspan="11">
+                        <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+          <PaginationComponent :total="filteredBookings.length" v-model="pagination" />
+        </div>
         <EditBookingDialog
             ref="dialogRefUpdate"
             :type="serviceType"
@@ -112,15 +114,17 @@ import EditBookingDialog from "../Dialog/EditBookingDialog.vue";
 import BookingService from "@/services/business/BookingService";
 import {$t } from "@/plugins/i18n"
 import ViewBookingDetails from "../Dialog/ViewBookingDetails.vue";
+import SkeletonTable from "../CommonSkeleton/SkeletonTable.vue";
 
 export default {
   name: 'BookingTable',
-  components: { EditBookingDialog, ViewBookingDetails },
+  components: { EditBookingDialog, ViewBookingDetails, SkeletonTable},
   emits: ['update:activate', 'update:modify'],
   data() {
     return {
       dialogRef: null,
       dialogRefUpdate: null,
+      loading: false,
       bookingStatus: [ 
        // {name : $t('GLOBAL.ALL'), value : ''},
         {name : $t('BOOKING.CREATED'), value : 'CREATED'},
@@ -149,7 +153,7 @@ export default {
         active: { value : '', name : $t('GLOBAL.ALL')},
         serviceType: null,//{ value : '', name : $t('GLOBAL.ALL')}
       },
-      bookingService: new BookingService,
+      bookingService: new BookingService(this),
       bookings: [],
     };
   },
@@ -174,7 +178,12 @@ export default {
   },
   methods: {
     fetBookings(){
-        this.bookings = this.bookingService.getBookings();
+      this.bookingService.getBookings({
+          beforeSend: () => { this.loading = true},
+          onSuccess: (response) => { this.bookings = response },
+          onError: (error) => {},
+          onComplete: () => {this.loading = false}
+      });
     },
     desactivateActivate(index) {
       const booking = this.paginatedBookings[index];

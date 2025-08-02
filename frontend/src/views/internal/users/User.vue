@@ -1,5 +1,8 @@
 <template>
-  <div class="card users">
+  <div v-if="loading" class="card users">
+    <SkeletonTable :nbColumn="5"></SkeletonTable>
+  </div>
+  <div v-else class="card users">
     <div class="actions">
       <AddUserIcon :text=" $t('USER.ADD')" @click="openAddUserDialog" />
     </div>
@@ -71,13 +74,14 @@
 import { paginateData } from "@/utils/globalFunctions.ts";
 import notificationService from '@/services/common/NotificationService'
 import AddUserDialog from "../Dialog/AddUserDialog.vue";
-import {$t } from "@/plugins/i18n"
+import SkeletonTable from "../CommonSkeleton/SkeletonTable.vue";
+import {$t } from "@/plugins/i18n";
 import UsersService from "@/services/business/UsersService";
 import RoleService from "@/services/business/RoleService";
 
 export default {
   name: 'UserTable',
-  components: {AddUserDialog},
+  components: {AddUserDialog, SkeletonTable},
   emits: ['update:activate', 'add', 'update'],
   data() {
     return {
@@ -103,6 +107,7 @@ export default {
       usersService: new UsersService(this),
       roleService: new RoleService(this),
       users: [],
+      loading: false,
     };
   },
   computed: {
@@ -126,17 +131,21 @@ export default {
   methods: {
     fetUsers(){
       this.usersService.getUsers({
-        beforeSend: () => { console.log("Fetching users..."); },
-        onSuccess: (data) => { this.users = data; },
-        onError: (error) => { notificationService.error(error.message); },
-        onComplete: () => { console.log("Finished fetching users."); }
+        beforeSend: () => { this.loading = true },
+        onSuccess: (data) => { 
+          this.users = data; 
+        },
+        onError: (error) => { },
+        onComplete: () => { this.loading = false; }
     });
     this.roleService.getRoles(
       {
-        beforeSend: () => { console.log("Fetching roles..."); },
-        onSuccess: (data) => { this.availableRoles = data; },
-        onError: (error) => { notificationService.error(error.message); },
-        onComplete: () => { console.log("Finished fetching roles."); }
+        beforeSend: () => { this.loading = true; },
+        onSuccess: (data) => { 
+          this.availableRoles = data;
+        },
+        onError: (error) => {},
+        onComplete: () => { this.loading = false;  }
       }
     );
     },

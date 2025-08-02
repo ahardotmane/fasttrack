@@ -34,8 +34,12 @@
         </div>
 
         <template #footer>
-            <Button :label="$t('GLOBAL.CANCEL')" severity="danger" icon="mdi mdi-close" text @click="showDialog=false;" />
-            <Button :label="$t('GLOBAL.SAVE')" icon="mdi mdi-check" @click="save" />
+            <CancelIconBtn icon="mdi mdi-close" @click="showDialog=false;">
+                {{ $t('GLOBAL.CANCEL') }}
+            </CancelIconBtn>
+            <SaveIconBtn icon="mdi mdi-check" @click="save">
+                {{ $t('GLOBAL.SAVE') }}
+            </SaveIconBtn>
         </template>
     </Dialog>
 </template>

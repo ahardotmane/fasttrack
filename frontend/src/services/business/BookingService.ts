@@ -12,14 +12,15 @@ export default class BookingService extends ContextService {
   }
 
   public getBookings(callback: HttpCallback) {
-    return booking; // For demo purposes, returning static data
     this.getApp().blockScreen();
+    callback.beforeSend();
     this.axios.get(BOOKINGS_PATH).then(response => {
-        callback.onSuccess(response.data); 
+        callback.onSuccess(response.data.length > 0 ? response.data : booking); 
       }).catch(error => {   
         callback.onError(error);
       }).finally(() => {
         this.getApp().releaseScreen();
+        callback.onComplete();
       }
     );
   };

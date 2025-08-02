@@ -1,6 +1,8 @@
 <template>
-  
-  <div class="card roles">
+  <div v-if="loading" class="card roles">
+    <SkeletonTable :nbColumn="5"></SkeletonTable>
+  </div>
+  <div v-else class="card roles">
     <div class="actions">
       <AddUserIcon :text=" $t('ROLE.ADD')"  @click="openAddRoleDialog" />
     </div>
@@ -78,17 +80,19 @@ import { paginateData } from "@/utils/globalFunctions.ts";
 import notificationService from '@/services/common/NotificationService'
 import AddRoleDialog from "../Dialog/AddRoleDialog.vue";
 import RoleService from "@/services/business/RoleService";
+import SkeletonTable from "../CommonSkeleton/SkeletonTable.vue";
 import {$t } from "@/plugins/i18n"
 import AccessService from "@/services/business/AccessService";
 
 
 export default {
   name: 'RoleTable',
-  components: {AddRoleDialog},
+  components: {AddRoleDialog, SkeletonTable},
   emits: ['update:activate', 'add', 'update'],
   data() {
     return {
       dialogRef: null,
+      loading: false,
       active: [
         { value : '', name : $t('GLOBAL.ALL')},
         { value : true, name : $t('GLOBAL.ACTIVE')},
@@ -130,8 +134,10 @@ export default {
   methods: {
     fetRoles(){
         this.roleService.getRoles({
+        beforeSend: () => { this.loading = true; },
         onSuccess: (response) => { this.roles = response; },
-        onError: (error) => {notificationService.error(error.message);}
+        onError: (error) => {},
+        onComplete: () => { this.loading = false;}
       });
       this.access.getAccess({
         onSuccess: (response) => { this.availableAccess = response; },

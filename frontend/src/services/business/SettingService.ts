@@ -13,6 +13,7 @@ export default class SettingService extends ContextService {
 
   public getSetting(callback?: HttpCallback){
     this.getApp().blockScreen();
+    callback?.beforeSend();
     this.axios.get(SETTINGS_PATH)
       .then(response => {
         callback?.onSuccess(response.data);
@@ -22,6 +23,7 @@ export default class SettingService extends ContextService {
       })
       .finally(() => {
         this.getApp().releaseScreen();
+        callback?.onComplete();
       });
   };
 

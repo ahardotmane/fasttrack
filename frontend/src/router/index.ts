@@ -22,11 +22,13 @@ import BlogDetails from '@/views/public/BlogDetails.vue';
 import {$t } from "@/plugins/i18n"
 import Booking from '@/views/internal/booking/Booking.vue';
 import Setting from '@/views/internal/settings/Setting.vue';
+import TicketsAdmin from '@/views/internal/supportAdmin/TicketsAdmin.vue';
 import Blog from '@/views/internal/blog/Blog.vue';
 import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
 import AddBlog from '@/views/internal/blog/AddBlog.vue';
 import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 import BasePublic from '@/views/BasePublic.vue';
+import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -39,6 +41,15 @@ const router = baseUrl => {
         component: Base,
         meta: { requiresAuth: false },
         children: [
+          {
+            path: '/home',
+            name:'Dashboard',
+            component: Dashboard,
+            meta: {
+              title: $t('DASHBOARD.TITLE'),
+              roles: (roles)=>true
+            },
+          },
           {
             path: '/marketing',
             name:'marketing-send',
@@ -117,6 +128,15 @@ const router = baseUrl => {
             component: Setting,
             meta: {
               title: $t ('SETTINGS.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/tickets/admin',
+            name: 'TicketsAdmin',
+            component: TicketsAdmin,
+            meta: {
+              title: $t ('TICKETS.TITLE'),  
               roles: (roles)=>!roles.legal
             },
           }

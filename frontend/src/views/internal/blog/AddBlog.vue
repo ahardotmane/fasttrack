@@ -98,7 +98,9 @@ import Editor from 'primevue/editor';
 import Button from 'primevue/button';
 import Textarea from 'primevue/textarea';
 import {$t } from "@/plugins/i18n";
+import {appendDataToForm} from '@/utils/globalFunctions';
 import BlogService from '@/services/business/BlogService';
+import notificationService from '@/services/common/NotificationService'
 
 export default {
   components: { FileUpload, Editor, Button, CustomCard },
@@ -130,12 +132,15 @@ export default {
     },
     saveData(){
       this.submitted = true;
-      const isValid = this.form.title && this.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
+      console.log(this.form.photoUpload.name);
+      const isValid = this.form.title && this.form.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
       && this.form.tags?.length > 0;
       if (!isValid) return;
-      this.blogService.saveBlog(this.form, {
+      const dataForm = new FormData();
+
+      this.blogService.saveAdminBlog(appendDataToForm(dataForm, this.form), {
         onSuccess: (data) => {
-          notificationService.success(this.$t('BLOG.CREATED_SUCCESS'));
+          notificationService.success(this.$t('BLOG.CREATED_SUCCES'));
           this.reset();
         },
         onError: (error) => { notificationService.error(error.message); }

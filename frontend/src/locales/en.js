@@ -153,6 +153,7 @@ export default {
     SEE_LESS: 'See less',
     DELETE: 'Delete',
     DELETED_SUCCES: 'Deleted successfully',
+    MODIFY: 'Modify',
   },
   REQUIRED: {
     ROLE: 'Role is required',
@@ -219,7 +220,7 @@ export default {
     PENDING_PAYMENT: 'Pending Payment',
     MODIFICATION_SUCCEED: 'Booking modified successfully',
     DELETED_SUCCES: 'Booking deleted successfully',
-    ADDED_SUCCES: 'Booking added successfully'
+    ADDED_SUCCES: 'Booking added successfully',
   },
   SETTINGS: {
     TITLE: 'Settings',
@@ -239,7 +240,7 @@ export default {
     ERROR_LABEL: 'Label already exists',
   },
   BLOG: {
-    TITLE: "BLOGS",
+    TITLE: "Blogs",
     ADD: 'Add New Blog',
     MODIFICATION: 'Edit Blog',
     IMAGE: 'Miniature',
@@ -256,7 +257,7 @@ export default {
     PUBLISH: "Publish",
     STATUS: "Status",
     VISIBILITY: "Visibility",
-
+    SEARCH_PLACEHOLDER: 'Title/Description/Tags/Metadata',
   },
   MARKETING: {
     TITLE: 'Email Subject',
@@ -482,5 +483,43 @@ export default {
     TITLE: "Blog Articles",
     DESCRIPTION: "Explore our latest articles and insights from trusted partners.",
     LOADING: "Loading articles...",
+  },
+  TICKETS: {
+    TITLE: "Tickets", 
+    ADD: "Add a ticket",
+    MODIFICATION: "Edit a ticket",  
+    DETAIL: "Ticket details",
+    DESCRIPTION: "Description",
+    STATUS: "Status",
+    PRIORITY: "Priority",
+    CREATED_AT: "Created at",
+    UPDATED_AT: "Modified at",
+    PENDING:  "Pending",
+    RESOLVED: "Resolved",
+    CANCELED: "Canceled",
+    TYPE: "Type",
+    STATUS: "Status",
+    URGENT: "Urgent",
+    SEARCH_PLACEHOLDER: "Title/Firstname/LastName/Description/Type/Status",
+  },
+  DASHBOARD: {
+    TITLE: "Dashboard",
+    OVERVIEW: "Overview",
+    STATISTICS: "Statistics",
+    RECENT_ACTIVITIES: "Recent Activities",
+    TOTAL_USERS: "Total Users",
+    TOTAL_BOOKINGS: "Total Bookings",
+    TOTAL_REVENUE: "Total Revenue",
+    TOTAL_TICKETS: "Total Tickets",
+    OPEN_TICKETS: "Open Tickets",
+    ACTIVE_USERT_COUNT: "Active Users",
+    PENDING_PAYMENTS: "Pending Payments",
+    ACTIVE_TICKETS: "Open Tickets",
+    MONTHLY_ACTIVITY: "Monthly Activity",
+    CURRENT_MONTH_ACTIVITY:  "Current Month Activity",
+    BOOKINGS_CHART_TITLE: "Booking Statuses Distribution",
+    TICKETS_CHART_TITLE: 'Ticket Statuses Distribution',
+    USERS_CHART_TITLE: 'User Statistics',
+    MONTHLY_ACTIVITY_CHART_TITLE: 'Monthly Activity Overview',
   }
 };
