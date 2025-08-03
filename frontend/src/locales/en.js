@@ -238,6 +238,8 @@ export default {
     ADDRESS: 'Addresse',
     SUCCES: 'The element information has been successfully added',
     ERROR_LABEL: 'Label already exists',
+    CONFIRM_DELETE: 'Are you sure you want to delete this elemtent ?',
+    DELETED_SUCCES: 'Element has been successfully deleted',
   },
   BLOG: {
     TITLE: "Blogs",

@@ -236,6 +236,8 @@ export default {
     ADDRESS: 'Addresse',
     SUCCES: 'Les informations de contact sont mis à jour avec succés',
     ERROR_LABEL: 'Le libellé existe déjà',
+    CONFIRM_DELETE: 'Êtes-vous sûr de vouloir supprimer cet element ?',
+    DELETED_SUCCES: 'Paramètre supprimé avec succés',
   },
   BLOG:{
     TITLE: "Articles",

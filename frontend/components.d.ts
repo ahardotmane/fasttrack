@@ -48,6 +48,7 @@ declare module 'vue' {
     DashboardIcon: typeof import('./src/components/icons/sidebar/DashboardIcon.vue')['default']
     DataTable: typeof import('primevue/datatable')['default']
     DatePicker: typeof import('primevue/datepicker')['default']
+    DeleteIcon: typeof import('./src/components/icons/common/DeleteIcon.vue')['default']
     Dialog: typeof import('primevue/dialog')['default']
     DownloadBtn: typeof import('./src/components/buttons/DownloadBtn.vue')['default']
     DownloadIconBtn: typeof import('./src/components/buttons/icons/DownloadIconBtn.vue')['default']
