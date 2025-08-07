@@ -15,4 +15,6 @@ public class R2Params {
     private String blogFolder;
     @Value("${bucket.assets.folder}")
     private String assetsFolder;
+    @Value("${bucket.ticket.folder}")
+    private String ticketFolder;
 }

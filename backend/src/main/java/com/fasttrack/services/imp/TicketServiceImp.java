@@ -3,7 +3,9 @@ package com.fasttrack.services.imp;
 import com.fasttrack.entities.auth.User;
 import com.fasttrack.entities.booking.Booking;
 import com.fasttrack.entities.support.Comment;
+import com.fasttrack.entities.support.CommentAttachment;
 import com.fasttrack.entities.support.Ticket;
+import com.fasttrack.entities.support.TicketAttachment;
 import com.fasttrack.exceptions.EntityNotFoundException;
 import com.fasttrack.exceptions.ValidationException;
 import com.fasttrack.mappers.TicketMapper;
@@ -11,16 +13,23 @@ import com.fasttrack.models.PageDetails;
 import com.fasttrack.models.request.CommentRequest;
 import com.fasttrack.models.request.TicketRequest;
 import com.fasttrack.models.response.TicketResponse;
+import com.fasttrack.parameters.R2Params;
 import com.fasttrack.repositories.BookingRepository;
+import com.fasttrack.repositories.CommentAttachmentRepository;
+import com.fasttrack.repositories.TicketAttachmentRepository;
 import com.fasttrack.repositories.TicketRepository;
 import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.services.TicketService;
+import com.fasttrack.utils.CollectionsUtil;
 import com.fasttrack.utils.builders.PageableBuilder;
 import com.fasttrack.utils.enumeration.TicketStatus;
+import com.fasttrack.utils.services.CloudflareR2Service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -28,8 +37,11 @@ import java.util.List;
 public class TicketServiceImp implements TicketService {
     private final TicketRepository ticketRepository;
     private final BookingRepository bookingRepository;
+    private final TicketAttachmentRepository ticketAttachmentRepository;
     private final TicketMapper ticketMapper;
     private final LoggedUserService loggedUserService;
+    private final CloudflareR2Service cloudflareR2Service;
+    private final R2Params r2Params;
 
     @Override
     @Transactional
@@ -51,7 +63,25 @@ public class TicketServiceImp implements TicketService {
             ticket.setBooking(booking);
         }
 
-        return ticketMapper.toResponse(ticketRepository.save(ticket));
+        ticket = ticketRepository.save(ticket);
+
+        if(CollectionsUtil.isNotEmpty(request.getFiles())){
+            List<TicketAttachment> attachments = new ArrayList<>();
+            for(MultipartFile file : request.getFiles()){
+                String key =  cloudflareR2Service.uploadFile(file,getAssetPath(ticket.getId()),r2Params.getBucketName(),true);
+                attachments.add(
+                        TicketAttachment.builder()
+                        .name(file.getOriginalFilename())
+                        .link(key)
+                        .ticket(ticket)
+                        .build()
+                );
+            }
+            ticket.setAttachments(attachments);
+            ticketAttachmentRepository.saveAll(attachments);
+        }
+
+        return ticketMapper.toResponse(ticket);
     }
 
     @Override
@@ -81,6 +111,17 @@ public class TicketServiceImp implements TicketService {
         Ticket ticket = getOne(ticketId);
         Comment comment = ticketMapper.fromRequest(commentRequest);
         comment.setCreator(loggedUserService.getCurrentUser());
+        if(CollectionsUtil.isNotEmpty(commentRequest.getFiles())){
+            for(MultipartFile file : commentRequest.getFiles()){
+                String key =  cloudflareR2Service.uploadFile(file,getAssetPath(ticketId),r2Params.getBucketName(),true);
+                comment.addAttachment(
+                        CommentAttachment.builder()
+                                .name(file.getOriginalFilename())
+                                .link(key)
+                                .build()
+                );
+            }
+        }
         ticket.addComment(comment);
         ticket = ticketRepository.save(ticket);
         return ticketMapper.toResponse(ticket);
@@ -111,5 +152,9 @@ public class TicketServiceImp implements TicketService {
     private Ticket getOne(String id) {
         return ticketRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("ticket.not.found"));
+    }
+
+    private String getAssetPath(String id){
+        return r2Params.getTicketFolder()+"/"+id;
     }
 }

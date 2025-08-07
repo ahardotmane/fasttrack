@@ -3,6 +3,7 @@ package com.fasttrack.entities.support;
 import com.fasttrack.entities.audit.AbstractAudit;
 import com.fasttrack.entities.booking.Booking;
 import com.fasttrack.utils.CollectionsUtil;
+import com.fasttrack.utils.converters.StringListColonConverter;
 import com.fasttrack.utils.enumeration.TicketStatus;
 import com.fasttrack.utils.enumeration.TicketType;
 import jakarta.persistence.*;
@@ -49,6 +50,9 @@ public class Ticket extends AbstractAudit {
 
     @OneToMany(mappedBy = "ticket",cascade = CascadeType.ALL)
     private List<Comment> comments;
+
+    @OneToMany(mappedBy = "ticket",cascade = CascadeType.ALL)
+    private List<TicketAttachment> attachments;
 
     public void addComment(Comment comment){
         if(comment==null) return;

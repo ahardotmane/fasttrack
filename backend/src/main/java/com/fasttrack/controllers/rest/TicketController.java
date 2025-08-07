@@ -21,7 +21,7 @@ public class TicketController {
     private final TicketService ticketService;
 
     @PostMapping
-    public ResponseEntity<TicketResponse> createTicket(@RequestBody TicketRequest request) {
+    public ResponseEntity<TicketResponse> createTicket(@ModelAttribute TicketRequest request) {
         return ResponseEntity.ok(ticketService.createTicket(request));
     }
 
@@ -54,7 +54,7 @@ public class TicketController {
 
     @PostMapping("/{id}/comment")
     public ResponseEntity<TicketResponse> addComment(@PathVariable String id,
-                                                     @RequestBody CommentRequest request) {
+                                                     @ModelAttribute CommentRequest request) {
         return ResponseEntity.ok(ticketService.addComment(id, request));
     }
 }
