@@ -6,6 +6,7 @@ import jakarta.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.regex.Pattern;
 
 public class StringUtils {
     private StringUtils()
@@ -116,5 +117,21 @@ public class StringUtils {
 
     public static boolean isEmptyTrim(String str){
         return str==null||"".equals(str.trim());
+    }
+
+    public static String getLastPart(String input, String delimiter) {
+        if (input == null || delimiter == null || !input.contains(delimiter)) {
+            return input;
+        }
+        String[] parts = input.split(Pattern.quote(delimiter));
+        return parts[parts.length - 1];
+    }
+
+    public static String removeFirstPart(String input, String delimiter) {
+        if (input == null || delimiter == null || !input.contains(delimiter)) {
+            return input;
+        }
+        String[] parts = input.split(Pattern.quote(delimiter), 2);
+        return parts.length > 1 ? parts[1] : "";
     }
 }

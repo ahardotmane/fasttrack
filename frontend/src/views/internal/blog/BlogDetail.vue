@@ -146,12 +146,11 @@ export default {
     },
     saveData(){
       this.submitted = true;
-      console.log(this.form);
       const isValid = this.form.title && this.form.description && this.form.metaTitle && this.form.metaDescription
       && this.form.tags?.length > 0;
 
       if (!isValid) return;
-    
+
       const dataForm = new FormData();
       this.blogService.editAdminBlog(appendDataToForm(dataForm, this.form),this.blog.id, {
         onSuccess: (data) => {

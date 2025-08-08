@@ -77,4 +77,52 @@ export default class UsersService extends ContextService {
       });
   }
 
+  public getProfileData(callback: HttpCallback){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.get(`${USERS_PATH}/profile`)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  };
+
+  public updateProfileData(callback: HttpCallback,data){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.patch(`${USERS_PATH}/profile`,data)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  };
+
+  public updatePasswordProfile(callback: HttpCallback,data){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.post(`${USERS_PATH}/password/update`,data)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  };
+
 }

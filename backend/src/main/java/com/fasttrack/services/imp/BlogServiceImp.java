@@ -103,7 +103,7 @@ public class BlogServiceImp implements BlogService {
 
     @Override
     public List<BlogResponse> getAllBlogs() {
-        return getAll(cloudflareR2Service.getListObjectKeys(r2Params.getBucketName(), r2Params.getBlogFolder()))
+        return getAll(cloudflareR2Service.getListObjectKeysDesc(r2Params.getBucketName(), r2Params.getBlogFolder()))
                 .stream()
                 .map(blogMapper::toResponse)
                 .toList();

@@ -132,8 +132,8 @@ export default {
     fetUsers(){
       this.usersService.getUsers({
         beforeSend: () => { this.loading = true },
-        onSuccess: (data) => { 
-          this.users = data; 
+        onSuccess: (data) => {
+          this.users = data;
         },
         onError: (error) => { },
         onComplete: () => { this.loading = false; }
@@ -141,7 +141,7 @@ export default {
     this.roleService.getRoles(
       {
         beforeSend: () => { this.loading = true; },
-        onSuccess: (data) => { 
+        onSuccess: (data) => {
           this.availableRoles = data;
         },
         onError: (error) => {},
