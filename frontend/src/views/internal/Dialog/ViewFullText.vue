@@ -1,7 +1,7 @@
 <template>
     <Dialog v-model:visible="showDialog" :style="{ width: '70vw' }" 
     :breakpoints="{ '1199px': '75vw', '575px': '90vw' }" 
-    :header="$t('REVIEWS.COMMENT')" :modal="true" @after-hide="afterHide">
+    :header=title :modal="true" @after-hide="afterHide">
         <div class="container my-5">
             <p>
                 {{ comment }}
@@ -17,12 +17,15 @@ import { $t } from '@primevue/themes';
         data() {
             return {
                 showDialog: false,
-                comment: ''
+                comment: '',
+                title: ''
             };
         },
         methods: {
-            consultComment(data){
+            consultComment(data, title) {
+                this.afterHide();
                 this.comment = data;
+                this.title = title;
                 this.showDialog = true;
             },
             hide(){
@@ -31,6 +34,7 @@ import { $t } from '@primevue/themes';
             },
             afterHide(){
                 this.comment = '';
+                this.title = '';
             }
         }
     }

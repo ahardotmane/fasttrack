@@ -17,6 +17,7 @@ export default class BlogService extends ContextService {
   public getBlogs(callback: HttpCallback) {
     callback.beforeSend();
     this.getApp().blockScreen();
+    callback.beforeSend();
     this.axios.get(BLOGS_PATH)
       .then(response => {
         callback?.onSuccess(response.data);
@@ -46,10 +47,10 @@ export default class BlogService extends ContextService {
       });
   }
 
-  public getBlogById(id: number, callback: HttpCallback) {
+  public getBlogById(id: any, callback: HttpCallback) {
     this.getApp().blockScreen();
     callback?.beforeSend();
-    axiosStorageInstance.get(`${BLOGS_PATH}/${id}`)
+    this.axios.get(`${BLOGS_PATH}/${id}`)
       .then(response => {
         callback?.onSuccess(response.data);
       })
@@ -62,27 +63,34 @@ export default class BlogService extends ContextService {
       });
   }
 
-  public saveAdminBlog(blog: any, callback: HttpCallback, link?: string) {
+  public saveAdminBlog(formData: any, callback: HttpCallback) {
     this.getApp().blockScreen();
-    this.axios.post(BLOGS_PATH, blog)
-      .then(response => { callback?.onSuccess(response.data); })
-      .catch(error => { callback?.onError(error); })
-      .finally(()=>{ this.getApp().releaseScreen(); });
+    this.axios.post(BLOGS_PATH, formData, {
+      headers: {  'Content-Type': 'multipart/form-data' }
+    }).then(response => { callback?.onSuccess(response.data); })
+    .catch(error => { callback?.onError(error); })
+    .finally(()=>{ this.getApp().releaseScreen(); }); 
   }
 
-  public editAdminBlog(blog: any, idBlog: number,callback: HttpCallback ) {
+  public editAdminBlog(formData: any, idBlog: String,callback: HttpCallback ) {
     this.getApp().blockScreen();
-    this.axios.post(`${BLOGS_PATH}/${idBlog}`, blog)
-      .then(response => { callback.onSuccess(response.data); })
-      .catch(error => { callback.onError(error); })
-      .finally(()=>{ this.getApp().releaseScreen(); });
+
+    this.axios.post(`${BLOGS_PATH}/${idBlog}`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    }).then(response => { callback.onSuccess(response.data); })
+    .catch(error => { callback.onError(error); })
+    .finally(()=>{ this.getApp().releaseScreen(); });
   }
 
-  public deleteBlog(id: number, callback: HttpCallback) {
+  public deleteBlog(id: String, callback: HttpCallback) {
     this.getApp().blockScreen();
+    callback.beforeSend();
     this.axios.delete(`${BLOGS_PATH}/${id}`)
       .then(response => { callback?.onSuccess(response.data); })
       .catch(error => { callback?.onError(error); })
-      .finally(() => { this.getApp().releaseScreen(); });
+      .finally(() => { 
+        this.getApp().releaseScreen(); 
+        callback.onComplete();
+      });
   }
 }

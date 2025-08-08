@@ -50,6 +50,8 @@ import SettingIcon from '@/components/icons/sidebar/SettingIcon.vue';
 import EditBookingIcon from "@/components/icons/common/EditBookingIcon.vue";
 import MarketingIcon from "@/components/icons/sidebar/MarketingIcon.vue";
 import BlogIcon from "./sidebar/BlogIcon.vue";
+import TicketsIcon from "./sidebar/TicketsIcon.vue";
+import ChartIcon from "./sidebar/ChartIcon.vue";
 
 export default [
     {name: 'SitemapIcon', component: SitemapIcon},
@@ -103,5 +105,7 @@ export default [
     {name: "SettingIcon", component: SettingIcon},
     {name: "EditBookingIcon", component: EditBookingIcon},
     {name: "BlogIcon", component: BlogIcon},
-    {name: "MarketingIcon", component:MarketingIcon}
+    {name: "MarketingIcon", component:MarketingIcon},
+    {name: "TicketsIcon", component: TicketsIcon},
+    {name: "ChartIcon", component: ChartIcon}
 ]

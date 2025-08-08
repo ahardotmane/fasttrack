@@ -8,7 +8,7 @@
             </div>
             <div>
                 <label for="code" class="block font-bold mb-3">{{$t('SETTINGS.LABEL')}}<span class="text-red">*</span></label>
-                <InputText id="code" size="small" v-model.trim="settingForm.name" required autofocus :invalid="submitted && !settingForm.name" fluid disabled="true"/>
+                <InputText id="code" size="small" v-model.trim="settingForm.name" required autofocus :invalid="submitted && !settingForm.name" fluid :disabled="idEdit?true:false"/>
                 <small v-if="submitted && !settingForm.name" class="text-red">{{$t('REQUIRED.CODE')}}</small>
                 <br /><small v-if="submitted && hasMultipleWords(settingForm.name)" class="text-red">{{ $t('REQUIRED.INVALID_CODE') }}</small>
             </div>
@@ -23,8 +23,12 @@
         </div>
 
         <template #footer>
-            <Button :label="$t('GLOBAL.CANCEL')" severity="danger" icon="mdi mdi-close" text @click="showDialog=false;" />
-            <Button :label="$t('GLOBAL.SAVE')" icon="mdi mdi-check" @click="save" />
+            <CancelIconBtn icon="mdi mdi-close" @click="showDialog=false;">
+                {{ $t('GLOBAL.CANCEL') }}
+            </CancelIconBtn>
+            <SaveIconBtn icon="mdi mdi-check" @click="save">
+                {{ $t('GLOBAL.SAVE') }}
+            </SaveIconBtn>
         </template>
     </Dialog>
 </template>

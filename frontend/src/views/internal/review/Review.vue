@@ -1,6 +1,8 @@
 <template>
-  <div class="card reviews">
-  
+  <div v-if="loading" class="card reviews">
+    <SkeletonTable :nbColumn="5"></SkeletonTable>
+  </div>
+  <div v-else class="card reviews">
     <div class="rating-filter-wrapper">
         <label for="rating-filter">{{ $t('REVIEWS.RATING') }} </label>
         <!--<select id="rating-filter" v-model="selectedFilter">
@@ -50,7 +52,7 @@
     <div v-else class="empty-skelet-container">
       <el-empty :description="$t('GLOBAL.EMPTY')" />
     </div>
-    <ViewReviewComment ref="viewReviewComment" />
+    <ViewFullText ref="viewReviewComment"/>
 </div>
 
 </template>
@@ -60,11 +62,12 @@ import { FILTERS } from '@/utils/RatingUtils';
 import { paginateData } from "@/utils/globalFunctions.ts";
 import notificationService from '@/services/common/NotificationService'
 import ReviewService from '@/services/business/ReviewService';
-import ViewReviewComment from '../Dialog/ViewReviewComment.vue';
+import ViewFullText from '../Dialog/ViewFullText.vue';
+import SkeletonTable from '../CommonSkeleton/SkeletonTable.vue';
 
 export default {
   name: 'RatingTable',
-  components:{ ViewReviewComment},
+  components:{ ViewFullText, SkeletonTable},
   emits: ['update:isHidden'],
   data() {
     return {
@@ -76,7 +79,8 @@ export default {
       reviews: [],
       FILTERS,
       reviewService: new ReviewService(this),
-      viewReviewComment: null
+      viewReviewComment: null,
+      loading: false,
     };
   },
   computed: {
@@ -91,8 +95,12 @@ export default {
   methods: {
     fetReviews(){
       this.reviews = this.reviewService.getReviews({
-        onSuccess: (data) => { this.reviews = data; },
-        onError: (error) => { notificationService.error(error.message); }
+        beforeSend: () => { this.loading = true },
+        onSuccess: (data) => { 
+          this.reviews = data;
+        },
+        onError: (error) => {},
+        onComplete: () => { this.loading = false },
       });
     },
     hideReview(index) {
@@ -106,9 +114,8 @@ export default {
             onSuccess: (response) => {
               this.paginatedReviews[index].hidden = response.hidden;
               notificationService.inform(this.$t('REVIEWS.HIDDEN_SUCCES'));
-            },onError: (error) => {
-              notificationService.error(error.message);
-            }
+            },
+            onError: (error) => {}
           });
         },
         cancel: () => {
@@ -117,7 +124,7 @@ export default {
       });
     },
     openViewCommentDialog(comment){
-      this.$refs.viewReviewComment.consultComment(comment);  
+      this.$refs.viewReviewComment.consultComment(comment, this.$t('REVIEWS.COMMENT'));  
     },
   },
   created() {

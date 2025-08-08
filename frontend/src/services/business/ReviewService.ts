@@ -13,6 +13,7 @@ export default class ReviewService extends ContextService {
 
   public getReviews(callback?: HttpCallback) {
     this.getApp().blockScreen();
+    callback?.beforeSend();
     this.axios.get(`${REVIEWS_PATH}`)
     .then(response => {
       callback?.onSuccess(response.data);  
@@ -20,6 +21,7 @@ export default class ReviewService extends ContextService {
       callback?.onError(error);
     }).finally(() => {
       this.getApp().releaseScreen();
+      callback?.onComplete();
     });
   };
 

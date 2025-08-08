@@ -11,11 +11,10 @@ export default [
     "children": []
   },
   {
-    "title": "Dashboard",
-    "path": "/dashboard",
-    "icon": "mdi mdi-view-dashboard",
-    "excludedRoles": ["legal"],
-    "roles": ["customer", "user", "superAdmin", "keepaAdmin", "sales"],
+    "title": $t("DASHBOARD.TITLE"),
+    "path": "/home",
+    "icon": null,
+    "roles": [],
     "svg": 'DashboardIcon',
     "application": ['CT'],
     "children": []
@@ -71,6 +70,15 @@ export default [
     "icons":'',
     "roles": [],
     "svg": 'MarketingIcon',
+    "application": ['CT'],
+    "children": []
+  },
+  {
+    "title": $t("TICKETS.TITLE"),
+    "path": "/tickets/admin",
+    "icons":'',
+    "roles": [],
+    "svg": 'TicketsIcon',
     "application": ['CT'],
     "children": []
   }
