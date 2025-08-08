@@ -511,7 +511,6 @@ export default {
     RESOLVED: "Resolved",
     CANCELED: "Canceled",
     TYPE: "Type",
-    STATUS: "Status",
     URGENT: "Urgent",
     SEARCH_PLACEHOLDER: "Title/Firstname/LastName/Description/Type/Status",
   },
