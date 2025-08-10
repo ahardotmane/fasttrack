@@ -177,11 +177,11 @@ textarea::-webkit-scrollbar {
     z-index: 100000000000000 !important;
 }
 
-.only-flag-select{
+.select-without-border{
   border: none !important;
 }
 
 
-.only-flag-select .p-select-dropdown {
+.select-without-border .p-select-dropdown {
   display: none !important;
 }

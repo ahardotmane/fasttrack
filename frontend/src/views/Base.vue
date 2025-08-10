@@ -98,7 +98,7 @@ provide('scrollBottom', scrollBottomEmitter);
           optionLabel="name" 
           optionValue="code"
           :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')" 
-          class="language-chooser only-flag-select"
+          class="language-chooser select-without-border"
           @update:modelValue="updateLocale"
         >
           <template #value="slotProps">

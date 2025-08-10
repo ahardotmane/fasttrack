@@ -31,6 +31,11 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
             "GROUP BY b.status")
     List<MapWrapper<BookingStatus, Long>> countByStatus();
 
+    @Query("SELECT new com.fasttrack.models.jpadto.MapWrapper(b.plan.code, COUNT(b.id)) " +
+            "FROM Booking b " +
+            "GROUP BY b.plan.code")
+    List<MapWrapper<String, Long>> countByPlan();
+
     @Query("SELECT new com.fasttrack.models.jpadto.MapWrapper(FUNCTION('MONTH', b.createdAt), COUNT(b.id)) " +
             "FROM Booking b " +
             "WHERE FUNCTION('YEAR', b.createdAt) = FUNCTION('YEAR', CURRENT_DATE) " +

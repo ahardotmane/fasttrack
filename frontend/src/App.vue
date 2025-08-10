@@ -1,20 +1,18 @@
-<script setup lang="ts">
-import {  RouterView } from 'vue-router';
-
-import { getCurrentInstance } from 'vue';
-
-const app = getCurrentInstance()
-
-</script>
-
 <template>
   <div>
-    <RouterView />
+    <router-view />
     <LoaderOverlay :is-loading="showOverlayLoader" />
     <ct-image-zoom />
     <ct-video-zoom />
   </div>
 </template>
+<script>
+export default{
+  created() {
+    this.fetchCurrencies();
+  },
+}
+</script>
 <style scoped>
 header {
   line-height: 1.5;

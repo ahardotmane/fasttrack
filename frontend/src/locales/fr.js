@@ -514,7 +514,6 @@ export default {
     TOTAL_REVENUE: "Revenu total",
     TOTAL_TICKETS: "Total des tickets",
     OPEN_TICKETS: "Tickets ouverts",
-    TOTAL_USERS: "Nombre total d'utilisateurs",
     ACTIVE_USERT_COUNT: "Utilisateurs actifs",
     PENDING_PAYMENTS: "Paiements en attente",
     ACTIVE_TICKETS: "Tickets actifs",
@@ -524,5 +523,11 @@ export default {
     TICKETS_CHART_TITLE: "Répartition des statuts de ticket",
     USERS_CHART_TITLE: "Statistiques des utilisateurs",
     MONTHLY_ACTIVITY_CHART_TITLE: "Statistiques d'activité mensuelle",
-  }
+  },
+  CURRENCIES:{
+      MAD: "Dirham marocain",
+      GBP: "Livre sterling britannique",
+      EUR: "Euro",
+      USD: "Dollar américain"
+    }
 };

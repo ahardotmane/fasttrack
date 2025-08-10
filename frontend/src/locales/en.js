@@ -539,5 +539,12 @@ export default {
     UPLOAD: "Upload",
     UPLOADED: "File uploaded with success",
     UPLOADED_ERROR: "File could not uploaded",
+  },
+  CURRENCIES: {
+    MAD: "Moroccan Dirham",
+    GBP: "British Pound Sterling",
+    EUR: "Euro",
+    USD: "United States Dollar",
+    SELECT_CURRENCY: "Select Currency"
   }
 }
