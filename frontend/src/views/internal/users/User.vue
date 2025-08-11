@@ -159,7 +159,7 @@ export default {
               this.paginatedUsers[index].active = data.active; 
               notificationService.success(this.$t('USER.MODIFICATION_SUCCEED'));
             },
-            onError: (error) => { notificationService.error(error.message); }
+            onError: (error) => {}
           });
         }, 
         cancel: () => {
@@ -198,7 +198,7 @@ export default {
         email: data.email,
         active: data.active,
         rolesIds: data.roles.map(role => role.id),
-        rawPassword: data.password
+        //rawPassword: data.password
       };
       this.usersService.editUser(formattedUser, data.id,
         {
@@ -208,9 +208,7 @@ export default {
             );
             notificationService.success(this.$t('USER.MODIFICATION_SUCCEED'));
           },
-          onError: (error) => {
-            notificationService.error(error.message);
-          }
+          onError: (error) => {}
         }
       );
       this.$refs.dialogRef.hide();

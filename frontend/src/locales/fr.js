@@ -152,6 +152,7 @@ export default {
     DELETE: 'Supprimer',
     DELETED_SUCCES: 'Supprimé avec succès',
     MODIFY: 'Editer',
+    CHOOSE: 'Choisir',
   },
   REQUIRED: {
     ROLE: 'Le rôle est obligatoire',
@@ -498,10 +499,24 @@ export default {
     PENDING:  "En attente",
     RESOLVED: "Résolu",
     CANCELED: "Annulé",
+    OPEN: 'Ouvert', 
+    IN_PROGRESS: 'En cours', 
+    WAITING_FOR_CUSTOMER: 'En attente de réponse du client', 
+    ESCALATED: 'Élevé', 
+    RESOLVED: 'Résolu', 
+    CLOSED: 'Clôturé', 
     TYPE: "Type",
     STATUS: "Statut",
     URGENT: "Urgent",
     SEARCH_PLACEHOLDER: "Titre/Description/Type/Statut",
+    ATTACHMENT: 'Attachements',
+    COMMENT: 'Commentaires',
+    POST_COMMENT: 'Ajouter un commentaire',
+    COMMENT_PLACEHOLDER: 'Ecrire un commentaire...',
+    COMMENT_ADD_SUCCESS: 'Le commentaire a été ajouté avec succès',
+    STATUS_UPDATE_SUCCESS: 'Le statut est changé avec succés',
+    CHANGE_STATUS_LABEL: 'Changer le statut',
+    CONFIRM_CHANGE_STATUS: 'Êtes-vous sûr de bien vouloir changer le statut de ce ticket?'
   },
   DASHBOARD: {
     TITLE: "Tableau de bord",
@@ -524,5 +539,6 @@ export default {
     TICKETS_CHART_TITLE: "Répartition des statuts de ticket",
     USERS_CHART_TITLE: "Statistiques des utilisateurs",
     MONTHLY_ACTIVITY_CHART_TITLE: "Statistiques d'activité mensuelle",
+    PLANS_CHART_TITLE: 'Répartition des types de plan'
   }
 };

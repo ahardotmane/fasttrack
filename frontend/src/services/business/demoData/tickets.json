@@ -1,12 +1,330 @@
 [
-    { "id": 1, "title": "Resolved Ticket 1",  "createdBy": { "firstName": "Mouad", "lastName": "Mal" }, "description": "Description of resolved ticket 1", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "RESOLVED", "statusLabel" : "Resolved" , "urgent": true},
-    { "id": 2, "title": "Resolved Ticket 2",  "createdBy": { "firstName": "Karim", "lastName": "Big" }, "description": "Description of resolved ticket 2", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "CLOSED"  , "statusLabel" : "Closed" , "urgent": false},
-    { "id": 7, "title": "Resolved Ticket 7",  "createdBy": { "firstName": "Yassin", "lastName": "Marcos" }, "description": "Description of resolved ticket 1", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "RESOLVED", "statusLabel" : "Resolved" , "urgent": true},
-    { "id": 8, "title": "Resolved Ticket 8",  "createdBy": { "firstName": "John", "lastName": "Tito" }, "description": "Description of resolved ticket 2", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "CLOSED"  , "statusLabel" : "Closed" , "urgent": false},
-    { "id": 9, "title": "Resolved Ticket 9",  "createdBy": { "firstName": "David", "lastName": "Leonardo" }, "description": "Description of resolved ticket 1", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "RESOLVED", "statusLabel" : "Resolved" , "urgent": true},
-    { "id": 10,"title": "Resolved Ticket 10", "createdBy": { "firstName": "Anceloti", "lastName": "Carlo" }, "description": "Description of resolved ticket 2", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "CLOSED"  , "statusLabel" : "Closed" , "urgent": false},
-    { "id": 3, "title": "Pending Ticket 1",   "createdBy": { "firstName": "Beckham", "lastName": "Malik" }, "description": "Description of pending ticket 1", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "IN_PROGRESS", "statusLabel": "In progress" , "urgent": true },
-    { "id": 4, "title": "Pending Ticket 2",   "createdBy": { "firstName": "Ramos", "lastName": "Louis" }, "description": "Description of pending ticket 2", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "Escalated",    "statusLabel": "Escalated" , "urgent": false},
-    { "id": 5, "title": "Canceled Ticket 1",  "createdBy": { "firstName": "Andro", "lastName": "Tita" }, "description": "Description of canceled ticket 1", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "CANCELED", "statusLabel": "Canceled" , "urgent": true},
-    { "id": 6, "title": "Canceled Ticket 2",  "createdBy": { "firstName": "John", "lastName": "Doe" }, "description": "Description of canceled ticket 2", "type": "ACCOUNT_ACCESS_BLOCKED", "typeLabel": "Account access blocked", "status": "CANCELED", "statusLabel": "Canceled" , "urgent": false}
+    {
+        "id": 1,
+        "title": "Resolved Ticket 1",
+        "createdBy": {
+            "firstName": "Mouad",
+            "lastName": "Mal"
+        },
+        "description": "Description of resolved ticket 1",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "RESOLVED",
+        "statusLabel": "Resolved",
+        "urgent": true
+    },
+    {
+        "id": 2,
+        "title": "Resolved Ticket 2",
+        "createdBy": {
+            "firstName": "Karim",
+            "lastName": "Big"
+        },
+        "description": "Description of resolved ticket 2",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "CLOSED",
+        "statusLabel": "Closed",
+        "urgent": false
+    },
+    {
+        "id": 7,
+        "title": "Resolved Ticket 7",
+        "createdBy": {
+            "firstName": "Yassin",
+            "lastName": "Marcos"
+        },
+        "description": "Description of resolved ticket 1",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "RESOLVED",
+        "statusLabel": "Resolved",
+        "urgent": true
+    },
+    {
+        "id": 8,
+        "title": "Resolved Ticket 8",
+        "createdBy": {
+            "firstName": "John",
+            "lastName": "Tito"
+        },
+        "description": "Description of resolved ticket 2",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "CLOSED",
+        "statusLabel": "Closed",
+        "urgent": false
+    },
+    {
+        "id": 9,
+        "title": "Resolved Ticket 9",
+        "createdBy": {
+            "firstName": "David",
+            "lastName": "Leonardo"
+        },
+        "description": "Description of resolved ticket 1",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "RESOLVED",
+        "statusLabel": "Resolved",
+        "urgent": true
+    },
+    {
+        "id": 10,
+        "title": "Resolved Ticket 10",
+        "createdBy": {
+            "firstName": "Anceloti",
+            "lastName": "Carlo"
+        },
+        "description": "Description of resolved ticket 2",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "CLOSED",
+        "statusLabel": "Closed",
+        "urgent": false
+    },
+    {
+        "id": 3,
+        "title": "Pending Ticket 1",
+        "createdBy": {
+            "firstName": "Beckham",
+            "lastName": "Malik"
+        },
+        "description": "Description of pending ticket 1",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "IN_PROGRESS",
+        "statusLabel": "In progress",
+        "urgent": true
+    },
+    {
+        "id": 4,
+        "title": "Pending Ticket 2",
+        "createdBy": {
+            "firstName": "Ramos",
+            "lastName": "Louis"
+        },
+        "description": "Description of pending ticket 2",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "Escalated",
+        "statusLabel": "Escalated",
+        "urgent": false
+    },
+    {
+        "id": 5,
+        "title": "Canceled Ticket 1",
+        "createdBy": {
+            "firstName": "Andro",
+            "lastName": "Tita"
+        },
+        "description": "Description of canceled ticket 1",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "CANCELED",
+        "statusLabel": "Canceled",
+        "urgent": true
+    },
+    {
+        "id": 6,
+        "title": "Canceled Ticket 2",
+        "createdBy": {
+            "firstName": "John",
+            "lastName": "Doe"
+        },
+        "description": "Description of canceled ticket 2",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "CANCELED",
+        "statusLabel": "Canceled",
+        "urgent": false
+    },
+    {
+        "id": "305a990b-a22c-4252-9123-e5d1a9f360fe",
+        "description": "Full he none no side. Uncommonly surrounded considered for him are its. It we is read good soon. My to considered delightful invitation announcing of no decisively boisterous. Did add dashwoods deficient man concluded additions resources. Or landlord packages overcame distance smallest in recurred. Wrong maids or be asked no on enjoy. Household few sometimes out attending described. Lain just fact four of am meet high.",
+        "title": "Ticket account blocked",
+        "type": "ACCOUNT_ACCESS_BLOCKED",
+        "typeLabel": "Account access blocked",
+        "status": "OPEN",
+        "statusLabel": "Open",
+        "urgent": true,
+        "booking": {
+            "id": 1,
+            "airport": "FEZ",
+            "serviceType": "CONNECTION",
+            "luggageNumber": 3,
+            "luggageAssistance": false,
+            "flightTickets": "Ticket 1; Ticket 2",
+            "hasPet": true,
+            "status": "PENDING_PAYMENT",
+            "note": "Line beyond its particularly.",
+            "driverNote": "Whom local tend employee.",
+            "firstname": "Megan",
+            "lastname": "Chang",
+            "email": "greenwilliam@yahoo.com",
+            "phone": "759-382-4219x4892",
+            "primaryPassenger": {
+                "id": 1,
+                "firstname": "Megan",
+                "lastname": "Chang",
+                "birthDay": "16/11/1957",
+                "email": "greenwilliam@yahoo.com",
+                "phone": "759-382-4219x4892",
+                "flightType": "ECONOMY",
+                "type": "ADULT",
+                "hasDisability": false
+            },
+            "passengers": [
+                {
+                    "id": 1,
+                    "firstname": "Megan",
+                    "lastname": "Chang",
+                    "birthDay": "16/11/1957",
+                    "email": "greenwilliam@yahoo.com",
+                    "phone": "759-382-4219x4892",
+                    "flightType": "ECONOMY",
+                    "type": "ADULT",
+                    "hasDisability": false
+                },
+                {
+                    "id": 2,
+                    "firstname": "Arnold",
+                    "lastname": "Trent",
+                    "birthDay": "16/11/1987",
+                    "email": "arenolf@yahoo.com",
+                    "phone": "759-382-4219x4892",
+                    "flightType": "BUSINESS",
+                    "type": "ADULT",
+                    "hasDisability": true
+                }
+            ],
+            "creator": {
+                "id": 4,
+                "firstname": "Soufiane",
+                "lastname": "Rami",
+                "username": "soufiane",
+                "email": "soufiane.rami@gmail.com",
+                "active": true
+            },
+            "active": false
+        },
+        "comments": [
+            {
+                "id": 1,
+                "comment": "comment id 1",
+                "time": "2025-08-09T14:12:47.750Z",
+                "creator": {
+                    "id": 1,
+                    "firstName": "Redouan",
+                    "lastName": "ELK",
+                    "email": "string"
+                },
+                "attachments": [
+                    {
+                        "id": 1,
+                        "link": "assets/1754094680442_filter.jpg",
+                        "name": "image_error"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "comment": "comment id 2",
+                "time": "2024-08-09T14:12:47.750Z",
+                "creator": {
+                    "id": 1,
+                    "firstName": "Amine",
+                    "lastName": "TT",
+                    "email": "string"
+                },
+                "attachments": [
+                    {
+                        "id": 1,
+                        "link": "assets/1754094680442_filter.jpg",
+                        "name": "image_new_error_payment"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "comment": "Full he none no side. Uncommonly surrounded considered for him are its. It we is read good soon. My to considered delightful invitation announcing of no decisively boisterous. Did add dashwoods deficient man concluded additions resources. Or landlord packages overcame distance smallest in recurred. Wrong maids or be asked no on enjoy. Household few sometimes out attending described. Lain just fact four of am meet high.",
+                "time": "2024-08-09T14:12:47.750Z",
+                "creator": {
+                    "id": 1,
+                    "firstName": "Jhon",
+                    "lastName": "Mark",
+                    "email": "string"
+                },
+                "attachments": [
+                    {
+                        "id": 1,
+                        "link": "assets/1754094680442_filter.jpg",
+                        "name": "image_new_error_payment"
+                    }
+                ]
+            }
+        ],
+        "createdAt": "2025-08-09T14:12:47.750Z",
+        "updatedAt": "2025-08-09T14:12:47.750Z",
+        "createdBy": {
+            "createdAt": "2025-08-09T14:12:47.750Z",
+            "updatedAt": "2025-08-09T14:12:47.750Z",
+            "id": 0,
+            "firstName": "Redouan",
+            "lastName": "ELK",
+            "email": "string",
+            "active": true,
+            "roles": [
+                {
+                    "id": 0,
+                    "code": "string",
+                    "name": "string",
+                    "active": true,
+                    "privileges": [
+                        {
+                            "id": 0,
+                            "code": "string",
+                            "name": "string"
+                        }
+                    ]
+                }
+            ]
+        },
+        "updatedBy": {
+            "createdAt": "2025-08-09T14:12:47.750Z",
+            "updatedAt": "2025-08-09T14:12:47.750Z",
+            "id": 0,
+            "firstName": "Redouan",
+            "lastName": "ELK",
+            "email": "string",
+            "active": true,
+            "roles": [
+                {
+                    "id": 0,
+                    "code": "string",
+                    "name": "string",
+                    "active": true,
+                    "privileges": [
+                        {
+                            "id": 0,
+                            "code": "string",
+                            "name": "string"
+                        }
+                    ]
+                }
+            ]
+        },
+        "attachments": [
+            {
+                "id": 1,
+                "link": "assets/1754094680442_filter.jpg",
+                "name": "string"
+            },
+            {
+                "id": 2,
+                "link": "assets/1754094680442_filter.jpg",
+                "name": "payment scren shoot"
+            }
+        ]
+    }
 ]

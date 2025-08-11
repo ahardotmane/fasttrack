@@ -30,6 +30,7 @@ import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
+import TicketDetail from '@/views/internal/supportAdmin/TicketDetail.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -148,6 +149,15 @@ const router = baseUrl => {
             meta: {
               title: $t ('TICKETS.TITLE'),  
               roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/tickets/management/:id',
+            name:'TicketDetail',
+            component: TicketDetail,
+            meta: {
+              title: $t('TICKETS.DETAIL'),
+              roles: (roles)=>true
             },
           }
         ]

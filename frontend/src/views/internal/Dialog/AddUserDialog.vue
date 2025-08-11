@@ -22,7 +22,7 @@
                 <MultiSelect id="roles" v-model="userForm.roles" :options="roles" optionLabel="name" :invalid="submitted && !userForm.roles?.length" fluid></MultiSelect>
                 <small v-if="submitted && !userForm.roles?.length" class="text-red">{{$t('REQUIRED.ROLE')}}</small>
             </div>
-            <div>
+            <div v-if="!idEdit">
                 <label for="password" class="block font-bold mb-3">{{$t('USER.PASSWORD')}}<span class="text-red">*</span></label>
                 <Password v-model="userForm.password" required toggleMask autofocus :invalid="submitted && !userForm.password" fluid/>
                 <small v-if="submitted && !userForm.password" class="text-red">{{$t('REQUIRED.PASSWORD')}}</small>
@@ -74,14 +74,15 @@ export default {
         },
         save(){
             this.submitted = true;
-
+            const passwordNotNull = !this.idEdit ? this.userForm.password.trim() : true;
             const isValid =
-                this.userForm.firstName &&
-                this.userForm.lastName &&
-                this.userForm.email &&
-                this.userForm.password &&
-                this.userForm.roles?.length;
+                this.userForm.firstName.trim() &&
+                this.userForm.lastName.trim() &&
+                this.userForm.email.trim() &&
+                this.userForm.roles?.length &&
+                passwordNotNull;
             const isEmailValid = this.isValidEmail(this.userForm.email);
+        
             if (!isValid || !isEmailValid) {
                 return; 
             }

@@ -5,8 +5,8 @@
     </div>
     <div v-else>
       <div class="row g-3 mb-4">
-        <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
-          <CustomCard class="stat-card">
+        <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 d-flex">
+          <CustomCard class="stat-card w-100">
             <template #content>
               <div class="d-flex justify-content-between align-items-start">
                 <div class="stat-content">
@@ -113,7 +113,7 @@
             </template>
           </CustomCard>
         </div>
-
+      <!--
         <div class="col-xl-6 col-lg-6 col-md-12">
           <CustomCard>
             <template #header>
@@ -127,7 +127,7 @@
             </template>
           </CustomCard>
         </div>
-
+      -->
         <div class="col-xl-6 col-lg-6 col-md-12">
           <CustomCard>
             <template #header>
@@ -141,6 +141,20 @@
             </template>
           </CustomCard>
         </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12">
+          <CustomCard>
+            <template #header>
+              <div class="d-flex align-items-center">
+                <i class="pi pi-chart-bar me-2"></i>
+                <h5 class="card-title mb-0">{{ $t('DASHBOARD.PLANS_CHART_TITLE') }}</h5>
+              </div>
+            </template>
+            <template #content>
+              <div ref="plansChart" class="chart-container"></div>
+            </template>
+          </CustomCard>
+        </div>
       </div>
     </div>
   </div>
@@ -150,7 +164,6 @@
 import * as echarts from 'echarts'
 import { default as CustomCard } from 'primevue/card'
 import DashboardService from '@/services/business/DashboardService'
-import notificationService from '@/services/common/NotificationService'
 import { getMonthLabel } from '@/utils/globalFunctions'
 import DashboardSkeleton from '../CommonSkeleton/DashboardSkeleton.vue'
 import { $t } from '@primevue/themes'
@@ -166,13 +179,16 @@ export default {
         statuses: {},
         year: {},
         users: {},
-        tickets: {}
+        tickets: {},
+        plans: {}
       },
       loading: false,
       bookingChart: null,
       ticketChart: null,
-      userChart: null,
+      //userChart: null,
       monthlyChart: null,
+      plansChart: null,
+      orient: null,
       dashboardService: new DashboardService(this)
     }
   },
@@ -216,11 +232,17 @@ export default {
         name: ticket.label,
         value: ticket.value
       })).filter(item => item.value > 0);
-    },
+    },/*
     userChartData() {
       return Object.entries(this.dashboardData.users).map(([key, value]) => ({
         name: key,
         value: value
+      }));
+    },*/
+    plansChartData() {
+      return Object.entries(this.dashboardData.plans).map(([key, value]) => ({
+          name: key,
+          value: value
       }));
     },
     monthlyChartData() {
@@ -251,7 +273,6 @@ export default {
         }
       });
     },
-
     initBookingChart() {
       if (this.bookingChart) {
         this.bookingChart.dispose();
@@ -355,7 +376,7 @@ export default {
       };
       
       this.ticketChart.setOption(option);
-    },
+    },/*
     initUserChart() {
       if (this.userChart) {
         this.userChart.dispose();
@@ -400,6 +421,61 @@ export default {
       };
       
       this.userChart.setOption(option);
+    },*/
+    initPlansChart() {
+      if (this.plansChart) {
+        this.plansChart.dispose();
+      }
+
+      this.plansChart = echarts.init(this.$refs.plansChart);
+
+      const categories = this.plansChartData.map(d => d.name).filter(n => n != null);;
+
+      const getColor = (name) => {
+        if (name === 'Meet & Greet Service' || name === 'Service d’Accueil VIP') return '#ff7875';
+        if (name === 'Airport Lounge Access' || name === 'Accès au Salon d’Aéroport') return '#73d13d';
+        return '#ffc53d';
+      };
+      const valueByName = new Map(this.plansChartData.map(d => [d.name, d.value]));
+      const series = categories.map((name) => ({
+        name,
+        type: 'bar',
+        stack: 'one',
+        barWidth: '50%',
+        itemStyle: { color: getColor(name) },
+        data: categories.map(cat => (cat === name ? (valueByName.get(name) || 0) : 0))
+      }));
+
+      const option = {
+        tooltip: {
+          trigger: 'item',
+          formatter: '{b}: {c}'
+        },
+        legend: {
+          type: 'scroll',  
+          orient: this.orient, 
+          top: 0, 
+          data: categories,
+          itemWidth: 14,
+          itemHeight: 10
+        },
+        grid: {
+          top: 64,        
+          left: '3%',
+          right: '4%',
+          bottom: '3%',
+          containLabel: true
+        },
+        xAxis: {
+          type: 'category',
+          data: categories,
+          axisLabel: { show: false },
+        },
+        yAxis: { type: 'value' },
+        series
+      };
+
+      this.plansChart.setOption(option);
     },
     initMonthlyChart() {
       if (this.monthlyChart) {
@@ -461,18 +537,24 @@ export default {
       this.$nextTick(() => {
         this.initBookingChart();
         this.initTicketChart();
-        this.initUserChart();
+        //this.initUserChart();
         this.initMonthlyChart();
+        this.initPlansChart();
       });
     },
     updateCharts() {
       if (this.bookingChart) this.initBookingChart();
       if (this.ticketChart) this.initTicketChart();
-      if (this.userChart) this.initUserChart();
+      //if (this.userChart) this.initUserChart();
       if (this.monthlyChart) this.initMonthlyChart();
+      if (this.plansChart) this.initPlansChart();
+    },
+    isMobile(){
+      this.orient = window.innerWidth <= 768 ? 'vertical' : 'horizontal';
     }
   },
   mounted() {
+    this.isMobile();
     this.fetchDashboardData();
   },
   updated() {
@@ -481,10 +563,12 @@ export default {
     }
   },
   beforeUnmount() {
+    this.isMobile();
     if (this.bookingChart) this.bookingChart.dispose();
     if (this.ticketChart) this.ticketChart.dispose();
-    if (this.userChart) this.userChart.dispose();
+    //if (this.userChart) this.userChart.dispose();
     if (this.monthlyChart) this.monthlyChart.dispose();
+    if(this.plansChart) this.plansChart.dispose();
   }
 }
 </script>
@@ -502,6 +586,7 @@ export default {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   background: white;
+  height: 100%;
 }
 
 .stat-card:hover {
