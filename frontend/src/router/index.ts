@@ -27,6 +27,9 @@ import Blog from '@/views/internal/blog/Blog.vue';
 import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
 import AddBlog from '@/views/internal/blog/AddBlog.vue';
 import SendEmail from '@/views/internal/marketing/SendEmail.vue';
+import MyOrders from "@/views/internal/orders/MyOrders.vue";
+import OrderDetails from '@/views/internal/orders/OrderDetails.vue';
+import Currency from '@/views/internal/currency/Currency.vue';
 import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
@@ -94,6 +97,33 @@ const router = baseUrl => {
             meta: {
               title: $t('REVIEWS.TITLE'),
               roles: (roles)=>true
+            },
+          },
+          {
+            path: '/currencies',
+            name: 'Currencies',
+            component: Currency,
+            meta: {
+              title: $t('CURRENCY.TITLE'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/orders',
+            name:$t('ORDERS.TITLE'),
+            component: MyOrders,
+            meta: {
+              title: $t ('ORDERS.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/orders/:id',
+            name: 'OrderDetails',
+            component: OrderDetails,
+            meta: {
+              title: $t('ORDERS.DETAILS'),
+              roles: (roles)=>!roles.legal
             },
           },
           {

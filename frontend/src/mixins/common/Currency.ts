@@ -1,11 +1,12 @@
 import { useCurrency } from "@/stores/currency";
 import { mapActions, mapState } from "pinia";
 import CurrencyService from "@/services/business/CurrencyService";
+import { Loading } from "element-plus/es/components/loading/src/service.mjs";
 
 export default {
     data() {
         return {
-            currencyService: new CurrencyService(this)
+            currencyService: new CurrencyService(this),
         }
     },
     computed: {
@@ -15,7 +16,7 @@ export default {
         return this.getCurrencySymbol(this.selectedCurrency);
       },
       availableCurrencies(){
-        const codes = Object.keys(this.currencies)
+        const codes = Object.keys(this.currencies);
         codes.unshift("MAD");
         return codes.map(e=>{return {"name":this.getCurrencySymbol(e),"code":e};});
       }
@@ -30,7 +31,7 @@ export default {
                     },
                     onError: (error) => {},
                     onComplete: () => {},
-                    beforeSend: () => {this.setCurrencies(null);}
+                    beforeSend: () => {this.setCurrencies(null);  }
                 })
             }
         },

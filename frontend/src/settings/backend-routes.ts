@@ -9,3 +9,4 @@ export const MARKETING_PATH = "/api//marketing";
 export const TICKETS_PATH = "/api/tickets";
 export const DASHBOARD_ROUTE = "api/statistics/dashboard";
 export const ASSETS_PATH = "/api/assets";
+export const MY_BOOKINGS_PATH = "/api/bookings/my-booking";
