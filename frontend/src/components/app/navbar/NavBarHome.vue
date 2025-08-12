@@ -224,10 +224,8 @@
 import SessionService from '@/services/common/SessionService'
 import ButtonScrollTop from '@/components/app/ButtonScrollTop.vue'
 import Select from 'primevue/select';
-import Languages from '@/mixins/common/Languages';
 
 export default {
-  mixins:[Languages],
   props: {
     hideLogin: {
       type: Boolean,

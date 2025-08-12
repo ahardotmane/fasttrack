@@ -440,7 +440,7 @@ export default {
     noResults: "No airports found matching ",
     POPULAR_PLACES: "Popular Places",
     MOROCCO: "Morocco",
-
+    AVAILABLE_PLACES: "Available Places",
     // Moroccan airports
     cities: {
       casablanca: "Casablanca",

@@ -49,104 +49,22 @@
       return {
         searchValue: '',
         showDropdown: false,
-        filteredAirports: [],
-        moroccanAirports: [
-          {
-            city: "Casablanca",
-            name: "Mohammed V International Airport",
-            code: "CMN"
-          },
-          {
-            city: "Marrakech",
-            name: "Marrakech Menara Airport",
-            code: "RAK"
-          },
-          {
-            city: "Agadir",
-            name: "Agadir-Al Massira Airport",
-            code: "AGA"
-          },
-          {
-            city: "Fez",
-            name: "Fès–Saïs Airport",
-            code: "FEZ"
-          },
-          {
-            city: "Tangier",
-            name: "Tangier Ibn Battouta Airport",
-            code: "TNG"
-          },
-          {
-            city: "Rabat",
-            name: "Rabat-Salé Airport",
-            code: "RBA"
-          },
-          {
-            city: "Oujda",
-            name: "Oujda Angads Airport",
-            code: "OUD"
-          },
-          {
-            city: "Nador",
-            name: "Nador International Airport",
-            code: "NDR"
-          },
-          {
-            city: "Ouarzazate",
-            name: "Ouarzazate Airport",
-            code: "OZZ"
-          },
-          {
-            city: "Essaouira",
-            name: "Essaouira Mogador Airport",
-            code: "ESU"
-          },
-          {
-            city: "Al Hoceima",
-            name: "Al Hoceima Airport",
-            code: "AHU"
-          },
-          {
-            city: "Errachidia",
-            name: "Errachidia Airport",
-            code: "ERH"
-          },
-          {
-            city: "Laayoune",
-            name: "Hassan I Airport",
-            code: "EUN"
-          },
-          {
-            city: "Dakhla",
-            name: "Dakhla Airport",
-            code: "VIL"
-          },
-          {
-            city: "Zagora",
-            name: "Zagora Airport",
-            code: "ZAG"
-          },
-          {
-            city: "Tetouan",
-            name: "Tetouan Sania Ramel Airport",
-            code: "TTU"
-          }
-        ]
+        filteredAirports: []
       }
     },
     mounted() {
       // Initialize with all airports
-      this.filteredAirports = this.moroccanAirports;
+      this.filteredAirports = this.airportsList;
     },
     methods: {
       filterAirports() {
         if (!this.searchValue) {
-          this.filteredAirports = this.moroccanAirports;
+          this.filteredAirports = this.airportsList;
           return;
         }
         
         const search = this.searchValue.toLowerCase();
-        this.filteredAirports = this.moroccanAirports.filter(airport => 
+        this.filteredAirports = this.airportsList.filter(airport => 
           airport.city.toLowerCase().includes(search) ||
           airport.name.toLowerCase().includes(search) ||
           airport.code.toLowerCase().includes(search)

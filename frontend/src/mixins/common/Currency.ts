@@ -15,6 +15,7 @@ export default {
         return this.getCurrencySymbol(this.selectedCurrency);
       },
       availableCurrencies(){
+        if(!this.currencies) return [];
         const codes = Object.keys(this.currencies)
         codes.unshift("MAD");
         return codes.map(e=>{return {"name":this.getCurrencySymbol(e),"code":e};});
