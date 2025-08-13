@@ -2,6 +2,8 @@ package com.fasttrack.utils.services;
 
 import com.fasttrack.config.EmailConfig;
 import com.fasttrack.exceptions.ValidationException;
+import com.fasttrack.utils.StringUtils;
+import jakarta.mail.Address;
 import jakarta.mail.Message;
 import jakarta.mail.Session;
 import jakarta.mail.Transport;
@@ -20,7 +22,7 @@ import java.util.List;
 public class EmailService {
     private final EmailConfig emailConfig;
 
-    public boolean sendEmailBCC(List<String> emails, String body, String subject) {
+    public boolean sendEmailBCC(List<String> emails, String body, String subject,String replyTo) {
         try {
             Session session = emailConfig.buildSession();
             MimeMessage message = new MimeMessage(session);
@@ -33,12 +35,19 @@ public class EmailService {
             for (String email : emails) {
                 message.addRecipient(Message.RecipientType.BCC, new InternetAddress(email));
             }
+            if (!StringUtils.isEmpty(replyTo)) {
+                message.setReplyTo(new Address[]{ new InternetAddress(replyTo) });
+            }
             message.setContent(multipart);
             Transport.send(message);
             return true;
         } catch (Exception e) {
             throw new ValidationException("email.not.sent",e);
         }
+    }
+
+    public boolean sendEmailBCC(List<String> emails, String body, String subject) {
+        return sendEmailBCC(emails,body,subject,null);
     }
 
     public boolean sendEmailBCC(String email, String body, String subject) {

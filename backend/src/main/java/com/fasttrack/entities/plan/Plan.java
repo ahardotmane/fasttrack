@@ -1,7 +1,6 @@
 package com.fasttrack.entities.plan;
 
-import com.fasttrack.utils.converters.StringListColonConverter;
-import com.fasttrack.utils.converters.StringListConverter;
+import com.fasttrack.utils.converters.jpa.StringListConverter;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

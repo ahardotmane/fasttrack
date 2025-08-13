@@ -90,6 +90,7 @@ declare module 'vue' {
     InputIcon: typeof import('primevue/inputicon')['default']
     InputMask: typeof import('primevue/inputmask')['default']
     InputNumber: typeof import('primevue/inputnumber')['default']
+    InputOtp: typeof import('primevue/inputotp')['default']
     InputText: typeof import('primevue/inputtext')['default']
     InternalImage: typeof import('./src/components/common/InternalImage.vue')['default']
     KeyIcon: typeof import('./src/components/icons/sidebar/KeyIcon.vue')['default']

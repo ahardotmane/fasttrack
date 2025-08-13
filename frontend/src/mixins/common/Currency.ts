@@ -48,6 +48,12 @@ export default {
             } catch {
                 return code;
             }
+        },
+        getPrice(price){
+            if("MAD"===this.selectedCurrency)
+                return price;
+            if(!this.currencies||!this.currencies[this.selectedCurrency]) return price;
+            return price*this.currencies[this.selectedCurrency];
         }
     }
 };

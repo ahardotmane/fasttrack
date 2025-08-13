@@ -22,4 +22,6 @@ public interface UserService {
     UserResponse toggleUserStatus(Integer userId);
     PageDetails getUsers(Integer page, Integer size);
     UserProfileResponse getMyProfile();
+    void askResetPassword(AskResetPasswordRequest request);
+    void resetPassword(ResetPasswordRequest request);
 }

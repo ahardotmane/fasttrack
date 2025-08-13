@@ -3,7 +3,6 @@ package com.fasttrack.entities.support;
 import com.fasttrack.entities.audit.AbstractAudit;
 import com.fasttrack.entities.booking.Booking;
 import com.fasttrack.utils.CollectionsUtil;
-import com.fasttrack.utils.converters.StringListColonConverter;
 import com.fasttrack.utils.enumeration.TicketStatus;
 import com.fasttrack.utils.enumeration.TicketType;
 import jakarta.persistence.*;

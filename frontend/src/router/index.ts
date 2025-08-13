@@ -30,6 +30,8 @@ import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
+import SignUp from '@/views/SignUp.vue';
+import ResetPassword from '@/views/ResetPassword.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -194,6 +196,18 @@ const router = baseUrl => {
         path: '/login',
         name: 'Login',
         component: Login,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/reset/password',
+        name: 'ResetPassword',
+        component: ResetPassword,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/signup',
+        name: 'SignUp',
+        component: SignUp,
         meta: { preventAuth: true }
       },
       {
