@@ -1,10 +1,5 @@
-import { ContextService } from '@/services/ContextService'
-import NotificationService from "@/services/common/NotificationService";
-import type { Axios } from "axios";
-import type { Router } from "vue-router";
-import type HttpCallback from '@/utils/HttpCallback'
-import blogs from './demoData/blogs.json';
-import {$t } from "@/plugins/i18n";
+import { ContextService } from '@/services/ContextService';
+import type HttpCallback from '@/utils/HttpCallback';
 import { BLOGS_PATH } from '@/settings/backend-routes';
 import axiosStorageInstance from '@/plugins/axios-storage';
 

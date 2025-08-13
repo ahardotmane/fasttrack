@@ -12,4 +12,5 @@ public class DashboardStatisticResponse {
     private Map<Month,Long> year;
     private Map<String,Long> users;
     private Map<String,LabelValue<Long>> tickets;
+    private Map<String,Long> plans;
 }

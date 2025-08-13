@@ -43,6 +43,19 @@
           </router-link>
         </div>
 
+        <Select  :modelValue="selectedCurrency"  v-if="!$vuetify.display.smAndDown" :options="availableCurrencies"  optionLabel="name" optionValue="code" class="select-without-border" @update:modelValue="setSelectedCurrency">
+          <template #value="slotProps">
+            <div class="currency-selector">{{getCurrencySymbol(slotProps.value)}}</div>
+          </template>
+          <template #option="slotProps">
+            <div class="flex items-center gap-small">
+              <span>{{slotProps.option.name}}</span>
+              <span>{{ $t("CURRENCIES."+slotProps.option.code) }}</span>
+            </div>
+          </template>
+        </Select>
+        
+
         <!-- Language Chooser (Desktop) -->
         <Select 
           v-model="selectedLanguage" 
@@ -51,7 +64,7 @@
           optionLabel="name" 
           optionValue="code"
           :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')" 
-          class="language-chooser only-flag-select"
+          class="language-chooser select-without-border"
           @update:modelValue="modifyLocale"
         >
           <template #value="slotProps">
@@ -131,7 +144,28 @@
         </router-link>
 
         <!-- Language Chooser (Mobile) -->
-        <div class="mobile-language-container">
+        <div class="mobile-selectors-container">
+          <Select :modelValue="selectedCurrency" :options="availableCurrencies"  optionLabel="name" optionValue="code" class="mobile-language-chooser" @update:modelValue="(val)=>{setSelectedCurrency(val);showMobile=false;}">
+            <template #value="slotProps">
+              <div v-if="slotProps.value" class="flex items-center gap-small">
+                <span  class="mr-2" style="font-size: 16px;">{{getCurrencySymbol(slotProps.value)}}</span>
+                <span>{{ $t("CURRENCIES."+slotProps.value) }}</span>
+              </div>
+              <span v-else>
+                {{ $t('CURRENCIES.SELECT_CURRENCY') }}
+              </span>
+            </template>
+            <template #option="slotProps">
+              <div class="flex items-center gap-small">
+                <span>{{slotProps.option.name}}</span>
+                <span>{{ $t("CURRENCIES."+slotProps.option.code) }}</span>
+              </div>
+            </template>
+            <template #dropdownicon>
+              <i class="pi pi-money-bill" />
+            </template>
+          </Select>
+
           <Select
             v-model="selectedLanguage"
             :options="languages"
@@ -150,7 +184,7 @@
                 <span>{{ $t(getLanguageName(slotProps.value)) }}</span>
               </div>
               <span v-else>
-                Select Language
+                {{ $t('LANGUAGES.SELECT_PLACEHOLDER') }}
               </span>
             </template>
             <template #option="slotProps">
@@ -190,10 +224,8 @@
 import SessionService from '@/services/common/SessionService'
 import ButtonScrollTop from '@/components/app/ButtonScrollTop.vue'
 import Select from 'primevue/select';
-import Languages from '@/mixins/common/Languages';
 
 export default {
-  mixins:[Languages],
   props: {
     hideLogin: {
       type: Boolean,
@@ -238,7 +270,7 @@ export default {
 }
 
 .nb-container {
-  max-width: 1200px !important;
+  max-width: 1500px !important;
   justify-content: space-between;
   padding: 15px 20px;
   height: 80px;
@@ -389,9 +421,12 @@ a.router-link-active.nb-link {
   font-size: 15px;
 }
 
-.mobile-language-container {
+.mobile-selectors-container {
   padding: 0 20px;
   margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .mobile-language-chooser {
@@ -451,5 +486,20 @@ a.router-link-active.nb-link {
   .md\:w-32 {
     width: 8rem;
   }
+}
+.currency-selector{
+  color: var(--fs-primary-color);
+  border-radius: 50%;
+  border: 1px solid var(--fs-primary-color);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.6s ease-in;
+}
+.currency-selector:hover{
+  color: white!important;
+  background-color: var(--fs-primary-color)!important;
 }
 </style>

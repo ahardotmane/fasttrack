@@ -2,7 +2,9 @@ package com.fasttrack.services.imp;
 
 import com.fasttrack.models.LabelValue;
 import com.fasttrack.models.jpadto.MapWrapper;
+import com.fasttrack.models.r2objects.PlanDescription;
 import com.fasttrack.models.response.DashboardStatisticResponse;
+import com.fasttrack.models.response.PlanResponse;
 import com.fasttrack.repositories.BookingRepository;
 import com.fasttrack.repositories.TicketRepository;
 import com.fasttrack.repositories.UserRepository;
@@ -10,6 +12,7 @@ import com.fasttrack.services.StatisticService;
 import com.fasttrack.utils.enumeration.BookingStatus;
 import com.fasttrack.utils.enumeration.TicketStatus;
 import com.fasttrack.utils.services.LocaleService;
+import com.fasttrack.utils.services.PlansDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,11 +28,13 @@ public class StatisticServiceImp implements StatisticService {
     private final UserRepository userRepository;
     private final TicketRepository ticketRepository;
     private final LocaleService localeService;
+    private final PlansDetailsService plansDetailsService;
 
 
     @Override
     public DashboardStatisticResponse getDashboardStatistics() {
         DashboardStatisticResponse out = new DashboardStatisticResponse();
+        out.setPlans(formatPlan(bookingRepository.countByPlan()));
         out.setStatuses(formatStatusBooking(bookingRepository.countByStatus()));
         out.setYear(formatYearBooking(bookingRepository.countByMonthInCurrentYear()));
         out.setUsers(formatUserData(userRepository.countByStatus()));
@@ -79,6 +84,21 @@ public class StatisticServiceImp implements StatisticService {
 
         out.put(localeService.getMessage("ACTIVE"), active);
         out.put(localeService.getMessage("INACTIVE"), inactive);
+        return out;
+    }
+
+    private Map<String,Long> formatPlan(List<MapWrapper<String,Long>> data){
+        Map<String, PlanDescription> plans = plansDetailsService.getPlansDetails();
+        Map<String, Long> out = new HashMap<>();
+        Map<String,Long> fetched = MapWrapper.toMap(data);
+        if(plans==null)
+            return fetched;
+        for(Map.Entry<String,PlanDescription> entry : plans.entrySet()){
+            Long value = 0l;
+            if(fetched.containsKey(entry.getKey()))
+                value = fetched.get(entry.getKey());
+            out.put(entry.getValue().getTitle(),value);
+        }
         return out;
     }
 

@@ -15,7 +15,7 @@
               <span class="p-input-icon-left">
                 <Dropdown
                   v-model="selectedAirport"
-                  :options="airports"
+                  :options="airportsList"
                   optionLabel="name"
                   :placeholder="$t('BOOKING.AIRPORT')"
                   class="dropdown-first bg-white"
@@ -145,14 +145,6 @@ export default {
       passengerCount: 1,
       childrenCount: 0,
       showPassengerDropdown: false,
-
-      airports: [
-        { name: 'JFK - New York', code: 'JFK' },
-        { name: 'LAX - Los Angeles', code: 'LAX' },
-        { name: 'LHR - London Heathrow', code: 'LHR' },
-        { name: 'CDG - Paris Charles de Gaulle', code: 'CDG' },
-        { name: 'DXB - Dubai International', code: 'DXB' }
-      ],
 
       serviceTypes: [
         { name: this.$t('BOOKING.ARRIVAL'), code: 'ARR' },

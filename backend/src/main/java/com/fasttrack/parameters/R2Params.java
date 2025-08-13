@@ -13,6 +13,8 @@ public class R2Params {
     private String settingsFilename;
     @Value("${bucket.currency.filename}")
     private String currencyFilename;
+    @Value("${bucket.plans.filename}")
+    private String plansFilename;
     @Value("${bucket.blog.folder}")
     private String blogFolder;
     @Value("${bucket.assets.folder}")

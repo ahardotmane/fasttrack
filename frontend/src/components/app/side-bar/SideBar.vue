@@ -41,7 +41,7 @@ export default {
     haveRight(list) {
       if (!list) return true;
       for (let el of list) {
-        if (this.rightsList.includes(el))
+        if (this.rights.includes(el))
           return true;
       }
       return false;
@@ -49,7 +49,7 @@ export default {
     excludedRight(list) {
       if (!list) return false;
       for (let el of list) {
-        if (this.rightsList.includes(el))
+        if (this.rights.includes(el))
           return true;
       }
       return false;
