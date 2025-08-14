@@ -19,7 +19,7 @@ export default {
         return this.errorBlogs;
       },
       loading(){
-        return this.loadingBlogs;
+        return this.loadingBlogs && this.fetchedBlogs==null;
       }
     },
     methods: {
