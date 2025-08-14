@@ -303,10 +303,6 @@ export default {
   width: 100%;
 }
 
-.login-logo{
-  max-width: 500px!important;
-}
-
 .return-btn-login {
     position: absolute;
     z-index: 100;

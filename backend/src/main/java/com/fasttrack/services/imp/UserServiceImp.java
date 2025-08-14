@@ -249,7 +249,7 @@ public class UserServiceImp implements UserService {
         params.put("labelFooterNote", localeService.getMessage("signup.label.footer.note"));
 
         try {
-            return templateEngine.renderFile("signup_welcome.vm", params);
+            return templateEngine.renderFile("signup_welcome.html", params);
         } catch (IOException e) {
             throw new ValidationException("template.not.rendered", e);
         }

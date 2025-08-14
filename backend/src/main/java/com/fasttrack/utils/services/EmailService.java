@@ -56,7 +56,7 @@ public class EmailService {
     }
 
     @Async
-    public boolean sendEmailBCCAsync(String email, String body, String subject) {
-        return sendEmailBCC(Collections.singletonList(email),body,subject);
+    public void sendEmailBCCAsync(String email, String body, String subject) {
+        sendEmailBCC(Collections.singletonList(email),body,subject);
     }
 }
