@@ -84,13 +84,13 @@
 
 <script>
 import BlogService from "@/services/business/BlogService";
+import Blogs from '@/mixins/common/Blogs';
 
 export default {
+  mixins:[Blogs],
   name: 'BlogCarousel',
   data() {
     return {
-      blogs: [],
-      blogService:new BlogService(this),
       currentIndex: 0,
       cardsToShow: 2,
       // Drag functionality
@@ -125,22 +125,6 @@ export default {
     window.removeEventListener('resize', this.handleResize)
   },
   methods: {
-    fetchBlogs() {
-      this.blogService.getBlogs({
-        beforeSend: () => {
-          
-        },
-        onSuccess: (data) => {
-          this.blogs = data.slice(0,6);
-        },
-        onError: (error) => {
-          
-        },
-        onComplete: () => {
-          
-        }
-      });
-    },
     checkMobile() {
       this.isMobile = window.innerWidth <= 768
       // Keep cardsToShow as 2 for desktop, 1 for mobile
@@ -230,18 +214,18 @@ export default {
   transition: none;
 }
 .blog-card {
-  width: calc(50vw - 20px);
-  min-width: calc(50vw - 20px);
-  max-width: calc(50vw - 20px);
+  width: calc(50% - 20px);
+  min-width: calc(50% - 20px);
+  max-width: calc(50% - 20px);
   margin: 0 10px;
   flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
   .blog-card {
-    width: calc(35vw - 20px);
-    min-width: calc(35vw - 20px);
-    max-width: calc(35vw - 20px);
+    width: calc(35% - 20px);
+    min-width: calc(35% - 20px);
+    max-width: calc(35% - 20px);
   }
 }
 

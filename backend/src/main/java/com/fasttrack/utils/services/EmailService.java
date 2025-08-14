@@ -59,4 +59,14 @@ public class EmailService {
     public void sendEmailBCCAsync(String email, String body, String subject) {
         sendEmailBCC(Collections.singletonList(email),body,subject);
     }
+
+    @Async
+    public void sendEmailBCCAsync(List<String> emails, String body, String subject) {
+        sendEmailBCC(emails,body,subject,null);
+    }
+
+    @Async
+    public void sendEmailBCCAsync(List<String> emails, String body, String subject,String replyTo){
+        sendEmailBCC(emails,body,subject,replyTo);
+    }
 }
