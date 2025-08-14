@@ -19,6 +19,7 @@ import com.fasttrack.services.UserService;
 import com.fasttrack.utils.CollectionsUtil;
 import com.fasttrack.utils.DateUtils;
 import com.fasttrack.utils.HashUtils;
+import com.fasttrack.utils.ServerUtils;
 import com.fasttrack.utils.builders.PageableBuilder;
 import com.fasttrack.utils.services.EmailService;
 import com.fasttrack.utils.services.LocaleService;
@@ -83,6 +84,11 @@ public class UserServiceImp implements UserService {
             roleRepository.findRolesByCodes(Collections.singletonList(PredefinedRoles.USER_ROLE))
         );
         user = userRepository.save(user);
+        emailService.sendEmailBCCAsync(
+                user.getEmail(),
+                getSignUpBody(user.getFirstName()),
+                localeService.getMessage("signup.email.title")
+        );
         return loggedUserService.generateJWTAuthenticationSuccess(user,httpServletRequest,getPrivileges(user));
     }
 
@@ -158,7 +164,7 @@ public class UserServiceImp implements UserService {
             user = userRepository.save(user);
             emailService.sendEmailBCC(
                     request.getEmail(),
-                    getBody(user.getResetCode()),
+                    getResetBody(user.getResetCode()),
                     String.format(localeService.getMessage("reset.password.title"),user.getResetCode())
             );
         }
@@ -218,7 +224,7 @@ public class UserServiceImp implements UserService {
             throw toThrow;
     }
 
-    private String getBody(String code){
+    private String getResetBody(String code){
         Map<String,Object> params = new HashMap<>();
         params.put("content",localeService.getMessage("reset.password.label"));
         params.put("note",localeService.getMessage("reset.password.note"));
@@ -227,6 +233,25 @@ public class UserServiceImp implements UserService {
             return templateEngine.renderFile("reset.html",params);
         } catch (IOException e) {
             throw new ValidationException("template.not.rendered",e);
+        }
+    }
+
+    private String getSignUpBody(String firstName) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("firstName", firstName);
+        params.put("loginUrl", ServerUtils.generateFullURL("/login"));
+
+        params.put("labelWelcomeTitle", localeService.getMessage("signup.label.welcome.title"));
+        params.put("labelHello", localeService.getMessage("signup.label.hello"));
+        params.put("labelWelcomeBody", localeService.getMessage("signup.label.welcome.body"));
+        params.put("labelGettingStarted", localeService.getMessage("signup.label.getting.started"));
+        params.put("labelLoginButton", localeService.getMessage("signup.label.login.button"));
+        params.put("labelFooterNote", localeService.getMessage("signup.label.footer.note"));
+
+        try {
+            return templateEngine.renderFile("signup_welcome.vm", params);
+        } catch (IOException e) {
+            throw new ValidationException("template.not.rendered", e);
         }
     }
 

@@ -11,7 +11,6 @@ export default class BlogService extends ContextService {
 
   public getBlogs(callback: HttpCallback) {
     callback.beforeSend();
-    this.getApp().blockScreen();
     callback.beforeSend();
     this.axios.get(BLOGS_PATH)
       .then(response => {
@@ -21,7 +20,6 @@ export default class BlogService extends ContextService {
         callback?.onError(error);
       })
       .finally(() => {
-        this.getApp().releaseScreen();
         callback.onComplete();
       });
   }

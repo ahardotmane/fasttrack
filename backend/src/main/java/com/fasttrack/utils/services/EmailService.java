@@ -12,6 +12,7 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -51,6 +52,11 @@ public class EmailService {
     }
 
     public boolean sendEmailBCC(String email, String body, String subject) {
+        return sendEmailBCC(Collections.singletonList(email),body,subject);
+    }
+
+    @Async
+    public boolean sendEmailBCCAsync(String email, String body, String subject) {
         return sendEmailBCC(Collections.singletonList(email),body,subject);
     }
 }
