@@ -25,6 +25,20 @@ export default class BookingService extends ContextService {
     );
   };
 
+  public getMyBooking(callback: HttpCallback){
+    this.getApp().blockScreen();
+    callback.beforeSend();
+    this.axios.get(`${BOOKINGS_PATH}/my-booking`).then(response => {
+        callback.onSuccess(response.data.length > 0 ? response.data : booking); 
+      }).catch(error => {   
+        callback.onError(error);
+      }).finally(() => {
+        this.getApp().releaseScreen();
+        callback.onComplete();
+      }
+    );
+  }
+
   public toggleActive(id: number, isActive: boolean, callback: HttpCallback) {
     this.getApp().blockScreen();
     this.axios.patch(`${BOOKINGS_PATH}/${id}/active`, null, {

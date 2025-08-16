@@ -81,6 +81,15 @@ export default [
     "svg": 'TicketsIcon',
     "application": ['CT'],
     "children": []
+  },
+  {
+    "title": $t("TICKETS.OPEN_TICKET"),
+    "path": "/tickets",
+    "icons":'',
+    "roles": [],
+    "svg": 'OpenTicketIcon',
+    "application": ['CT'],
+    "children": []
   }
 ]
   

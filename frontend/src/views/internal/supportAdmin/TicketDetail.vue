@@ -19,7 +19,7 @@
         <div class="d-flex flex-wrap gap-2">
           <Tag :value="ticket.typeLabel" severity="secondary" rounded />
           <Tag :value="ticket.statusLabel" severity="info" rounded />
-          <FloatLabel class="w-full ms-1 md:w-56" variant="on">
+          <FloatLabel v-if="ticket.status!=='CLOSED'"  class="w-full ms-1 md:w-56" variant="on">
             <Select inputId="status" v-model="newTicketStatus" :options="ticketStatus" optionLabel="label" 
             optionValue="value" 
             fluid 
@@ -108,7 +108,7 @@
           :label="file.name"
           icon="mdi mdi-paperclip"
           class="attachment-chip rounded-pill cursor-pointer"
-          @click="openLink(generateR2Link(file.link))"
+          @click="downloadAssets(file.link)"
         />
       </div>
       <div v-else class="text-muted small">
@@ -119,24 +119,27 @@
     <div class="row g-4 mb-2">
       <div class="col-lg-12">
         <div class="section-card p-3">
-          <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2 ">
             <h6 class="mb-0">{{ $t('TICKETS.COMMENT') }}</h6>
             <Badge :value="(ticket.comments && ticket.comments.length) || 0" size="large" severity="secondary" class="rounded-pill" />
           </div>
-          <ScrollPanel style="width: 100%; height: 400px">
-            <div v-if="ticket.comments && ticket.comments.length">
+            <div v-if="ticket.comments && ticket.comments.length" class="mb-3">
+              <ScrollPanel style="width: 100%; height: 400px">
               <div
-                v-for="comment in ticket.comments"
-                :key="comment.id"
-                class="comment-item rounded-3 p-3 mb-3"
-              >
+                  v-for="comment in ticket.comments"
+                  :class="{
+                    'my-comment': currentUsername === comment.creator?.email
+                  }"
+                  :key="comment.id"
+                  class="comment-item rounded-3 p-3 mb-3 w-50"
+                >
                 <div class="d-flex">
                   <Avatar
                     class="me-3 flex-shrink-0"
                     :label="(comment.creator?.firstName || 'U').charAt(0)"
                     size="large"
                   />
-                  <div class="w-100 rounded-3">
+                  <div class="rounded-3">
                     <div class="fw-semibold">{{ comment.creator.lastName + ' ' + comment.creator.firstName }}</div>
                     <div class="text-muted small mb-2">{{ formatDate(comment.time) }}</div>
                     <div class="text-body mb-2">{{ comment.comment }}</div>
@@ -148,19 +151,19 @@
                         :label="cf.name"
                         icon="mdi mdi-link-variant"
                         class="attachment-chip rounded-pill cursor-pointer"
-                        @click="openLink(generateR2Link(cf.link))"
+                        @click="downloadAssets(cf.link)"
                       />
                     </div>
                   </div>
                 </div>
               </div>
+              </ScrollPanel>
             </div>
             <div v-else>
               <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
             </div>
-          </ScrollPanel>
-          <Divider class="my-3" />
-          <div class="d-flex flex-column gap-2" style="width: 100%;">
+          <Divider class="my-3 mt-12" />
+          <div v-if="ticket.status !=='CLOSED'" class="d-flex flex-column gap-2" style="width: 100%;">
             <Textarea
               v-model="newCommentForm.comment"
               rows="4"
@@ -265,9 +268,13 @@ import { formatDate as formatDateUtil, appendDataToForm, paginateData } from '@/
 import ViewBookingDetails from '../Dialog/ViewBookingDetails.vue';
 import GoBackBtn from '@/components/buttons/GoBackBtn.vue';
 import { $t } from '@primevue/themes';
+import User from '@/mixins/user/User';
+import { BASE_URL } from '@/config/env';
+import { ASSETS_PATH } from '@/settings/backend-routes';
 
 export default {
   name: 'TicketDetail',
+  mixins: [User],
   components: {
     TicketDetailSkeleton,
     Tag,
@@ -345,7 +352,7 @@ export default {
     },
     saveData() {
       this.submitted = true;
-      if (!this.newCommentForm.comment || !this.newCommentForm.comment.trim()) return;
+      if (!this.newCommentForm.comment || !this.newCommentForm.comment.trim() || this.ticket.status === 'CLOSED') return;
 
       const id = this.$route.params.id;
       const formData = appendDataToForm(new FormData(), this.newCommentForm);
@@ -370,6 +377,7 @@ export default {
       this.$refs.dialogOpenBookingRef.consultBooking(booking);
     },
     onStatusChange(value) {
+      if(this.ticket.status === 'CLOSED') return;
       notificationService.confirm(this.$t('TICKETS.CONFIRM_CHANGE_STATUS'), {
         done: () => {
           this.ticketService.updateTicketStatus(this.ticket.id, value.value, {
@@ -377,6 +385,7 @@ export default {
             onSuccess: (updated) => {
               this.ticket.status = updated.status;
               this.ticket.statusLabel = updated.statusLabel;
+              this.ticket = {...this.ticket, ...updated};
               notificationService.success(this.$t('TICKETS.STATUS_UPDATE_SUCCESS'));
             },
             onError: (error) => {},
@@ -387,10 +396,16 @@ export default {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
         }
       });
+    },
+    downloadAssets(key){
+      window.open(`${BASE_URL}${ASSETS_PATH}/download?key=${key}`,"_blank");
     }
   },
   created() {
     this.fetchTicket();
+  },
+  mounted(){
+    console.log("Nom d’utilisateur actuel :", this.currentUsername);
   }
 };
 </script>
@@ -438,4 +453,9 @@ export default {
 
 .cursor-pointer { cursor: pointer; }
 
+.my-comment {
+  background: #d4f8d4 !important;
+  float: right !important;
+  border: 1px solid #e8eef7;
+}
 </style>

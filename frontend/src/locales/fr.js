@@ -30,8 +30,7 @@ export default {
     CONFIRMATION_PASSWORD: 'Confirmation du mot de passe',
     CHAMP_EMAIL_VIDE: 'Le champ email est vide',
     EMAIL_INVALIDE: 'Email invalide',
-    PASSWORD_INVALIDE:
-      'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule, 1 minuscule, 1 chiffre et ≥ 5 caractères distincts',
+    PASSWORD_INVALIDE:'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule, 1 minuscule, 1 chiffre et ≥ 5 caractères distincts',
     CONFIRMATION_ERROR: 'Les mots de passe ne correspondent pas',
     CONFIRM_DESACTIVATE_USER: 'Voulez-vous vraiment désactiver ce compte ?',
     CONFIRM_ACTIVATE_USER: 'Voulez-vous vraiment activer ce compte ?',
@@ -39,6 +38,11 @@ export default {
     ADDED_SUCCES: 'Utilisateur ajouté avec succès',
     ERROR_FETCHING_USERS: 'Échec du chargement des utilisateurs. Veuillez réessayer ultérieurement.',
     ERROR_MODIFYING_USER: 'Une erreur s\'est produite lors de la modification de l\'utilisateur',
+    CHANGE_PASSWORD: 'Changement de mon mot de passe',
+    NO_IDENTICAL_PASSWORD: 'Les mots de passe ne sont pas identiques',
+    NEW_PASSWORD: 'Nouveau mot de passe',
+    CONFIRM_NEW_PASSWORD: 'Confirmer le nouveau mot de passe',
+    PASSWORD_CHANGED: 'Le mot de passe est changé avec succés'
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -169,8 +173,8 @@ export default {
     TYPE: 'Le type est obligatoire',
     EMAIL_FORMAT: 'Email erroné!',
     INVALID_CODE: 'Le libellé doit contenir un mot seulement',
-    TITLE: 'Le titre est obligatoire',
     DESCRIPTION: 'La description est obligatoire',
+    TITLE: 'Le titre est obligatoire',
     META_TITLE: 'Le titre des métadonnées est obligatoire',
     META_DESCRIPTION: 'La description des métadonnées est obligatoire',
     TAG: 'Le tag est obligatoire',
@@ -488,6 +492,7 @@ export default {
   },
   TICKETS: {
     TITLE: "Tickets", 
+    TITRE: "Titre",
     ADD: "Ajouter un ticket",
     MODIFICATION: "Modifier un ticket",  
     DETAIL: "Détail du ticket",
@@ -516,7 +521,9 @@ export default {
     COMMENT_ADD_SUCCESS: 'Le commentaire a été ajouté avec succès',
     STATUS_UPDATE_SUCCESS: 'Le statut est changé avec succés',
     CHANGE_STATUS_LABEL: 'Changer le statut',
-    CONFIRM_CHANGE_STATUS: 'Êtes-vous sûr de bien vouloir changer le statut de ce ticket?'
+    CONFIRM_CHANGE_STATUS: 'Êtes-vous sûr de bien vouloir changer le statut de ce ticket?',
+    OPEN_TICKET: 'Ouvrir un Ticket',
+    TICKET_CREATED: 'Ticket Créé avec succés.'
   },
   DASHBOARD: {
     TITLE: "Tableau de bord",
@@ -539,8 +546,9 @@ export default {
     USERS_CHART_TITLE: "Statistiques des utilisateurs",
     MONTHLY_ACTIVITY_CHART_TITLE: "Statistiques d'activité mensuelle",
     PLANS_CHART_TITLE: 'Répartition des types de plan'
-  }
   },
+  
+  
   CURRENCIES:{
     MAD: "Dirham marocain",
     GBP: "Livre sterling britannique",

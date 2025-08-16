@@ -18,6 +18,7 @@ import BlankIconBtn from '@/components/buttons/icons/BlankIconBtn.vue';
 import OutlinedPrimaryIconBtn from '@/components/buttons/icons/outlined/OutlinedPrimaryIconBtn.vue';
 import OutlinedPurpleBtn from '@/components/buttons/icons/outlined/OutlinedPurpleBtn.vue';
 import ActiveBtn from '@/components/buttons/ActiveBtn.vue';
+import ResetPasswordBtn from './buttons/ResetPasswordBtn.vue';
 
 import LoaderOverlay from '@/components/loaders/LoaderOverlay.vue';
 import WarningError from '@/components/warning/WarningError.vue';
@@ -155,6 +156,10 @@ const components:any[]=[
         name:"ActiveBtn",
         component:ActiveBtn
     },
+    {
+        name:"ResetPasswordBtn",
+        component:ResetPasswordBtn
+    }
 ];
 
 export default components;

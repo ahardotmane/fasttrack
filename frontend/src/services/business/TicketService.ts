@@ -60,4 +60,18 @@ export default class TicketService extends ContextService {
     });
   }
 
+  public openTicket(ticket: any, callback: HttpCallback){
+    this.getApp().blockScreen();
+    callback?.beforeSend(); 
+    this.axios.post(`${TICKETS_PATH}`, ticket, {
+      headers: {  'Content-Type': 'multipart/form-data' }
+    })
+    .then(response => {callback?.onSuccess(response.data)})
+    .catch(error => {callback?.onError(error)})
+    .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+    });
+  }
+
 }

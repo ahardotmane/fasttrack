@@ -31,6 +31,7 @@ import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
 import TicketDetail from '@/views/internal/supportAdmin/TicketDetail.vue';
+import OpenTicket from '@/views/internal/supportAdmin/OpenTicket.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -157,6 +158,15 @@ const router = baseUrl => {
             component: TicketDetail,
             meta: {
               title: $t('TICKETS.DETAIL'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/tickets',
+            name:'OpenTicket',
+            component: OpenTicket,
+            meta: {
+              title: $t('TICKETS.OPEN_TICKET'),
               roles: (roles)=>true
             },
           }

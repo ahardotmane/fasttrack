@@ -30,8 +30,7 @@ export default {
     CONFIRMATION_PASSWORD: 'Password confirmation',
     CHAMP_EMAIL_VIDE: 'Email field is empty',
     EMAIL_INVALIDE: 'Invalid email',
-    PASSWORD_INVALIDE:
-      'The password must be at least 8 characters long and contain: 1 uppercase letter, 1 lowercase letter, 1 number, and ≥ 5 distinct characters',
+    PASSWORD_INVALIDE: 'The password must be at least 8 characters long and contain: 1 uppercase letter, 1 lowercase letter, 1 number, and ≥ 5 distinct characters',
     CONFIRMATION_ERROR: 'Passwords do not match',
     CONFIRM_DESACTIVATE_USER: 'Are you sure you want to deactivate this account?',
     CONFIRM_ACTIVATE_USER: 'Are you sure you want to activate this account?',
@@ -39,6 +38,11 @@ export default {
     ADDED_SUCCES: 'User added successfully',
     ERROR_FETCHING_USERS: 'Failed to load users. Please try again later.',
     ERROR_MODIFYING_USER: 'An error occurred while modifying the user',
+    CHANGE_PASSWORD: 'Change my password',
+    NO_IDENTICAL_PASSWORD: 'Passwords do not match',
+    NEW_PASSWORD: 'New password',
+    CONFIRM_NEW_PASSWORD: 'Confirm new password',
+    PASSWORD_CHANGED: 'Password is changed with sucess.'
   },
   PROFILE: {
     PROFILE: 'Profile',
@@ -53,7 +57,7 @@ export default {
     TITLE:'Update Profile',
     TITLE_PASSWORD_UPDATE: 'Update Password',
     PROFILE_UPDATED: 'Profile updated with success.',
-    PASSWORD_CHANGED: 'Password is changed with sucess.'
+    PASSWORD_CHANGED: 'Password changed successfully.'
   },
   ROLE: {
     TITLE: 'Roles',
@@ -500,6 +504,7 @@ export default {
   },
   TICKETS: {
     TITLE: "Tickets", 
+    TITRE: "Title",
     ADD: "Add a ticket",
     MODIFICATION: "Edit a ticket",  
     DETAIL: "Ticket details",
@@ -527,7 +532,9 @@ export default {
     COMMENT_ADD_SUCCESS: 'Comment has been added successfully',
     STATUS_UPDATE_SUCCESS: 'Status has been successfully changed',
     CHANGE_STATUS_LABEL: 'Change status',
-    CONFIRM_CHANGE_STATUS: 'Are you sure you want to change the status of this ticket?'
+    CONFIRM_CHANGE_STATUS: 'Are you sure you want to change the status of this ticket?',
+    OPEN_TICKET: 'Open Ticket',
+    TICKET_CREATED: 'The ticket has been successfully created'
   },
   DASHBOARD: {
     TITLE: "Dashboard",

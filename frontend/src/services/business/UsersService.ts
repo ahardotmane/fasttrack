@@ -125,4 +125,20 @@ export default class UsersService extends ContextService {
       });
   };
 
+  public resetPassword(idUser, data, callback: HttpCallback){
+    this.getApp().blockScreen();
+    callback?.beforeSend();
+    this.axios.patch(`${USERS_PATH}/${idUser}/password`, data)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  }
+
 }
