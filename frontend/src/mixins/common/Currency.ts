@@ -16,7 +16,12 @@ export default {
         return this.getCurrencySymbol(this.selectedCurrency);
       },
       availableCurrencies(){
+<<<<<<< HEAD
         const codes = Object.keys(this.currencies);
+=======
+        if(!this.currencies) return [];
+        const codes = Object.keys(this.currencies)
+>>>>>>> 393d4e8dd00459c1ac4298195f884781459d4bc3
         codes.unshift("MAD");
         return codes.map(e=>{return {"name":this.getCurrencySymbol(e),"code":e};});
       }
@@ -48,6 +53,12 @@ export default {
             } catch {
                 return code;
             }
+        },
+        getPrice(price){
+            if("MAD"===this.selectedCurrency)
+                return price;
+            if(!this.currencies||!this.currencies[this.selectedCurrency]) return price;
+            return price*this.currencies[this.selectedCurrency];
         }
     }
 };

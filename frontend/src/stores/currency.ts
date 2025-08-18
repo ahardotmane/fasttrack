@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 
 export const useCurrency = defineStore('currency', () => {
   const currencies = ref(null);
-  const selectedCurrency = ref("EUR");
+  const selectedCurrency = ref("MAD");
 
   function setCurrencies(data:any) {
     currencies.value=data;

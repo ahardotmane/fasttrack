@@ -1,7 +1,3 @@
-<script setup>
-    import HomeHeader from '@/components/home/HomeHeader.vue';
-</script>
-
 <template>
     <home-header />
     <div class="public-wrapper">
@@ -9,6 +5,18 @@
     </div>
     <footer-component />
 </template>
+
+<script>
+import HomeHeader from '@/components/home/HomeHeader.vue';
+
+export default{
+    components:{HomeHeader},
+    created(){
+        this.fetchPlans();
+        this.fetchPlansDesc();
+    }
+}
+</script>
 
 <style scoped>
     .public-wrapper{

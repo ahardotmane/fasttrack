@@ -1263,3 +1263,8 @@ th{
     align-items: center;
     justify-content: center;
 }
+
+.login-logo{
+  max-width: 100% !important;
+  width: 500px !important;
+}

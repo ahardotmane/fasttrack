@@ -148,11 +148,10 @@ provide('scrollBottom', scrollBottomEmitter);
 </template>
 
 <script lang="ts">
-import Languages from '@/mixins/common/Languages';
 import AssetDialog from '@/components/dialogs/AssetDialog.vue';
 
 export default {
-  mixins: [Notifications,Languages],
+  mixins: [Notifications],
   components: {
     AssetDialog
   },
@@ -179,7 +178,9 @@ export default {
       (async () => {
         await this.rightService.getRights({
           onSuccess: (response) => {
-            this.setRights(response.data);
+            const body = response.data;
+            this.setRights(body?.privileges??[]);
+            this.setCurrentUsername(body?.username??null);
             this.fetchedRightsFinished();
             this.checkAccess();
           },

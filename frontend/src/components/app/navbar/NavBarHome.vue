@@ -89,11 +89,11 @@
 
         <!-- Desktop Login Button -->
         <router-link
-          to="/login"
+          :to="sessionService.isAuthenticated()?'/dashboard':'/login'"
           :class="{ hidden: hideLogin }"
           v-if="!$vuetify.display.smAndDown"
         >
-          <outlined-btn type="primary" class="nav-btn">{{ $t('USER.LOGIN') }}</outlined-btn>
+          <outlined-btn type="primary" class="nav-btn">{{ $t(sessionService.isAuthenticated()?'USER.DASHBOARD':'USER.LOGIN') }}</outlined-btn>
         </router-link>
       </div>
     </nav>
@@ -207,12 +207,12 @@
 
         <!-- Mobile Login Button -->
         <router-link
-          to="/login"
+          :to="sessionService.isAuthenticated()?'/dashboard':'/login'"
           :class="{ hidden: hideLogin }"
           @click="showMobile = false"
         >
           <outlined-btn type="primary" class="mobile-login-btn">{{
-            $t('USER.LOGIN')
+            $t(sessionService.isAuthenticated()?'USER.DASHBOARD':'USER.LOGIN')
           }}</outlined-btn>
         </router-link>
       </div>
@@ -224,10 +224,8 @@
 import SessionService from '@/services/common/SessionService'
 import ButtonScrollTop from '@/components/app/ButtonScrollTop.vue'
 import Select from 'primevue/select';
-import Languages from '@/mixins/common/Languages';
 
 export default {
-  mixins:[Languages],
   props: {
     hideLogin: {
       type: Boolean,

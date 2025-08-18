@@ -1,0 +1,36 @@
+#parse("emailTemplates/layout/header.vm")
+
+<tr>
+    <td style="padding:40px 40px 30px;">
+        <h2 style="font-size:22px; color:#333333; margin-bottom:20px;">$labelWelcomeTitle</h2>
+
+        <p style="font-size:16px; color:#444444; line-height:1.6; margin:0 0 20px;">
+            $labelHello $firstName,
+        </p>
+
+        <p style="font-size:16px; color:#444444; line-height:1.6; margin:0 0 20px;">
+            $labelWelcomeBody
+        </p>
+
+        <p style="font-size:16px; color:#444444; line-height:1.6; margin:0 0 20px;">
+            $labelGettingStarted
+        </p>
+
+        <table cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;">
+            <tr>
+                <td>
+                    <a href="$loginUrl"
+                       style="background-color:#4CAF50; color:white; padding:12px 24px; text-decoration:none; border-radius:5px; display:inline-block;">
+                        $labelLoginButton
+                    </a>
+                </td>
+            </tr>
+        </table>
+
+        <p style="font-size:14px; color:#666666; margin-top:30px;">
+            $labelFooterNote
+        </p>
+    </td>
+</tr>
+
+#parse("emailTemplates/layout/footer.vm")

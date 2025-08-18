@@ -15,6 +15,7 @@ export default {
     FULLNAME: 'Full name',
     EMAIL: 'Email',
     LOGIN: 'Login',
+    DASHBOARD: 'Dashboard',
     PHONE: 'Phone',
     BIRTHDAY: 'Date of birth',
     ROLE: 'Role(s)',
@@ -413,7 +414,18 @@ export default {
       FIRST_NAME: 'First name',
       LAST_NAME: 'Last name',
       EMAIL: 'Email',
-      QUESTION: 'Your question'
+      QUESTION: 'Your question',
+      TITLE_LABEL: "Title",
+      SUBMIT: "Submit",
+      DONE_OPERATION: "Email sent successfully",
+      VALIDATION: {
+        FIRST_NAME_REQUIRED: "First name is required",
+        LAST_NAME_REQUIRED: "Last name is required",
+        EMAIL_REQUIRED: "Email is required",
+        EMAIL_INVALID: "Invalid email address",
+        QUESTION_REQUIRED: "Please enter your question",
+        TITLE_REQUIRED: "Please enter a title"
+      }
     },
     FAQ: {
       TITLE: 'Frequently asked questions',
@@ -444,7 +456,10 @@ export default {
   AUTH: {
     SIGN_IN: 'Sign in',
     SIGN_UP: 'Sign up',
+    RESET_PASSWORD: 'Reset Password',
+    SEND_RESET_REQUEST: "Ask for reset",
     EMAIL: 'Email',
+    CODE: "Code",
     PASSWORD: 'Password',
     FIRST_NAME: 'First name',
     LAST_NAME: 'Last name',
@@ -452,6 +467,7 @@ export default {
     FORGOT_PASSWORD: 'Forgot password?',
     DONT_HAVE_ACCOUNT: "Don't have an account?",
     ALREADY_HAVE_ACCOUNT: 'Already have an account?',
+    REMEMBER_YOUR_PASSWORD: "You remember your credentials?",
     USERNAME_PLACEHOLDER: 'Username',
     PASSWORD_PLACEHOLDER: 'Password',
     OLD_PASSWORD_PLACEHOLDER: 'Old Password',
@@ -459,6 +475,9 @@ export default {
     FIRST_NAME_PLACEHOLDER: 'First name',
     LAST_NAME_PLACEHOLDER: 'Last name',
     EMAIL_PLACEHOLDER: 'Email',
+    NEW_PASSWORD: "New Password",
+    RESET_LINK_SENT: "A password reset link has been sent to your email address.",
+    PASSWORD_RESET_SUCCESS: "Your password has been reset successfully.",
     PASSWORD_STRENGTH: {
       PROMPT: 'Choose a password',
       WEAK: 'Too simple',
@@ -476,7 +495,9 @@ export default {
       CONFIRM_PASSWORD_REQUIRED: 'Password confirmation is required',
       PASSWORDS_NOT_MATCH: 'Passwords do not match',
       OLD_PASSWORD_REQUIRED: 'Old password is required',
-      PASSWORD_WEAK: 'Password must be at least 8 characters long and include a number'
+      PASSWORD_WEAK: 'Password must be at least 8 characters long and include a number',
+      CODE_REQUIRED: "Verification code is required",
+      CODE_INVALID: "Verification code must be 6 digits"
     }
   },
   NAVIGATION: {
@@ -498,7 +519,7 @@ export default {
     noResults: "No airports found matching ",
     POPULAR_PLACES: "Popular Places",
     MOROCCO: "Morocco",
-
+    AVAILABLE_PLACES: "Available Places",
     // Moroccan airports
     cities: {
       casablanca: "Casablanca",

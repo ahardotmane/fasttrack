@@ -22,8 +22,8 @@ import java.util.stream.IntStream;
 @RequiredArgsConstructor
 public class MarketingServiceImp implements MarketingService {
     private final EmailService emailService;
-    private final MailingListRepository mailingListRepository;
     private final TemplateEngine templateEngine;
+    private final MailingListRepository mailingListRepository;
 
     @Override
     public void sendMarketingMail(MarketingRequest request) {

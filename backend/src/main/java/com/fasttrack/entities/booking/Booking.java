@@ -5,7 +5,7 @@ import com.fasttrack.entities.plan.Plan;
 import com.fasttrack.entities.auth.User;
 import com.fasttrack.entities.embeddables.PhoneNumber;
 import com.fasttrack.entities.support.Ticket;
-import com.fasttrack.utils.converters.StringListColonConverter;
+import com.fasttrack.utils.converters.jpa.StringListColonConverter;
 import com.fasttrack.utils.enumeration.BookingStatus;
 import com.fasttrack.utils.enumeration.ServiceType;
 import jakarta.persistence.*;
@@ -13,7 +13,6 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
-import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.util.ArrayList;

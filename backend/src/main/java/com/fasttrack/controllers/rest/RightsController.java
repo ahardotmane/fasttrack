@@ -1,6 +1,8 @@
 package com.fasttrack.controllers.rest;
 
 import com.fasttrack.holders.UserRights;
+import com.fasttrack.mappers.UserMapper;
+import com.fasttrack.models.response.UserDetailsResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +18,10 @@ import org.springframework.web.context.annotation.SessionScope;
 @SessionScope
 public class RightsController {
     private final UserRights userRights;
+    private final UserMapper userMapper;
 
     @GetMapping("/me")
-    public ResponseEntity<UserRights> getMyRights(){
-        return ResponseEntity.ok(userRights);
+    public ResponseEntity<UserDetailsResponse> getMyRights(){
+        return ResponseEntity.ok(userMapper.toResponse(userRights));
     }
 }

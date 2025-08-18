@@ -87,4 +87,16 @@ public class UserController {
     public ResponseEntity<UserProfileResponse> getMyProfile() {
         return ResponseEntity.ok(userService.getMyProfile());
     }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Void> askResetPassword(@RequestBody AskResetPasswordRequest request) {
+        userService.askResetPassword(request);
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/reset-password")
+    public ResponseEntity<Void> resetPassword(@RequestBody ResetPasswordRequest request) {
+        userService.resetPassword(request);
+        return ResponseEntity.ok().build();
+    }
 }
