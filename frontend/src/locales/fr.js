@@ -95,7 +95,9 @@ export default {
     CONFIRM_HIDE: 'Êtes-vous sûr de vouloir masquer cet avis ?',
     CONFIRM_UNHIDE: 'Êtes-vous sûr de vouloir réafficher cet avis ?',
     CONFIRM_DELETE: 'Êtes-vous sûr de vouloir supprimer cet avis ?',
-    CONFIRM_MODIFY: 'Êtes-vous sûr de vouloir modifier cet avis ?'
+    CONFIRM_MODIFY: 'Êtes-vous sûr de vouloir modifier cet avis ?',
+    MODIFIED_SUCCES: 'Commentaire modifié avec succès',
+    NO_FEEDBACK_AVAILABLE: 'Aucun Commentaire disponible pour le moment',
   },
   GLOBAL: {
     ID: 'ID',
@@ -296,6 +298,57 @@ export default {
     FULL_SERVICE: 'Service complet',
     TRUSTED_BY: 'Approuvé par'
   },
+ PRIVACY: {
+  TITLE: 'Politique de confidentialité',
+  DESCRIPTION: 'Cette politique explique comment nous collectons, utilisons et protégeons vos informations personnelles.',
+  SECTIONS: {
+    INTRODUCTION: {
+      TITLE: 'Notre engagement en matière de confidentialité',
+      CONTENT: 'Nous nous engageons à protéger votre vie privée et à garantir que vos informations personnelles sont traitées de manière responsable. Vos données ne seront pas partagées avec des tiers à des fins marketing. Vos données ne seront pas transférées à des organisations externes.'
+    },
+    INFORMATION_COLLECTION: {
+      TITLE: 'Collecte d\'informations',
+      CONTENT: 'Nous pouvons collecter des informations personnelles vous concernant lorsque vous utilisez nos services, notamment votre nom, votre adresse e-mail et vos informations de paiement.'
+    },
+    INFORMATION_USE: {
+      TITLE: 'Utilisation des informations',
+      CONTENT: 'Nous utilisons vos informations personnelles afin de fournir et améliorer nos services, communiquer avec vous et traiter vos transactions.'
+    },
+    INFORMATION_PROTECTION: {
+      TITLE: 'Protection des informations',
+      CONTENT: 'Nous prenons très au sérieux la sécurité de vos informations personnelles. Nous mettons en œuvre des mesures techniques, administratives et physiques raisonnables pour protéger vos données contre tout accès non autorisé, perte, usage abusif ou altération. Bien que nous nous efforcions de protéger vos informations personnelles, aucune méthode de transmission sur Internet ou de stockage électronique n\'est sécurisée à 100 % ; par conséquent, nous ne pouvons pas garantir une sécurité absolue.'
+    },
+    CHANGES: {
+      TITLE: 'Modifications de cette politique',
+      CONTENT: 'Nous pouvons mettre à jour cette politique de confidentialité périodiquement afin de refléter les évolutions de nos pratiques, de la technologie, des exigences légales ou pour d\'autres raisons. Lorsque cela se produit, nous publions la version mise à jour sur notre site web avec la date de révision. Nous vous encourageons à consulter régulièrement cette page afin de rester informé de la manière dont nous protégeons vos informations.'
+    }
+  },
+  OUR_COMMITMENT: {
+    TITLE: 'Notre engagement en matière de confidentialité',
+    CONTENT: 'Nous sommes engagés à protéger votre vie privée. Vos données, y compris les informations liées à votre mobile, ne seront pas partagées avec des tiers à des fins marketing. Vos données ne seront pas transférées à des organisations externes.'
+  }
+},
+TERMS: {
+  TITLE: 'Conditions générales',
+  CONTENT: 'Veuillez lire attentivement ces conditions générales.',
+  SECTIONS: {
+    PAR1: {
+      CONTENT: 'Nos services ne doivent pas être utilisés comme un moyen d\'éviter les procédures officielles obligatoires lors de la prise en charge des passagers, notamment le contrôle des passeports, le contrôle de sécurité ou le passage en douane.'
+    },
+    PAR2: {
+      CONTENT: 'Les zones d\'immigration et de douane sont des entités indépendantes régies par leurs propres règlements, que vous devez respecter en tout temps. Les passagers sont seuls responsables de la gestion de leurs documents de voyage et de leurs effets personnels dans ces zones.'
+    },
+    PAR3: {
+      CONTENT: 'Veuillez noter que la compagnie aérienne, les autorités douanières et les représentants de notre service agissent indépendamment les unes des autres. En cas de retard, d\'annulation de vol ou de changement dans les réglementations frontalières empêchant un passager d\'embarquer ou d\'entrer dans un pays, ces conditions générales resteront pleinement applicables.'
+    },
+    PAR4: {
+      CONTENT: 'Si un passager est dans l\'impossibilité de voyager et ne peut donc pas utiliser les services réservés, les frais restent non remboursables afin de couvrir les frais d\'aéroport et le temps alloué par notre personnel pour le service prévu.'
+    },
+    PAR5: {
+      CONTENT: 'Nous n\'assumons aucune responsabilité quant aux décisions prises par les compagnies aériennes, les douanes ou les agents d\'immigration. Le niveau d\'assistance que nos représentants peuvent fournir est soumis à l\'autorisation des autorités aéroportuaires, car les règles et la disponibilité des services peuvent varier d\'un aéroport à l\'autre.'
+    }
+  }
+},
   FAST_TRACK: {
     TITLE: 'Trois façons de voyager avec Fast Track',
     DESCRIPTION: 'Nous fournissons trois niveaux de service dans plus de 300 aéroports, répondant aux besoins des passagers de toutes les classes. Veuillez choisir le niveau qui convient le mieux à vos besoins ci-dessous.',
@@ -575,6 +628,9 @@ export default {
     TICKET_STATUS: 'Statut du ticket',
     YOUR_FEEDBACK: 'Votre avis',
     DESCRIPTION: 'Dites-nous en plus',
+    CANCELED_SUCCESS: 'Annulé avec succès.',
+    STATUS_UPDATED: 'Statut mis à jour avec succès.',
+    NO_PRIMARY_PASSENGER: 'Aucun passager principal trouvé.',
   },
   CURRENCY: {
       TITLE: "Devises",

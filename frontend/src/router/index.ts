@@ -15,6 +15,8 @@ import Role from '@/views/internal/roles/Role.vue';
 import Home from '@/views/public/Home.vue';
 import ServicesDetails from '@/views/public/ServicesDetails.vue';
 import CustomerQuestions from '@/views/public/CustomerQuestions.vue';
+import Privacy from '../views/public/Privacy.vue';
+import Terms from '../views/public/Terms.vue';
 import Locations from '@/views/public/Locations.vue';
 import SessionService from '@/services/common/SessionService';
 import Blogs from '@/views/public/Blogs.vue';
@@ -33,6 +35,7 @@ import Currency from '@/views/internal/currency/Currency.vue';
 import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
+
 
 const router = baseUrl => {
   const router = createRouter({
@@ -204,6 +207,11 @@ const router = baseUrl => {
             component: Blogs
           },
           {
+            path: '/terms-conditions',
+            name: 'Terms Conditions',
+            component: Terms,
+          },
+          {
             path: '/articles/:id',
             name: 'Blog Details',
             component: BlogDetails,
@@ -212,6 +220,11 @@ const router = baseUrl => {
             path: '/contact-us',
             name: 'Customer Questions',
             component: CustomerQuestions,
+          },
+          {
+            path: '/privacy-policy',
+            name: 'Privacy Policy',
+            component: Privacy,
           },
           {
             path: '/locations',
