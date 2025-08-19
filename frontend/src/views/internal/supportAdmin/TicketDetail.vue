@@ -186,7 +186,7 @@
             >
               <template #header="{ chooseCallback, files }">
                 <div class="d-flex gap-2">
-                  <Button label="Choose" icon="pi pi-upload" severity="secondary" @click="chooseCallback()" />
+                  <Button :label="$t('GLOBAL.CHOOSE')" icon="pi pi-upload" severity="secondary" @click="chooseCallback()" />
                 </div>
               </template>
               <template #content="{ files }">
@@ -355,8 +355,16 @@ export default {
       if (!this.newCommentForm.comment || !this.newCommentForm.comment.trim() || this.ticket.status === 'CLOSED') return;
 
       const id = this.$route.params.id;
-      const formData = appendDataToForm(new FormData(), this.newCommentForm);
-
+      const formData = new FormData();
+      this.newCommentForm
+      formData.append('comment', this.newCommentForm.comment);
+      formData.append();
+      if (this.newCommentForm.files && this.newCommentForm.files.length > 0) {
+        this.newCommentForm.files.forEach(file => {
+          formData.append("files", file);
+        });
+      }
+      
       this.ticketService.addTicketComment(id, formData, {
         beforeSend: () => {},
         onSuccess: (newComment) => {
@@ -403,9 +411,6 @@ export default {
   },
   created() {
     this.fetchTicket();
-  },
-  mounted(){
-    console.log("Nom d’utilisateur actuel :", this.currentUsername);
   }
 };
 </script>

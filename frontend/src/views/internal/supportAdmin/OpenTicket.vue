@@ -75,9 +75,9 @@
             <label class="form-label">{{ $t('TICKETS.ATTACHMENT') }}</label>
             <FileUpload
               mode="advanced"
-              v-model:files="ticket.files"
               customUpload
               severity="secondary"
+              v-model:files="ticket.files"
               @select="onFileSelect"
               :showChooseButton="true"
               :showUploadButton="false"
@@ -105,12 +105,11 @@
             </FileUpload>
         </div>
 
-        <div class="mb-3">
-            <label for="urgent" class="form-label me-2">{{$t('TICKETS.URGENT')}}</label>
-            <ToggleSwitch v-model="ticket.urgent" id="urgent" :invalid="submitted && ticket.urgent === null" class="form-group"/>
-        </div>
-
-        <div class="mt-4 d-flex justify-content-end">
+        <div class="mt-4 d-flex justify-content-end mb-3">
+          <div>
+            <label for="urgent" class="form-label me-4">{{$t('TICKETS.URGENT')}}</label>
+            <ToggleSwitch v-model="ticket.urgent" id="urgent" :invalid="submitted && ticket.urgent === null" class="form-group me-4"/>
+          </div>
           <SaveIconBtn icon="mdi mdi-check"  @click="saveData">{{ $t('GLOBAL.SAVE') }}</SaveIconBtn>
         </div>
       </div>
@@ -132,7 +131,6 @@ import ScrollPanel from 'primevue/scrollpanel';
 
 import TicketService from '@/services/business/TicketService';
 import notificationService from '@/services/common/NotificationService';
-import { appendDataToForm } from '@/utils/globalFunctions.ts';
 import ViewBookingDetails from '../Dialog/ViewBookingDetails.vue';
 import { $t } from '@primevue/themes';
 import User from '@/mixins/user/User';
@@ -156,47 +154,49 @@ export default {
     },
     data() {
         return {
-            submitted: false,
-            ticketService: new TicketService(this),
-            paramsService: new ParametreService(this),
-            bookingService: new BookingService(this),
-            bookings: [],
-            showSelectBooking: false,
-            ticket: {
-              description: '',
-              title: '',
-              type: '',
-              urgent: false,
-              bookingId: '',
-              files: []
-            },
-            dialogOpenBookingRef: null,
-            ticketTypes: [],
+          submitted: false,
+          ticketService: new TicketService(this),
+          paramsService: new ParametreService(this),
+          bookingService: new BookingService(this),
+          bookings: [],
+          showSelectBooking: false,
+          ticket: {
+            description: '',
+            title: '',
+            type: '',
+            urgent: false,
+            bookingId: '',
+            files: []
+          },
+          dialogOpenBookingRef: null,
+          ticketTypes: [],
         };
     },
     methods: {
         fetchTicketType(){
-            this.paramsService.getTicketTypes({
-                beforeSend: () => {},
-                onSuccess: (response) => { this.ticketTypes = response},
-                onError: () => {},
-                onComplete: () => {}
-            });
+          this.paramsService.getTicketTypes({
+            beforeSend: () => {},
+            onSuccess: (response) => { this.ticketTypes = response},
+            onError: () => {},
+            onComplete: () => {}
+          });
         },
         openConsultBookingDialog(booking) {
-            this.$refs.dialogOpenBookingRef.consultBooking(booking);
+          this.$refs.dialogOpenBookingRef.consultBooking(booking);
         },
         getCurrentUserBooking(){
-            this.bookingService.getMyBooking({
-                beforeSend:() => {},
-                onSuccess: (response) => {this.bookings = response},
-                onError: () => {},
-                onComplete: () => {}
-            });
+          this.bookingService.getMyBooking({
+            beforeSend:() => {},
+            onSuccess: (response) => {this.bookings = response},
+            onError: () => {},
+            onComplete: () => {}
+          });
         },
         onTypeChange() {
             if(this.ticket.type.bookingRequired) {
               this.getCurrentUserBooking();
+            } else {
+              this.ticket.bookingId = '';
             }
             this.showSelectBooking = this.ticket.type.bookingRequired;
         },
@@ -227,20 +227,21 @@ export default {
         },
         saveData() {
             this.submitted = true;
-            const isValid = this.ticket.description && this.ticket.title && this.ticket.type 
-             && this.ticket.files && this.ticket.files.length > 0;
+            const isValid = this.ticket.description && this.ticket.title && this.ticket.type;
             const bookingEmpty = !this.ticket.bookingId && this.ticket.type.bookingRequired;
             if(!isValid || bookingEmpty) return;
-            const newTicket = {
-                description: this.ticket.description,
-                title: this.ticket.title,
-                type: this.ticket.type.value,
-                urgent: this.ticket.urgent,
-                bookingId: this.ticket?.bookingId.id,
-                files: this.ticket.files
+            const formData = new FormData();
+            formData.append('type', this.ticket.type.name);
+            formData.append('title', this.ticket.title);
+            formData.append('description', this.ticket.description);
+            formData.append('urgent', this.ticket.urgent);
+            formData.append('bookingid', this.ticket?.bookingId?.id);
+            if (this.ticket.files && this.ticket.files.length > 0) {
+              this.ticket.files.forEach(file => {
+                formData.append("files", file);
+              });
             }
-            const formData = appendDataToForm(new FormData(), newTicket);
-            this.ticketService.openTicket(formData,
+            this.ticketService.openTicket( formData,
                 {
                     beforeSend: () => {},
                     onSuccess: (response) => {notificationService.success($t('TICKETS.TICKET_CREATED'));},
