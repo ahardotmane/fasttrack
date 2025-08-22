@@ -1,10 +1,7 @@
 <template>
-  <div class="row">
-    <div
-      v-for="(value, code) in currencies"
-      :key="code"
-      class="col-4 currency-col"
-    >
+  <CurrencySkeleton v-if="!currencies" />
+  <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div v-for="(value, code) in currencies" :key="code">
       <CustomCard class="stat-card">
         <template #content>
           <div class="d-flex justify-content-between align-items-start">
@@ -23,7 +20,7 @@
               </h3>
             </div>
             <div class="stat-icon">
-              <span class="mr-2" style="font-size: 26px;">
+              <span style="font-size: 26px;">
                 {{ getCurrencySymbol(code) }}
               </span>
             </div>

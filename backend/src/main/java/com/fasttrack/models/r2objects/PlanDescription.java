@@ -10,5 +10,5 @@ public class PlanDescription implements Serializable {
     private String title;
     private String shortDesc;
     private String desc;
-    private List<String> features;
+    private List<PlanFeatures> features;
 }

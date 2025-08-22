@@ -2,7 +2,7 @@
   <div class="flex flex-col items-center justify-center min-h-screen bg-white p-4">
     <div class="mb-8 text-center">
       <h1 class="text-4xl font-bold text-slate-800 mb-2">{{ $t("ARTICLES.LATEST") }}</h1>
-      <p class="text-slate-600">Explore our featured travel stories and guides</p>
+      <p class="text-slate-600">{{ $t("ARTICLES.EXPLORE_BLOGS") }}</p>
     </div>
 
     <div class="relative w-full max-w-6xl h-96 md:h-[500px] flex items-center justify-center">
@@ -38,7 +38,7 @@
             <!-- Image -->
             <div class="relative h-32 md:h-40 overflow-hidden">
               <img
-                :src="blog.photoUrl"
+                :src="generateR2Link(blog.photoUrl)"
                 :alt="blog.title"
                 class="w-full h-full object-cover"
               />
@@ -59,7 +59,7 @@
                   <line x1="8" y1="2" x2="8" y2="6"/>
                   <line x1="3" y1="10" x2="21" y2="10"/>
                 </svg>
-                {{ formatDate(blog.time) }}
+                {{ formatDateBlog(blog.time) }}
               </div>
 
               <!-- Title -->
@@ -69,7 +69,7 @@
 
               <!-- Description -->
               <p class="text-gray-600 text-sm md:text-base mb-4 line-clamp-1 flex-grow">
-                {{ blog.description }}
+                {{ sanitizeHTML(blog.description) }}
               </p>
 
               <!-- Tags -->
@@ -94,7 +94,7 @@
 
               <!-- Read more -->
               <button class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors mt-auto">
-                Read More
+                {{ $t('ARTICLES.READ_MORE') }}
                 <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18 6-6-6-6"/>
                 </svg>
@@ -158,6 +158,7 @@
 
 <script>
 import Blogs from '@/mixins/common/Blogs';
+import {htmlToMultilineText} from "@/utils/DomUtils"
 
 export default {
   mixins:[Blogs],
@@ -193,14 +194,10 @@ export default {
   created() {
     this.fetchBlogs();
   },
-  mounted() {
-    this.handleResize();
-    window.addEventListener('resize', this.handleResize)
-  },
-  beforeUnmount() {
-    window.removeEventListener('resize', this.handleResize)
-  },
   methods: {
+    sanitizeHTML(text){
+      return htmlToMultilineText(text);
+    },
     nextSlide() {
       this.currentIndex = (this.currentIndex + 1) % this.blogsToShow.length
     },
@@ -210,7 +207,7 @@ export default {
     goToSlide(index) {
       this.currentIndex = index
     },
-    formatDate(dateString) {
+    formatDateBlog(dateString) {
       const date = new Date(dateString)
       return date.toLocaleDateString('en-US', {
         month: 'short',

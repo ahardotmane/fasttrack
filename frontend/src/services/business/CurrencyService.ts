@@ -1,7 +1,6 @@
 import { ContextService } from '@/services/ContextService';
 import axiosStorageInstance from '@/plugins/axios-storage';
 import type HttpCallback from '@/utils/HttpCallback';
-import currency from './demoData/currency.json'
 
 export default class CurrencyService extends ContextService {
   constructor(app: any) {

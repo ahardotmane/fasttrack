@@ -589,7 +589,8 @@ export default {
   ARTICLES: {
     LATEST: "Some Latest Articles",
     READ_MORE: "Read More",
-    SHOW_MORE: "Show more articles"
+    SHOW_MORE: "Show more articles",
+    EXPLORE_BLOGS: "Explore our featured travel stories and guides"
   },
   AIRPORT: {
     title: "World's leading Meet & Greet service",
