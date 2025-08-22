@@ -38,7 +38,8 @@ import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
 import SignUp from '@/views/SignUp.vue';
 import ResetPassword from '@/views/ResetPassword.vue';
 import ReservationPage from '@/views/public/ReservationPage.vue';
-
+import TicketDetail from '@/views/internal/supportAdmin/TicketDetail.vue';
+import OpenTicket from '@/views/internal/supportAdmin/OpenTicket.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -184,6 +185,24 @@ const router = baseUrl => {
             meta: {
               title: $t ('TICKETS.TITLE'),  
               roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/tickets/management/:id',
+            name:'TicketDetail',
+            component: TicketDetail,
+            meta: {
+              title: $t('TICKETS.DETAIL'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/tickets',
+            name:'OpenTicket',
+            component: OpenTicket,
+            meta: {
+              title: $t('TICKETS.OPEN_TICKET'),
+              roles: (roles)=>true
             },
           }
         ]

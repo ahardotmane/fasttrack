@@ -64,5 +64,10 @@
       "label": "Escalated",
       "value": 40
     }
+  },
+  "plans": {
+    "Meet & Greet Service": 10,
+    "Airport Lounge Access": 20,
+    "Fast Track Service": 15
   }
 }

@@ -29,6 +29,7 @@
                                 <th>{{ $t('TICKETS.TYPE') }}</th>
                                 <th>{{ $t('TICKETS.STATUS') }}</th>
                                 <th>{{ $t('TICKETS.URGENT') }}</th>
+                                <th>{{ $t('GLOBAL.ACTION') }}</th>
                             </tr>
                         </thead>
                         <tbody v-if="filterdTickets.length">
@@ -43,7 +44,12 @@
                                 <td><Tag :value="c.typeLabel" severity="info" class="mb-2" rounded></Tag></td>
                                 <td><Tag :value="c.statusLabel"  severity="secondery" class="mb-2" rounded></Tag> </td>
                                 <td><Tag :value="c.urgent ? $t('GLOBAL.YES') : $t('GLOBAL.NO')" :severity="c.urgent ? 'danger' : 'warn'" class="mb-2" rounded></Tag></td>
-                            </tr>
+                                <td>
+                                  <div class="icons-wrapper">
+                                    <ConsultDetailBtn :size="30" @click="openTicketDetail(c.id)"></ConsultDetailBtn>
+                                  </div>
+                                </td>
+                              </tr>
                             </tbody>
                             <tbody v-else>
                             <tr>
@@ -134,7 +140,10 @@ export default {
     },
     onTabChange(value) {
       this.valueList = value;
-    } 
+    },
+    openTicketDetail(idTicket){
+      this.$router.push({ name: 'TicketDetail', params: { id: idTicket } });
+    }
   }, created() {
     this.fetchTickets();
   }
@@ -150,5 +159,10 @@ export default {
   max-width: 100%;
   padding: 2rem;
   font-family: sans-serif;
+}
+
+.icons-wrapper {
+  display: flex;
+  align-items: flex-start;
 }
 </style>

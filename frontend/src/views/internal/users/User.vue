@@ -43,6 +43,7 @@
                   @update:activate="desactivateActivate(index)"
                 />
                 <EditIcon :size="30" @click="openEditUserDialog(user)" />
+                <ResetPasswordBtn :size="30" @click="openResetPwdDialog(user.id)"/>
               </div>
             </td>
           </tr>
@@ -66,7 +67,8 @@
       @add="handleAddUser"
       @update="handleUpdateUser"
     />
-
+    <ResetPasswordDialog ref="resetPwdDialog"
+      @updatePassword="handleResetPwd"/>
   </div>
 </template>
 
@@ -78,14 +80,17 @@ import SkeletonTable from "../CommonSkeleton/SkeletonTable.vue";
 import {$t } from "@/plugins/i18n";
 import UsersService from "@/services/business/UsersService";
 import RoleService from "@/services/business/RoleService";
+import ResetPasswordBtn from "@/components/buttons/ResetPasswordBtn.vue";
+import ResetPasswordDialog from "../Dialog/ResetPasswordDialog.vue";
 
 export default {
   name: 'UserTable',
-  components: {AddUserDialog, SkeletonTable},
-  emits: ['update:activate', 'add', 'update'],
+  components: {AddUserDialog, SkeletonTable, ResetPasswordDialog},
+  emits: ['update:activate', 'add', 'update', 'updatePassword'],
   data() {
     return {
       dialogRef: null,
+      resetPwdDialog: null,
       availableRoles: [],
       active: [
         { value : '', name : $t('GLOBAL.ALL')},
@@ -159,7 +164,7 @@ export default {
               this.paginatedUsers[index].active = data.active; 
               notificationService.success(this.$t('USER.MODIFICATION_SUCCEED'));
             },
-            onError: (error) => { notificationService.error(error.message); }
+            onError: (error) => {}
           });
         }, 
         cancel: () => {
@@ -198,7 +203,7 @@ export default {
         email: data.email,
         active: data.active,
         rolesIds: data.roles.map(role => role.id),
-        rawPassword: data.password
+        //rawPassword: data.password
       };
       this.usersService.editUser(formattedUser, data.id,
         {
@@ -208,12 +213,26 @@ export default {
             );
             notificationService.success(this.$t('USER.MODIFICATION_SUCCEED'));
           },
-          onError: (error) => {
-            notificationService.error(error.message);
-          }
+          onError: (error) => {}
         }
       );
       this.$refs.dialogRef.hide();
+    },
+    openResetPwdDialog(id) {
+      this.$refs.resetPwdDialog.resetPwd(id);
+    },
+    handleResetPwd(data) {
+      this.usersService.resetPassword(
+        data.id, {rawPassword:data.pwd}, {
+          beforeSend: () => {},
+          onSuccess: (response) => {
+            notificationService.success(this.$t('USER.PASSWORD_CHANGED'));
+            this.$refs.resetPwdDialog.hide();
+          },
+          onError: () => {},
+          onComplete: () => {}
+        }
+      );
     }
   },
   created(){
