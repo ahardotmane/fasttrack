@@ -11,14 +11,12 @@
               :multiple="false" 
               :auto="false"
               :customUpload="true"
-              @select="onImageSelect"
+              v-model:files="form.photoUpload"
               :showUploadButton="false"
               :showCancelButton="false"
               :showChooseButton="true"
               class="w-100"
-              chooseLabel="Choose"
-              uploadLabel="Upload"
-              cancelLabel="Cancel"
+              :chooseLabel="$t('GLOBAL.CHOOSE')"
               :invalid="submitted && !form.photoUpload"
               :maxFileSize="1000000"
               :fileLimit="1">
@@ -137,7 +135,6 @@ export default {
       && this.form.tags?.length > 0;
       if (!isValid) return;
       const dataForm = new FormData();
-
       this.blogService.saveAdminBlog(appendDataToForm(dataForm, this.form), {
         onSuccess: (data) => {
           notificationService.success(this.$t('BLOG.CREATED_SUCCES'));

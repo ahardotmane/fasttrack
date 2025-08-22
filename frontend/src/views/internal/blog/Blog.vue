@@ -27,7 +27,7 @@
                             <h6 class="text-muted mb-2">{{ article.meta.title }}</h6>
                             <p class="mb-3">{{ article.meta.description.slice(0, 100) }}  ... </p>
                             <div class="d-flex justify-content-between align-items-center mt-auto fw-semibold">
-                                <span><i class="mdi mdi-clock-outline"></i> {{ daysAgo(article.time) }}</span>
+                                <span><i class="mdi mdi-clock-outline"></i> {{ formatDate(article.time) }}</span>
                                 <span class="mdi mdi-delete-circle" style="cursor: pointer" @click="deleteBlog(article.id)">{{  $t('GLOBAL.DELETE') }}</span>
                                 <span class="mdi mdi-book-edit-outline" style="cursor: pointer" @click="getDetail(article.id)"> {{  $t('BLOG.DETAIL') }}</span>
                             </div>

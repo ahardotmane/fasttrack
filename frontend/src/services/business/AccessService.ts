@@ -1,5 +1,5 @@
-import { ContextService } from '@/services/ContextService'
-import type HttpCallback from '@/utils/HttpCallback'
+import { ContextService } from '@/services/ContextService';
+import type HttpCallback from '@/utils/HttpCallback';
 import access from './demoData/access.json';
 import { ROLES_PATH } from '@/settings/backend-routes';
 

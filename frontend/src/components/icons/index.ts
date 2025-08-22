@@ -54,6 +54,7 @@ import MarketingIcon from "@/components/icons/sidebar/MarketingIcon.vue";
 import BlogIcon from "./sidebar/BlogIcon.vue";
 import TicketsIcon from "./sidebar/TicketsIcon.vue";
 import ChartIcon from "./sidebar/ChartIcon.vue";
+import OpenTicketIcon from "./sidebar/OpenTicketIcon.vue";
 
 export default [
     {name: 'SitemapIcon', component: SitemapIcon},
@@ -111,5 +112,6 @@ export default [
     {name: "TicketsIcon", component: TicketsIcon},
     {name: "ChartIcon", component: ChartIcon},
     {name: "OrdersIcon", component: OrdersIcon},
-    {name: "CurrencyIcon", component: CurrencyIcon}
+    {name: "CurrencyIcon", component: CurrencyIcon},
+    {name: "OpenTicketIcon", component: OpenTicketIcon}
 ]

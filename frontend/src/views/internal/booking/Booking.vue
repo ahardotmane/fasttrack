@@ -80,7 +80,7 @@
                                   @update:activate="desactivateActivate(index)"
                               />
                               <EditBookingBtn :size="30" @click="openEditBookingDialog(booking)" />
-                              <ConsultBookingDetailBtn :size="30" @click="openConsultBookingDialog(booking)"></ConsultBookingDetailBtn>
+                              <ConsultDetailBtn :size="30" @click="openConsultBookingDialog(booking)"></ConsultDetailBtn>
                           </div>
                       </td>
                   </tr>

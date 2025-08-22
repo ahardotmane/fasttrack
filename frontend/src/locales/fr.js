@@ -1,7 +1,7 @@
 export default {
   message: {
     hello: 'Bonjour',
-    welcomeHomePage: 'Bienvenue au {title}'
+    welcomeHomePage: 'Bienvenue au '
   },
   USER: {
     TITLE: 'Utilisateurs',
@@ -30,8 +30,7 @@ export default {
     CONFIRMATION_PASSWORD: 'Confirmation du mot de passe',
     CHAMP_EMAIL_VIDE: 'Le champ email est vide',
     EMAIL_INVALIDE: 'Email invalide',
-    PASSWORD_INVALIDE:
-      'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule, 1 minuscule, 1 chiffre et ≥ 5 caractères distincts',
+    PASSWORD_INVALIDE:'Le mot de passe doit contenir au minimum 8 caractères dont : 1 majuscule, 1 minuscule, 1 chiffre et ≥ 5 caractères distincts',
     CONFIRMATION_ERROR: 'Les mots de passe ne correspondent pas',
     CONFIRM_DESACTIVATE_USER: 'Voulez-vous vraiment désactiver ce compte ?',
     CONFIRM_ACTIVATE_USER: 'Voulez-vous vraiment activer ce compte ?',
@@ -39,6 +38,11 @@ export default {
     ADDED_SUCCES: 'Utilisateur ajouté avec succès',
     ERROR_FETCHING_USERS: 'Échec du chargement des utilisateurs. Veuillez réessayer ultérieurement.',
     ERROR_MODIFYING_USER: 'Une erreur s\'est produite lors de la modification de l\'utilisateur',
+    CHANGE_PASSWORD: 'Changement de mon mot de passe',
+    NO_IDENTICAL_PASSWORD: 'Les mots de passe ne sont pas identiques',
+    NEW_PASSWORD: 'Nouveau mot de passe',
+    CONFIRM_NEW_PASSWORD: 'Confirmer le nouveau mot de passe',
+    PASSWORD_CHANGED: 'Le mot de passe est changé avec succés'
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -70,8 +74,6 @@ export default {
   },
   REVIEWS: {
     TITLE: 'Avis',
-    NONE_YET: "Aucun avis pour le moment",
-    BE_FIRST: "Soyez le premier à donner votre avis",
     OPINION_CLIENT: "Ce que disent nos clients",
     NAME: 'Avis',
     ADD: 'Laisser un avis',
@@ -97,12 +99,9 @@ export default {
     CONFIRM_HIDE: 'Êtes-vous sûr de vouloir masquer cet avis ?',
     CONFIRM_UNHIDE: 'Êtes-vous sûr de vouloir réafficher cet avis ?',
     CONFIRM_DELETE: 'Êtes-vous sûr de vouloir supprimer cet avis ?',
-    CONFIRM_MODIFY: 'Êtes-vous sûr de vouloir modifier cet avis ?',
-    MODIFIED_SUCCES: 'Commentaire modifié avec succès',
-    NO_FEEDBACK_AVAILABLE: 'Aucun Commentaire disponible pour le moment',
+    CONFIRM_MODIFY: 'Êtes-vous sûr de vouloir modifier cet avis ?'
   },
   GLOBAL: {
-    ID: 'ID',
     SEND: 'Envoyer',
     SAVE: 'Enregistrer',
     EXIT_PAGE: 'Quitter la page',
@@ -157,6 +156,7 @@ export default {
     DELETE: 'Supprimer',
     DELETED_SUCCES: 'Supprimé avec succès',
     MODIFY: 'Editer',
+    CHOOSE: 'Choisir',
   },
   REQUIRED: {
     ROLE: 'Le rôle est obligatoire',
@@ -168,13 +168,13 @@ export default {
     LABEL: 'Le Libellé est obligatoire',
     CODE: 'Le code est obligatoire',
     ADDRESS: 'L\'adrresse est obligatoire',
-    ACCES: 'Les permissions sont obligatoires',
+    ACCES:'Les permissions sont obligatoires',
     VALUE: 'La valeur est obligatoire',
     TYPE: 'Le type est obligatoire',
     EMAIL_FORMAT: 'Email erroné!',
     INVALID_CODE: 'Le libellé doit contenir un mot seulement',
-    TITLE: 'Le titre est obligatoire',
     DESCRIPTION: 'La description est obligatoire',
+    TITLE: 'Le titre est obligatoire',
     META_TITLE: 'Le titre des métadonnées est obligatoire',
     META_DESCRIPTION: 'La description des métadonnées est obligatoire',
     TAG: 'Le tag est obligatoire',
@@ -222,7 +222,7 @@ export default {
     AVAILABLE: 'Réservations Disponibles',
     PENDING_PAYMENT: 'En attente de paiement',
     MODIFICATION_SUCCEED: 'Réservation modifiée avec succès',
-    DELETED_SUCCES: 'Réservation supprimée avec succès',
+    DELETED_SUCCES: 'Réservation supprimée avec succès',    
     ADDED_SUCCES: 'Réservation ajoutée avec succès',
   },
   SETTINGS: {
@@ -244,7 +244,7 @@ export default {
     CONFIRM_DELETE: 'Êtes-vous sûr de vouloir supprimer cet element ?',
     DELETED_SUCCES: 'Paramètre supprimé avec succés',
   },
-  BLOG: {
+  BLOG:{
     TITLE: "Articles",
     ADD: 'Ajouter un Nouveau Article',
     MODIFICATION: 'Modifier Article',
@@ -262,19 +262,19 @@ export default {
     META: "Metadonnées",
     PUBLISH: "Publication",
     STATUS: "Statut",
-    VISIBILITY: "Visibilité",
+    VISIBILITY:"Visibilité",
     CREATED_SUCCES: 'L\'article a été créé avec succès',
     MODIFIED_SUCCES: 'L\'article a été modifié avec succès',
     DELETED_SUCCES: 'L\'article a été supprimé avec succès',
     SEARCH_PLACEHOLDER: 'Titre/Description/Tags/Metadonnées',
   },
-  MARKETING: {
-    TITLE: 'Sujet d\'email',
-    CONTENT_LABEL: 'Contenu d\'email',
-    MSECONDS: 'ms',
-    TITLE_VIEW: 'Email Marketing',
-    TIMEOUT: 'Délai entre les lots',
-    BATCH: 'Taille du lot',
+  MARKETING:{
+    TITLE:'Sujet d\'email',
+    CONTENT_LABEL:'Contenu d\'email',
+    MSECONDS:'ms',
+    TITLE_VIEW:'Email Marketing',
+    TIMEOUT:'Délai entre les lots',
+    BATCH:'Taille du lot',
     TIMEOUT_TOOLTIP: "Temps d’attente entre l’envoi de chaque lot d’emails en millisecondes.",
     BATCH_TOOLTIP: "Nombre d’emails envoyés en une seule fois dans un lot.",
     ERROR_TITLE_REQUIRED: "Le titre est requis et doit comporter au moins 3 caractères.",
@@ -300,57 +300,6 @@ export default {
     FULL_SERVICE: 'Service complet',
     TRUSTED_BY: 'Approuvé par'
   },
- PRIVACY: {
-  TITLE: 'Politique de confidentialité',
-  DESCRIPTION: 'Cette politique explique comment nous collectons, utilisons et protégeons vos informations personnelles.',
-  SECTIONS: {
-    INTRODUCTION: {
-      TITLE: 'Notre engagement en matière de confidentialité',
-      CONTENT: 'Nous nous engageons à protéger votre vie privée et à garantir que vos informations personnelles sont traitées de manière responsable. Vos données ne seront pas partagées avec des tiers à des fins marketing. Vos données ne seront pas transférées à des organisations externes.'
-    },
-    INFORMATION_COLLECTION: {
-      TITLE: 'Collecte d\'informations',
-      CONTENT: 'Nous pouvons collecter des informations personnelles vous concernant lorsque vous utilisez nos services, notamment votre nom, votre adresse e-mail et vos informations de paiement.'
-    },
-    INFORMATION_USE: {
-      TITLE: 'Utilisation des informations',
-      CONTENT: 'Nous utilisons vos informations personnelles afin de fournir et améliorer nos services, communiquer avec vous et traiter vos transactions.'
-    },
-    INFORMATION_PROTECTION: {
-      TITLE: 'Protection des informations',
-      CONTENT: 'Nous prenons très au sérieux la sécurité de vos informations personnelles. Nous mettons en œuvre des mesures techniques, administratives et physiques raisonnables pour protéger vos données contre tout accès non autorisé, perte, usage abusif ou altération. Bien que nous nous efforcions de protéger vos informations personnelles, aucune méthode de transmission sur Internet ou de stockage électronique n\'est sécurisée à 100 % ; par conséquent, nous ne pouvons pas garantir une sécurité absolue.'
-    },
-    CHANGES: {
-      TITLE: 'Modifications de cette politique',
-      CONTENT: 'Nous pouvons mettre à jour cette politique de confidentialité périodiquement afin de refléter les évolutions de nos pratiques, de la technologie, des exigences légales ou pour d\'autres raisons. Lorsque cela se produit, nous publions la version mise à jour sur notre site web avec la date de révision. Nous vous encourageons à consulter régulièrement cette page afin de rester informé de la manière dont nous protégeons vos informations.'
-    }
-  },
-  OUR_COMMITMENT: {
-    TITLE: 'Notre engagement en matière de confidentialité',
-    CONTENT: 'Nous sommes engagés à protéger votre vie privée. Vos données, y compris les informations liées à votre mobile, ne seront pas partagées avec des tiers à des fins marketing. Vos données ne seront pas transférées à des organisations externes.'
-  }
-},
-TERMS: {
-  TITLE: 'Conditions générales',
-  CONTENT: 'Veuillez lire attentivement ces conditions générales.',
-  SECTIONS: {
-    PAR1: {
-      CONTENT: 'Nos services ne doivent pas être utilisés comme un moyen d\'éviter les procédures officielles obligatoires lors de la prise en charge des passagers, notamment le contrôle des passeports, le contrôle de sécurité ou le passage en douane.'
-    },
-    PAR2: {
-      CONTENT: 'Les zones d\'immigration et de douane sont des entités indépendantes régies par leurs propres règlements, que vous devez respecter en tout temps. Les passagers sont seuls responsables de la gestion de leurs documents de voyage et de leurs effets personnels dans ces zones.'
-    },
-    PAR3: {
-      CONTENT: 'Veuillez noter que la compagnie aérienne, les autorités douanières et les représentants de notre service agissent indépendamment les unes des autres. En cas de retard, d\'annulation de vol ou de changement dans les réglementations frontalières empêchant un passager d\'embarquer ou d\'entrer dans un pays, ces conditions générales resteront pleinement applicables.'
-    },
-    PAR4: {
-      CONTENT: 'Si un passager est dans l\'impossibilité de voyager et ne peut donc pas utiliser les services réservés, les frais restent non remboursables afin de couvrir les frais d\'aéroport et le temps alloué par notre personnel pour le service prévu.'
-    },
-    PAR5: {
-      CONTENT: 'Nous n\'assumons aucune responsabilité quant aux décisions prises par les compagnies aériennes, les douanes ou les agents d\'immigration. Le niveau d\'assistance que nos représentants peuvent fournir est soumis à l\'autorisation des autorités aéroportuaires, car les règles et la disponibilité des services peuvent varier d\'un aéroport à l\'autre.'
-    }
-  }
-},
   FAST_TRACK: {
     TITLE: 'Trois façons de voyager avec Fast Track',
     DESCRIPTION: 'Nous fournissons trois niveaux de service dans plus de 300 aéroports, répondant aux besoins des passagers de toutes les classes. Veuillez choisir le niveau qui convient le mieux à vos besoins ci-dessous.',
@@ -468,7 +417,7 @@ TERMS: {
     HOME: "Acceuil",
     LOCATION: "emplacements",
     CONTACT_US: "Contactez nous",
-    BLOG: "Article"
+    BLOG:"Article"
   },
   ARTICLES: {
     LATEST: "Quelques derniers articles",
@@ -484,7 +433,7 @@ TERMS: {
     noResults: "Aucun aéroport trouvé correspondant à ",
     POPULAR_PLACES: "Lieux populaires",
     MOROCCO: "Maroc",
-
+    
     // Moroccan airports
     cities: {
       casablanca: "Casablanca",
@@ -504,7 +453,7 @@ TERMS: {
       zagora: "Zagora",
       tetouan: "Tétouan"
     },
-
+    
     AIRPORTNAMES: {
       CMN: "Aéroport international Mohammed V",
       RAK: "Aéroport Marrakech Ménara",
@@ -530,8 +479,8 @@ TERMS: {
     SELECT_PLACEHOLDER: "Séléctionner la langue",
     AVAILABLE_LANGUAGES: "Langues disponibles",
   },
-  ERRORS: {
-    FETCH_REVIEWS: "Échec du chargement des avis. Veuillez réessayer ultérieurement.",
+  ERRORS:{
+    FETCH_REVIEWS:"Échec du chargement des avis. Veuillez réessayer ultérieurement.",
     BLOG_FETCH_FAILED: "Échec du chargement des articles. Veuillez réessayer plus tard.",
     BLOG_FETCH_FAILED_DETAILS: "Échec de chargement de cet article. Veuillez réessayer plus tard.",
     TRY_AGAIN: "Veuillez réessayer.",
@@ -543,6 +492,7 @@ TERMS: {
   },
   TICKETS: {
     TITLE: "Tickets", 
+    TITRE: "Titre",
     ADD: "Ajouter un ticket",
     MODIFICATION: "Modifier un ticket",  
     DETAIL: "Détail du ticket",
@@ -554,10 +504,26 @@ TERMS: {
     PENDING:  "En attente",
     RESOLVED: "Résolu",
     CANCELED: "Annulé",
+    OPEN: 'Ouvert', 
+    IN_PROGRESS: 'En cours', 
+    WAITING_FOR_CUSTOMER: 'En attente de réponse du client', 
+    ESCALATED: 'Élevé', 
+    RESOLVED: 'Résolu', 
+    CLOSED: 'Clôturé', 
     TYPE: "Type",
     STATUS: "Statut",
     URGENT: "Urgent",
     SEARCH_PLACEHOLDER: "Titre/Description/Type/Statut",
+    ATTACHMENT: 'Attachements',
+    COMMENT: 'Commentaires',
+    POST_COMMENT: 'Ajouter un commentaire',
+    COMMENT_PLACEHOLDER: 'Ecrire un commentaire...',
+    COMMENT_ADD_SUCCESS: 'Le commentaire a été ajouté avec succès',
+    STATUS_UPDATE_SUCCESS: 'Le statut est changé avec succés',
+    CHANGE_STATUS_LABEL: 'Changer le statut',
+    CONFIRM_CHANGE_STATUS: 'Êtes-vous sûr de bien vouloir changer le statut de ce ticket?',
+    OPEN_TICKET: 'Ouvrir un Ticket',
+    TICKET_CREATED: 'Ticket Créé avec succés.'
   },
   DASHBOARD: {
     TITLE: "Tableau de bord",
@@ -579,63 +545,14 @@ TERMS: {
     TICKETS_CHART_TITLE: "Répartition des statuts de ticket",
     USERS_CHART_TITLE: "Statistiques des utilisateurs",
     MONTHLY_ACTIVITY_CHART_TITLE: "Statistiques d'activité mensuelle",
+    PLANS_CHART_TITLE: 'Répartition des types de plan'
   },
+  
+  
   CURRENCIES:{
-      MAD: "Dirham marocain",
-      GBP: "Livre sterling britannique",
-      EUR: "Euro",
-      USD: "Dollar américain"
-    },
-  ORDERS:{
-    TITLE: 'Commandes',
-    ORDER: 'Commande',
-    AIRPORT: 'Aéroport',
-    DATE: 'Date',
-    ACTIONS: 'Actions',
-    DISPLAY: 'Afficher',
-    CANCEL: 'Annuler',
-    ORDER_EMPTY: 'Aucune commande trouvée',
-    CONFIRM_CANCEL: 'Êtes-vous sûr de vouloir annuler cette commande?',
-    PENDING_VALIDATION: 'Validation en attente',
-    CREATED: 'Créée',
-    HANDLED: 'Traitée',
-    CANCELED: 'Annulée',
-    PENDING_PAYMENT: 'Paiement en attente',
-    STATUT: 'Statut',
-    PRICE: 'Prix',
-    PAYMENT: 'Paiement',
-    DETAILS: 'Détails',
-    ORDER_INFO: 'Informations sur la commande',
-    HAS_DISABILITY: 'A un handicap',
-    PASSENGERS: 'Passagers',
-    EMAIL: 'Email',
-    CONFIRM_DESACTIVATE_ORDER: 'Êtes-vous sûr de vouloir désactiver cette commande?',
-    CONFIRM_ACTIVATE_ORDER: 'Êtes-vous sûr de vouloir activer cette commande?',
-    AVAILABLE: 'Commandes Disponibles',
-    PRIMARY_PASSENGER: 'Passager principal',
-    RATING: 'Note',
-    FEEDBACK: 'Commentaire',
-    TICKETS: 'Tickets',
-    NO_TICKETS: 'Aucun ticket disponible pour cette commande',
-    VALUE: 'Valeur',
-    EMAIL: 'Email',
-    TEXT: 'Texte',
-    TELEPHONE: 'Numéro de Téléphone',
-    DATE: 'Date',
-    NUMBER: 'Nombre',
-    ADDRESS: 'Addresse',
-    SUCCES: 'Les informations de contact sont mis à jour avec succés',
-    ERROR_LABEL: 'Le libellé existe déjà',
-    PRIORITY: 'Priorité',
-    TICKET_STATUS: 'Statut du ticket',
-    YOUR_FEEDBACK: 'Votre avis',
-    DESCRIPTION: 'Dites-nous en plus',
-    CANCELED_SUCCESS: 'Annulé avec succès.',
-    STATUS_UPDATED: 'Statut mis à jour avec succès.',
-    NO_PRIMARY_PASSENGER: 'Aucun passager principal trouvé.',
-  },
-  CURRENCY: {
-      TITLE: "Devises",
-      EXCHANGE_VALUE: "Valeur d'échange"
-  }
+    MAD: "Dirham marocain",
+    GBP: "Livre sterling britannique",
+    EUR: "Euro",
+    USD: "Dollar américain"
+   }
 };
