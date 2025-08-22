@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.Value;
 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -35,4 +36,5 @@ public class BookingResponse extends AuditResponse {
     private UnitUserResponse creator;
     private RateResponse rate;
     private Boolean active;
+    private Date date;
 }

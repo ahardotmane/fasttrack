@@ -8,6 +8,8 @@ import Currency from '@/mixins/common/Currency';
 import Airports from '@/mixins/common/Airports';
 import Languages from '@/mixins/common/Languages';
 import Plans from '@/mixins/common/Plans';
+import Settings from '@/mixins/common/Settings';
+import Airlines from '@/mixins/common/Airlines';
 
 const mixins:any[]=[
     OverlayLoader,
@@ -19,7 +21,9 @@ const mixins:any[]=[
     Currency,
     Languages,
     Airports,
-    Plans
+    Plans,
+    Settings,
+    Airlines
 ];
 
 export default mixins;

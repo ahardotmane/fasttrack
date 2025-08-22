@@ -16,6 +16,7 @@ import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Table(name = "booking")
@@ -45,6 +46,8 @@ public class Booking extends AbstractAudit {
     @Column(name = "tickets")
     @Convert(converter = StringListColonConverter.class)
     private List<String> flightTickets;
+
+    private Date date;
 
     @Column(name="has_pets",columnDefinition = "TINYINT(1) default 0")
     private Boolean hasPet;

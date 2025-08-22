@@ -87,4 +87,40 @@ export default class AuthService extends ContextService{
         });
     }
 
+    signUpNoRedirect(callback: HttpCallback,request: any) {
+        this.getApp().blockScreen();
+        callback?.beforeSend();
+        this.axios.post(`${USERS_PATH}/signup`, request)
+        .then((response) => {
+            SessionService.storeLoginData(response.data);
+            callback?.onSuccess(response.data);
+        })
+        .catch(error => {
+            callback?.onError(error);
+        })
+        .finally(() => {
+            this.getApp().releaseScreen();
+            callback?.onComplete();
+        });
+    }
+
+    loginNoRedirect(callback: HttpCallback,request:any){
+        this.getApp().blockScreen();
+        callback?.beforeSend();
+        this.axios.post('/login',request,
+            {headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            }})
+        .then(response => {
+            SessionService.storeLoginData(response.data);
+            callback?.onSuccess(response.data);
+        })
+        .catch(error => {
+            callback?.onError(error);
+        }).finally(()=>{
+            this.getApp().releaseScreen();
+            callback?.onComplete();
+        });
+    }
+
 }

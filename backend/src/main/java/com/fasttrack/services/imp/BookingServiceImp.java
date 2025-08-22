@@ -16,6 +16,8 @@ import com.fasttrack.repositories.*;
 import com.fasttrack.services.BookingService;
 import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.utils.enumeration.BookingStatus;
+import com.fasttrack.utils.services.EmailService;
+import com.fasttrack.utils.views.TemplateEngine;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,6 +36,8 @@ public class BookingServiceImp implements BookingService {
     private final MailingListRepository mailingListRepository;
     private final BookingMapper bookingMapper;
     private final LoggedUserService loggedUserService;
+    private final EmailService emailService;
+    private final TemplateEngine templateEngine;
 
     @Override
     @Transactional
@@ -44,9 +48,6 @@ public class BookingServiceImp implements BookingService {
         }
         if (request.getPrimaryPassengerRequest() == null) {
             throw new ValidationException("primaryPassenger.required");
-        }
-        if (request.getPassengersRequest() == null || request.getPassengersRequest().isEmpty()) {
-            throw new ValidationException("passengers.required");
         }
 
         Plan plan = planRepository.findById(request.getPlanId())

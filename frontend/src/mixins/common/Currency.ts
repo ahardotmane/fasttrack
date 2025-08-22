@@ -59,6 +59,9 @@ export default {
                 return price;
             if(!this.currencies||!this.currencies[this.selectedCurrency]) return price;
             return price*this.currencies[this.selectedCurrency];
+        },
+        getFormattedPrice(price){
+            return this.getPrice(price)?.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })??price;
         }
     }
 };

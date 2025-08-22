@@ -37,6 +37,7 @@ import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
 import SignUp from '@/views/SignUp.vue';
 import ResetPassword from '@/views/ResetPassword.vue';
+import ReservationPage from '@/views/public/ReservationPage.vue';
 
 
 const router = baseUrl => {
@@ -233,6 +234,11 @@ const router = baseUrl => {
             name: 'Locations',
             component: Locations,
           },
+          {
+            path:'/book',
+            name: "ReservationPage",
+            component: ReservationPage
+          }
         ]
       },
       {

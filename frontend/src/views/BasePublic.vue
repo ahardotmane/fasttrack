@@ -14,6 +14,8 @@ export default{
     created(){
         this.fetchPlans();
         this.fetchPlansDesc();
+        this.loadSettings();
+        this.fetchAirlines();
     }
 }
 </script>
@@ -21,7 +23,7 @@ export default{
 <style scoped>
     .public-wrapper{
        padding-top: 100px;
-       min-height: calc(100vh - 64px);
+       min-height: calc(100vh - 72px);
     }
     
     .home-title {
