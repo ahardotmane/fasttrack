@@ -28,7 +28,7 @@
       <!-- Cards container -->
       <div class="relative w-80 md:w-96 h-80 md:h-96 flex items-center justify-center">
         <div
-          v-for="(blog, index) in blogs"
+          v-for="(blog, index) in blogsToShow"
           :key="blog.id"
           :class="['absolute w-72 md:w-80 transition-all duration-500 ease-in-out cursor-pointer', getCardPosition(index)]"
           @click="goToSlide(index)"
@@ -111,7 +111,7 @@
     <!-- Navigation dots -->
     <div class="flex space-x-3 mt-8">
       <button
-        v-for="(blog, index) in blogs"
+        v-for="(blog, index) in blogsToShow"
         :key="`dot-${index}`"
         @click="goToSlide(index)"
         :class="[
@@ -151,7 +151,7 @@
 
     <!-- Card counter -->
     <div class="mt-4 text-slate-600 text-sm">
-      {{ currentIndex + 1 }} of {{ blogs.length }}
+      {{ currentIndex + 1 }} of {{ blogsToShow.length }}
     </div>
   </div>
 </template>
@@ -202,10 +202,10 @@ export default {
   },
   methods: {
     nextSlide() {
-      this.currentIndex = (this.currentIndex + 1) % this.blogs.length
+      this.currentIndex = (this.currentIndex + 1) % this.blogsToShow.length
     },
     prevSlide() {
-      this.currentIndex = (this.currentIndex - 1 + this.blogs.length) % this.blogs.length
+      this.currentIndex = (this.currentIndex - 1 + this.blogsToShow.length) % this.blogsToShow.length
     },
     goToSlide(index) {
       this.currentIndex = index
@@ -223,16 +223,16 @@ export default {
       if (diff === 0) {
         // Active card - center, full size
         return 'translate-x-0 scale-100 z-30 opacity-100'
-      } else if (diff === -1 || (diff === this.blogs.length - 1 && this.currentIndex === 0)) {
+      } else if (diff === -1 || (diff === this.blogsToShow.length - 1 && this.currentIndex === 0)) {
         // Left card
         return '-translate-x-20 scale-75 z-20 opacity-70'
-      } else if (diff === 1 || (diff === -(this.blogs.length - 1) && this.currentIndex === this.blogs.length - 1)) {
+      } else if (diff === 1 || (diff === -(this.blogsToShow.length - 1) && this.currentIndex === this.blogsToShow.length - 1)) {
         // Right card
         return 'translate-x-20 scale-75 z-20 opacity-70'
-      } else if (diff === -2 || (diff === this.blogs.length - 2 && this.currentIndex <= 1)) {
+      } else if (diff === -2 || (diff === this.blogsToShow.length - 2 && this.currentIndex <= 1)) {
         // Far left card
         return '-translate-x-40 scale-50 z-10 opacity-40'
-      } else if (diff === 2 || (diff === -(this.blogs.length - 2) && this.currentIndex >= this.blogs.length - 2)) {
+      } else if (diff === 2 || (diff === -(this.blogsToShow.length - 2) && this.currentIndex >= this.blogsToShow.length - 2)) {
         // Far right card
         return 'translate-x-40 scale-50 z-10 opacity-40'
       } else {
