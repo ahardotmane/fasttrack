@@ -75,6 +75,8 @@ export default {
   },
   REVIEWS: {
     TITLE: 'Reviews',
+    NONE_YET: "No Reviews Yet",
+    BE_FIRST: "Be the first reviewer",
     OPINION_CLIENT: "What our clients say",
     NAME: 'Review',
     ADD: 'Leave a review',

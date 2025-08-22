@@ -70,6 +70,8 @@ export default {
   },
   REVIEWS: {
     TITLE: 'Avis',
+    NONE_YET: "Aucun avis pour le moment",
+    BE_FIRST: "Soyez le premier à donner votre avis",
     OPINION_CLIENT: "Ce que disent nos clients",
     NAME: 'Avis',
     ADD: 'Laisser un avis',
@@ -166,7 +168,7 @@ export default {
     LABEL: 'Le Libellé est obligatoire',
     CODE: 'Le code est obligatoire',
     ADDRESS: 'L\'adrresse est obligatoire',
-    ACCES:'Les permissions sont obligatoires',
+    ACCES: 'Les permissions sont obligatoires',
     VALUE: 'La valeur est obligatoire',
     TYPE: 'Le type est obligatoire',
     EMAIL_FORMAT: 'Email erroné!',
@@ -220,7 +222,7 @@ export default {
     AVAILABLE: 'Réservations Disponibles',
     PENDING_PAYMENT: 'En attente de paiement',
     MODIFICATION_SUCCEED: 'Réservation modifiée avec succès',
-    DELETED_SUCCES: 'Réservation supprimée avec succès',    
+    DELETED_SUCCES: 'Réservation supprimée avec succès',
     ADDED_SUCCES: 'Réservation ajoutée avec succès',
   },
   SETTINGS: {
@@ -242,7 +244,7 @@ export default {
     CONFIRM_DELETE: 'Êtes-vous sûr de vouloir supprimer cet element ?',
     DELETED_SUCCES: 'Paramètre supprimé avec succés',
   },
-  BLOG:{
+  BLOG: {
     TITLE: "Articles",
     ADD: 'Ajouter un Nouveau Article',
     MODIFICATION: 'Modifier Article',
@@ -260,19 +262,19 @@ export default {
     META: "Metadonnées",
     PUBLISH: "Publication",
     STATUS: "Statut",
-    VISIBILITY:"Visibilité",
+    VISIBILITY: "Visibilité",
     CREATED_SUCCES: 'L\'article a été créé avec succès',
     MODIFIED_SUCCES: 'L\'article a été modifié avec succès',
     DELETED_SUCCES: 'L\'article a été supprimé avec succès',
     SEARCH_PLACEHOLDER: 'Titre/Description/Tags/Metadonnées',
   },
-  MARKETING:{
-    TITLE:'Sujet d\'email',
-    CONTENT_LABEL:'Contenu d\'email',
-    MSECONDS:'ms',
-    TITLE_VIEW:'Email Marketing',
-    TIMEOUT:'Délai entre les lots',
-    BATCH:'Taille du lot',
+  MARKETING: {
+    TITLE: 'Sujet d\'email',
+    CONTENT_LABEL: 'Contenu d\'email',
+    MSECONDS: 'ms',
+    TITLE_VIEW: 'Email Marketing',
+    TIMEOUT: 'Délai entre les lots',
+    BATCH: 'Taille du lot',
     TIMEOUT_TOOLTIP: "Temps d’attente entre l’envoi de chaque lot d’emails en millisecondes.",
     BATCH_TOOLTIP: "Nombre d’emails envoyés en une seule fois dans un lot.",
     ERROR_TITLE_REQUIRED: "Le titre est requis et doit comporter au moins 3 caractères.",
@@ -466,7 +468,7 @@ TERMS: {
     HOME: "Acceuil",
     LOCATION: "emplacements",
     CONTACT_US: "Contactez nous",
-    BLOG:"Article"
+    BLOG: "Article"
   },
   ARTICLES: {
     LATEST: "Quelques derniers articles",
@@ -482,7 +484,7 @@ TERMS: {
     noResults: "Aucun aéroport trouvé correspondant à ",
     POPULAR_PLACES: "Lieux populaires",
     MOROCCO: "Maroc",
-    
+
     // Moroccan airports
     cities: {
       casablanca: "Casablanca",
@@ -502,7 +504,7 @@ TERMS: {
       zagora: "Zagora",
       tetouan: "Tétouan"
     },
-    
+
     AIRPORTNAMES: {
       CMN: "Aéroport international Mohammed V",
       RAK: "Aéroport Marrakech Ménara",
@@ -528,8 +530,8 @@ TERMS: {
     SELECT_PLACEHOLDER: "Séléctionner la langue",
     AVAILABLE_LANGUAGES: "Langues disponibles",
   },
-  ERRORS:{
-    FETCH_REVIEWS:"Échec du chargement des avis. Veuillez réessayer ultérieurement.",
+  ERRORS: {
+    FETCH_REVIEWS: "Échec du chargement des avis. Veuillez réessayer ultérieurement.",
     BLOG_FETCH_FAILED: "Échec du chargement des articles. Veuillez réessayer plus tard.",
     BLOG_FETCH_FAILED_DETAILS: "Échec de chargement de cet article. Veuillez réessayer plus tard.",
     TRY_AGAIN: "Veuillez réessayer.",

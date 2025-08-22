@@ -3,7 +3,9 @@
     <div class="mx-auto md:w-[40%] max-md:w-[80%] flex">
       <h1 class="font-sans font-semibold text-3xl mx-auto">{{ $t('REVIEWS.OPINION_CLIENT') }}</h1>
     </div>
-    <div class="w-fit flex flex-row gap-x-10 mx-auto my-10">
+    
+    <!-- Show carousel when there are reviews -->
+    <div v-if="reviews.length > 0" class="w-fit flex flex-row gap-x-10 mx-auto my-10">
       <p
         @click="previousReview"
         class="my-auto cursor-pointer md:ml-auto max-md:ml-[1rem] text-5xl text-[var(--fs-lux-color)] hover:opacity-75"
@@ -21,8 +23,15 @@
         &gt;
       </p>
     </div>
+    
+    <!-- Show empty state when no reviews and not loading -->
+    <div v-else-if="!loading && reviews.length === 0" class="flex flex-col items-center my-10">
+      <p class="text-3xl text-gray-950 font-medium mb-2">{{ $t("REVIEWS.NONE_YET") }}</p>
+      <p class="text-lg text-gray-500">{{ $t("REVIEWS.BE_FIRST") }}</p>
+    </div>
+    
     <div v-if="loading" class="text-center text-gray-500">
-      Loading reviews...
+      {{ $t("GLOBAL.LOADING") }}
     </div>
     <div v-if="error" class="text-center text-red-500">
       {{ error }}
