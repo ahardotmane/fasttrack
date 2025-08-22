@@ -5,7 +5,7 @@ import CurrencyService from "@/services/business/CurrencyService";
 export default {
     data() {
         return {
-            currencyService: new CurrencyService(this)
+            currencyService: new CurrencyService(this),
         }
     },
     computed: {
@@ -31,7 +31,7 @@ export default {
                     },
                     onError: (error) => {},
                     onComplete: () => {},
-                    beforeSend: () => {this.setCurrencies(null);}
+                    beforeSend: () => {this.setCurrencies(null);  }
                 })
             }
         },
@@ -48,6 +48,15 @@ export default {
             } catch {
                 return code;
             }
+        },
+        getPrice(price){
+            if("MAD"===this.selectedCurrency)
+                return price;
+            if(!this.currencies||!this.currencies[this.selectedCurrency]) return price;
+            return price*this.currencies[this.selectedCurrency];
+        },
+        getFormattedPrice(price){
+            return this.getPrice(price)?.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })??price;
         }
     }
 };

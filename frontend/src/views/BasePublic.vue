@@ -1,7 +1,3 @@
-<script setup>
-    import HomeHeader from '@/components/home/HomeHeader.vue';
-</script>
-
 <template>
     <home-header />
     <div class="public-wrapper">
@@ -10,10 +6,24 @@
     <footer-component />
 </template>
 
+<script>
+import HomeHeader from '@/components/home/HomeHeader.vue';
+
+export default{
+    components:{HomeHeader},
+    created(){
+        this.fetchPlans();
+        this.fetchPlansDesc();
+        this.loadSettings();
+        this.fetchAirlines();
+    }
+}
+</script>
+
 <style scoped>
     .public-wrapper{
        padding-top: 100px;
-       min-height: calc(100vh - 64px);
+       min-height: calc(100vh - 72px);
     }
     
     .home-title {

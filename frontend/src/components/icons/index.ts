@@ -47,6 +47,8 @@ import RoleManagementIcon from '@/components/icons/sidebar/RoleManagementIcon.vu
 import FilterIcon from '@/components/icons/common/FilterIcon.vue';
 import PlaneIcon from '@/components/icons/sidebar/PlaneIcon.vue';
 import SettingIcon from '@/components/icons/sidebar/SettingIcon.vue';
+import OrdersIcon from '@/components/icons/sidebar/OrdersIcon.vue';
+import CurrencyIcon from "@/components/icons/sidebar/CurrencyIcon.vue";
 import EditBookingIcon from "@/components/icons/common/EditBookingIcon.vue";
 import MarketingIcon from "@/components/icons/sidebar/MarketingIcon.vue";
 import BlogIcon from "./sidebar/BlogIcon.vue";
@@ -109,5 +111,7 @@ export default [
     {name: "MarketingIcon", component:MarketingIcon},
     {name: "TicketsIcon", component: TicketsIcon},
     {name: "ChartIcon", component: ChartIcon},
+    {name: "OrdersIcon", component: OrdersIcon},
+    {name: "CurrencyIcon", component: CurrencyIcon},
     {name: "OpenTicketIcon", component: OpenTicketIcon}
 ]

@@ -1,6 +1,6 @@
 <template>
   <div 
-    class="relative h-[22rem] w-[26rem] max-md:max-w-[18rem] max-md:h-[18rem] rounded-2xl p-3 flex flex-col cursor-pointer hover:shadow-lg transition-shadow duration-300"
+    class="relative h-[28rem] w-[26rem] max-md:max-w-[18rem] max-md:h-[18rem] rounded-2xl p-3 flex flex-col cursor-pointer hover:shadow-lg transition-shadow duration-300"
     @click="navigateToBlog"
   >
     <div class="relative w-full h-[80%] max-md:max-w-[18rem] overflow-hidden rounded-3xl">

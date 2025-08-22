@@ -46,7 +46,7 @@
 <script>
 import { default as CustomCard } from 'primevue/card';
 import BlogService from "@/services/business/BlogService";
-import notificationService from '@/services/common/NotificationService'
+import NotificationService from '@/services/common/NotificationService'
 import { paginateData } from "@/utils/globalFunctions.ts";
 import SkeletonCard from '../CommonSkeleton/SkeletonCard.vue';
 import {$t } from "@/plugins/i18n";
@@ -107,7 +107,7 @@ export default {
         deleteBlog(blogId){
             this.blogService.deleteBlog(blogId, {
                 beforeSend: () => {},
-                onSuccess: () => { $t('BLOG.DELETED_SUCCES');},
+                onSuccess: () => { NotificationService.success($t('BLOG.DELETED_SUCCES'));},
                 onError: () => {},
                 onComplete: () => {}
             });

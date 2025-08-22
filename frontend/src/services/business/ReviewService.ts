@@ -48,5 +48,16 @@ export default class ReviewService extends ContextService {
         callback.onComplete();
       });
   }
+  updateReview(reviewId: number, reviewData: any, callback: HttpCallback) {
+    this.getApp().blockScreen();
+    this.axios.put(`${REVIEWS_PATH}/${reviewId}`, reviewData)
+      .then(response => {
+        callback.onSuccess(response.data);
+      }).catch(error => {
+        callback.onError(error);
+      }).finally(() => {
+        this.getApp().releaseScreen();
+      });
+  };
   
 }

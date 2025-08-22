@@ -15,6 +15,8 @@ import Role from '@/views/internal/roles/Role.vue';
 import Home from '@/views/public/Home.vue';
 import ServicesDetails from '@/views/public/ServicesDetails.vue';
 import CustomerQuestions from '@/views/public/CustomerQuestions.vue';
+import Privacy from '../views/public/Privacy.vue';
+import Terms from '../views/public/Terms.vue';
 import Locations from '@/views/public/Locations.vue';
 import SessionService from '@/services/common/SessionService';
 import Blogs from '@/views/public/Blogs.vue';
@@ -27,9 +29,15 @@ import Blog from '@/views/internal/blog/Blog.vue';
 import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
 import AddBlog from '@/views/internal/blog/AddBlog.vue';
 import SendEmail from '@/views/internal/marketing/SendEmail.vue';
+import MyOrders from "@/views/internal/orders/MyOrders.vue";
+import OrderDetails from '@/views/internal/orders/OrderDetails.vue';
+import Currency from '@/views/internal/currency/Currency.vue';
 import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
+import SignUp from '@/views/SignUp.vue';
+import ResetPassword from '@/views/ResetPassword.vue';
+import ReservationPage from '@/views/public/ReservationPage.vue';
 import TicketDetail from '@/views/internal/supportAdmin/TicketDetail.vue';
 import OpenTicket from '@/views/internal/supportAdmin/OpenTicket.vue';
 
@@ -96,6 +104,33 @@ const router = baseUrl => {
             meta: {
               title: $t('REVIEWS.TITLE'),
               roles: (roles)=>true
+            },
+          },
+          {
+            path: '/currencies',
+            name: 'Currencies',
+            component: Currency,
+            meta: {
+              title: $t('CURRENCY.TITLE'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/orders',
+            name:$t('ORDERS.TITLE'),
+            component: MyOrders,
+            meta: {
+              title: $t ('ORDERS.TITLE'),
+              roles: (roles)=>!roles.legal
+            },
+          },
+          {
+            path: '/orders/:id',
+            name: 'OrderDetails',
+            component: OrderDetails,
+            meta: {
+              title: $t('ORDERS.DETAILS'),
+              roles: (roles)=>!roles.legal
             },
           },
           {
@@ -194,6 +229,11 @@ const router = baseUrl => {
             component: Blogs
           },
           {
+            path: '/terms-conditions',
+            name: 'Terms Conditions',
+            component: Terms,
+          },
+          {
             path: '/articles/:id',
             name: 'Blog Details',
             component: BlogDetails,
@@ -204,16 +244,38 @@ const router = baseUrl => {
             component: CustomerQuestions,
           },
           {
+            path: '/privacy-policy',
+            name: 'Privacy Policy',
+            component: Privacy,
+          },
+          {
             path: '/locations',
             name: 'Locations',
             component: Locations,
           },
+          {
+            path:'/book',
+            name: "ReservationPage",
+            component: ReservationPage
+          }
         ]
       },
       {
         path: '/login',
         name: 'Login',
         component: Login,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/reset/password',
+        name: 'ResetPassword',
+        component: ResetPassword,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/signup',
+        name: 'SignUp',
+        component: SignUp,
         meta: { preventAuth: true }
       },
       {

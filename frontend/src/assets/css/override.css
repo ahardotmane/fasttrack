@@ -185,3 +185,7 @@ textarea::-webkit-scrollbar {
 .select-without-border .p-select-dropdown {
   display: none !important;
 }
+
+.no-cursor .p-steppanel{
+    cursor: inherit!important;
+}

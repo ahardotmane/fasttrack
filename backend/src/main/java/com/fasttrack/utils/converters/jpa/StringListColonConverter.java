@@ -1,5 +1,4 @@
-package com.fasttrack.utils.converters;
-
+package com.fasttrack.utils.converters.jpa;
 
 
 import com.fasttrack.utils.StringUtils;
@@ -12,8 +11,8 @@ import java.util.List;
 import static java.util.Collections.emptyList;
 
 @Converter
-public class StringListConverter implements AttributeConverter<List<String>, String> {
-    private static final String SPLIT_CHAR = ",";
+public class StringListColonConverter implements AttributeConverter<List<String>, String> {
+    private static final String SPLIT_CHAR = ";";
 
     @Override
     public String convertToDatabaseColumn(List<String> stringList) {

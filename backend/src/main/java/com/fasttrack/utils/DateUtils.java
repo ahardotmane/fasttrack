@@ -215,4 +215,13 @@ public class DateUtils {
         SimpleDateFormat sdf = new SimpleDateFormat("d-M-yyyy h:mm:ss a");
         return sdf.format(date);
     }
+
+    public static boolean isWithinOneHour(Date dateToCheck) {
+        if (dateToCheck == null) return false;
+
+        long oneHourMillis = 60 * 60 * 1000;
+        long now = System.currentTimeMillis();
+
+        return (now - dateToCheck.getTime()) <= oneHourMillis;
+    }
 }

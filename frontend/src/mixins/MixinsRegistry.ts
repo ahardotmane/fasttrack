@@ -7,6 +7,9 @@ import Zoomer from '@/mixins/common/Zoomer';
 import Currency from '@/mixins/common/Currency';
 import Airports from '@/mixins/common/Airports';
 import Languages from '@/mixins/common/Languages';
+import Plans from '@/mixins/common/Plans';
+import Settings from '@/mixins/common/Settings';
+import Airlines from '@/mixins/common/Airlines';
 
 const mixins:any[]=[
     OverlayLoader,
@@ -17,7 +20,10 @@ const mixins:any[]=[
     Zoomer,
     Currency,
     Languages,
-    Airports
+    Airports,
+    Plans,
+    Settings,
+    Airlines
 ];
 
 export default mixins;

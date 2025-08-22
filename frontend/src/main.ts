@@ -23,6 +23,7 @@ import PrimeVue from 'primevue/config';
 import PrimeConfig from '@/plugins/prime-vue';
 
 import ganttastic from '@infectoone/vue-ganttastic'
+import AnimateOnScroll from 'primevue/animateonscroll';
 
 
 const vuetify = createVuetify({
@@ -57,7 +58,7 @@ function setAppConf(app) {
   //app.use(router);
   app.use(VueEasyLightbox);
   app.component('v-chart', ECharts);
-
+  app.directive(AnimateOnScroll)
 
 
   app.use(

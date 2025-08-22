@@ -1,7 +1,7 @@
 export default {
   message: {
     hello: 'Hello',
-    welcomeHomePage: 'Welcome to '
+    welcomeHomePage: 'Welcome to {title}'
   },
   USER: {
     TITLE: 'Users',
@@ -15,6 +15,7 @@ export default {
     FULLNAME: 'Full name',
     EMAIL: 'Email',
     LOGIN: 'Login',
+    DASHBOARD: 'Dashboard',
     PHONE: 'Phone',
     BIRTHDAY: 'Date of birth',
     ROLE: 'Role(s)',
@@ -78,6 +79,8 @@ export default {
   },
   REVIEWS: {
     TITLE: 'Reviews',
+    NONE_YET: "No Reviews Yet",
+    BE_FIRST: "Be the first reviewer",
     OPINION_CLIENT: "What our clients say",
     NAME: 'Review',
     ADD: 'Leave a review',
@@ -103,9 +106,14 @@ export default {
     CONFIRM_HIDE: 'Are you sure you want to hide this review?',
     CONFIRM_UNHIDE: 'Are you sure you want to show this review?',
     CONFIRM_DELETE: 'Are you sure you want to delete this review?',
-    CONFIRM_MODIFY: 'Are you sure you want to modify this review?'
+    CONFIRM_MODIFY: 'Are you sure you want to modify this review?',
+    MODIFIED_SUCCES: 'Feedback has been successfully modified',
+    NO_FEEDBACK_AVAILABLE: 'There is no feedback for the moment',
   },
   GLOBAL: {
+    TOTAL: "Total",
+    NEXT: "Next",
+    ID: 'ID',
     SEND: 'Send',
     SAVE: 'Save',
     UPDATE: 'Update',
@@ -165,6 +173,14 @@ export default {
     DELETED_ERROR: 'Object is not deleted.',
     FORM_INVALID: 'Form is not valid, check inputs.',
     MODIFY: 'Modify',
+    REMOVE: "Remove",
+    FIRSTNAME: "First name",
+    LASTNAME: "Last name",
+    BIRTHDAY: "Birthday",
+    EMAIL: "Email",
+    PHONE: "Phone",
+    OPTIONAL: "Optional",
+    WARNING: "Warning",
     CHOOSE: 'Choose',
   },
   REQUIRED: {
@@ -188,6 +204,20 @@ export default {
     META_DESCRIPTION: 'Meta description is required',
     TAG: 'Tag is required',
     IMAGE: 'Image is required',
+    SERVICE_REQUIRED: "Service is required.",
+    TICKET_REQUIRED: "Ticket is required.",
+    FIRSTNAME_REQUIRED: "First name is required",
+    LASTNAME_REQUIRED: "Last name is required",
+    EMAIL_REQUIRED: "Email is required",
+    PHONE_REQUIRED: "Phone number is required",
+    BIRTHDAY_REQUIRED: "Birthday is required",
+    TYPE_REQUIRED: "Passenger type is required",
+    FLIGHT_CLASS_REQUIRED: "Flight class is required",
+    LUGGAGE_NUMBER_REQUIRED: "Luggage number is required",
+    BIRTHDAY_INVALID: "Birthday is not a valid date",
+    BABY_AGE_INVALID: "Baby age must be between 0 and 2 years",
+    CHILD_AGE_INVALID: "Child age must be between 2 and 12 years",
+    ADULT_AGE_INVALID: "Adult age must be 12 years or older"
   },
   BOOKING: {
     TITLE: 'Bookings',
@@ -197,22 +227,31 @@ export default {
     AIRPORT: 'Airport',
     TYPE: 'Type',
     LUGGAGE_NUMBER: 'Luggage number',
-    LUGGAGE_ASSISTANCE: 'Luggage assistance',
+    LUGGAGE_ASSISTANCE: 'Luggage assistance?',
     FLIGHT_TICKET: 'Flight tickets',
-    HAS_PET: 'Has pet',
+    HAS_PET: 'Has pet?',
     STATUS: 'Status',
     NOTE: 'Note',
     DRIVER_NOTE: 'Driver note',
     PRIMARY_PASSENGER: 'Primary passenger',
     PASSENGERS: 'Passengers',
+    PASSENGER: 'Passenger',
     PLAN: 'Plan',
     CREATOR: 'Creator',
     FLIGHT_TYPE: 'Flight type',
     ADULTY_TYPE: 'Adult type',
     HAS_DISABILITY: 'Has disability',
+    HAS_DISABILITY_LABEL: 'Wheelchair requested from the airline',
     PRICE: 'Price',
     CHILD: 'Child',
     ADULT: 'Adult',
+    BABY: 'Baby',
+    CHILD_LABEL: 'Child (2-12 years old)',
+    ADULT_LABEL: 'Adult (+12 years old)',
+    BABY_LABEL: 'Baby (0-2 years old)',
+    CHILDS: 'Children',
+    ADULTS: 'Adult',
+    BABYS: 'Babies',
     BIRTHDAY: 'Date of birth',
     FIRST: 'First class',
     ECONOMY: 'Economy class',
@@ -233,6 +272,34 @@ export default {
     MODIFICATION_SUCCEED: 'Booking modified successfully',
     DELETED_SUCCES: 'Booking deleted successfully',
     ADDED_SUCCES: 'Booking added successfully',
+    SERVICE: "Service",
+    FLIGHT_INFORMATION: "Flight information",
+    PASSENGER_DETAILS: "Passengers details",
+    CONTACT_INFORMATION: "Contact information",
+    TYPE_TO:"{type} to:",
+    SERVICE_DATE: "Service Date",
+    CITY: "City",
+    SELECT_YOUR_SERVICE: "Select Your Service",
+    FEATURES:"Features",
+    SELECT_YOUR_FLIGHT_TICKETS: "Select your flight tickets",
+    SELECT_AIRLINE: "Select Airline",
+    SELECT_AIRLINE_ARRIVAL: "Select Airline in Arrival",
+    SELECT_AIRLINE_DEPARTURE: "Select Airline in Departure",
+    TICKET:"Flight Ticket",
+    OTHER_PASSENGERS: "Other passengers",
+    FLIGHT_CLASS: "Flight class",
+    REMOVE_PASSENGER_CONFIRM: "Are you sure to delete this? This will reduce the final price.",
+    WARN_ADDING_PASSENGER: "Adding a passenger may increase the price depending on the age.",
+    LUGGAGE: "Luggage",
+    LUGGAGES: "Luggages",
+    CONTACT_INFO: "Contact Information",
+    ADDITIONAL_INFO: "Additional Information",
+    ALERT_PASSENGER: "Changing passenger type or adding/removing passengers is affecting final price!",
+    SHOW_FEATURES: "Show features",
+    LATE_ALERT: "For urgent booking, you need to contact us directly to book.",
+    ACCEPT_MARKETING_LABEL: "Would like to receive promotion emails?",
+    ACCEPT_POLICIES_FIRST: "Please accept terms of use before!",
+    ACCEPT_POLICIES: "I acknowledge and accept the terms and policies."
   },
   SETTINGS: {
     TITLE: 'Settings',
@@ -303,7 +370,8 @@ export default {
     ADULTS: 'Adults',
     CHILDREN: 'Children',
     ADULT_DESCRIPTION: 'Over 12 years old',
-    CHILD_DESCRIPTION: '0-12 years old',
+    CHILD_DESCRIPTION: '2-12 years old',
+    BABY_DESCRIPTION: '0-2 years old',
     CHECK_PRICE: 'Check price',
     DISCLAIMER: 'By clicking "Check price", you agree to receive email notifications.',
     FULL_SERVICE: 'Full service',
@@ -345,6 +413,76 @@ export default {
       BUTTON: 'Learn more'
     }
   },
+  PLACEHOLDER: {
+    FIRSTNAME: "Enter first name",
+    LASTNAME: "Enter last name",
+    BIRTHDAY: "Select date of birth",
+    EMAIL: "Enter email",
+    PHONE: "Enter phone number",
+    COUNTRY_CODE: "Select country code",
+    FLIGHT_TYPE: "Select flight class",
+    PASSENGER_TYPE: "Select passenger type",
+    FLIGHT_CLASS: "Select your flight class",
+    CODE: "Code",
+    LUGGAGE_NUMBER: "Enter number of luggage",
+    NOTE: "Enter a note",
+    DRIVER_NOTE: "Enter note for driver"
+  },
+  PRIVACY: {
+    TITLE: 'Privacy Policy',
+    DESCRIPTION: 'This policy explains how we collect, use, and protect your personal information.',
+    SECTIONS: {
+      INTRODUCTION: {
+        TITLE: 'Our Commitment to Your Privacy',
+        CONTENT: 'We are committed to protecting your privacy and ensuring that your personal information is handled responsibly. will not be shared with third parties for marketing purposes. Your data will not be transferred to external organizations.'
+      },
+      INFORMATION_COLLECTION: {
+        TITLE: 'Information Collection',
+        CONTENT: 'We may collect personal information from you when you use our services, including your name, email address, and payment information.'
+      },
+      INFORMATION_USE: {
+        TITLE: 'Information Use',
+        CONTENT: 'We use your personal information to provide and improve our services, communicate with you, and process your transactions.'
+      },
+      INFORMATION_PROTECTION: {
+        TITLE: 'Information Protection',
+        CONTENT: 'We take the security of your personal information seriously. We use reasonable technical, administrative, and physical safeguards to protect your data against unauthorized access, loss, misuse, or alteration. While we strive to protect your personal information, no method of transmission over the Internet or electronic storage is 100% secure, so we cannot guarantee absolute security.'
+      },
+      CHANGES: {
+        TITLE: 'Changes to This Policy',
+        CONTENT: 'We may update this Privacy Policy periodically to reflect changes in our practices, technology, legal requirements, or for other reasons. When we do, we will post the updated version on our website with the revised date. We encourage you to review this page regularly to stay informed about how we protect your information.'
+      }
+    },
+    OUR_COMMITMENT: {
+      TITLE: 'Our Commitment to Your Privacy',
+      CONTENT: 'We are committed to protecting your privacy. Your data, including mobile information, will not be shared with third parties for marketing purposes. Your data will not be transferred to external organizations.'
+    }
+  },
+  TERMS: {
+    TITLE: 'Terms and Conditions',
+    CONTENT: 'Please read these terms and conditions carefully.',
+    SECTIONS: {
+      PAR1: {
+        CONTENT: 'Our services are not intended to be used as a means of avoiding mandatory official procedures during passenger handling, including passport control, passenger screening, or customs clearance.'
+      },
+      PAR2: {
+        CONTENT: 'Immigration and customs areas are independent entities operating under their own regulations, which must be followed at all times. Passengers are solely responsible for carrying and managing their own travel documents and belongings while in these areas.'
+      },
+      PAR3: {
+        CONTENT: 'Please note that the airline, immigration authorities, and service representatives operate independently from each other. In the event of flight delays, cancellations, or changes in border regulations that prevent passengers from boarding or entering a country, these Terms and Conditions will still apply.'
+      },
+      PAR4: {
+        CONTENT: 'If passengers are unable to travel and therefore cannot use the booked services, fees remain non-refundable to cover airport charges and the time allocated by our staff for the scheduled service.'
+      },
+
+      PAR5: {
+        CONTENT: 'We are not responsible for decisions made by airlines, customs, or immigration officials. The level of assistance our representatives can provide is subject to the authorization of airport authorities, as rules and service availability may vary from one airport to another.'
+      },
+    }
+
+  },
+
+
   CONTACT: {
     TITLE: 'Contact us',
     SUBTITLE: 'Our multilingual team is ready to assist you 24/7',
@@ -360,7 +498,18 @@ export default {
       FIRST_NAME: 'First name',
       LAST_NAME: 'Last name',
       EMAIL: 'Email',
-      QUESTION: 'Your question'
+      QUESTION: 'Your question',
+      TITLE_LABEL: "Title",
+      SUBMIT: "Submit",
+      DONE_OPERATION: "Email sent successfully",
+      VALIDATION: {
+        FIRST_NAME_REQUIRED: "First name is required",
+        LAST_NAME_REQUIRED: "Last name is required",
+        EMAIL_REQUIRED: "Email is required",
+        EMAIL_INVALID: "Invalid email address",
+        QUESTION_REQUIRED: "Please enter your question",
+        TITLE_REQUIRED: "Please enter a title"
+      }
     },
     FAQ: {
       TITLE: 'Frequently asked questions',
@@ -391,7 +540,10 @@ export default {
   AUTH: {
     SIGN_IN: 'Sign in',
     SIGN_UP: 'Sign up',
+    RESET_PASSWORD: 'Reset Password',
+    SEND_RESET_REQUEST: "Ask for reset",
     EMAIL: 'Email',
+    CODE: "Code",
     PASSWORD: 'Password',
     FIRST_NAME: 'First name',
     LAST_NAME: 'Last name',
@@ -399,6 +551,7 @@ export default {
     FORGOT_PASSWORD: 'Forgot password?',
     DONT_HAVE_ACCOUNT: "Don't have an account?",
     ALREADY_HAVE_ACCOUNT: 'Already have an account?',
+    REMEMBER_YOUR_PASSWORD: "You remember your credentials?",
     USERNAME_PLACEHOLDER: 'Username',
     PASSWORD_PLACEHOLDER: 'Password',
     OLD_PASSWORD_PLACEHOLDER: 'Old Password',
@@ -406,6 +559,9 @@ export default {
     FIRST_NAME_PLACEHOLDER: 'First name',
     LAST_NAME_PLACEHOLDER: 'Last name',
     EMAIL_PLACEHOLDER: 'Email',
+    NEW_PASSWORD: "New Password",
+    RESET_LINK_SENT: "A password reset link has been sent to your email address.",
+    PASSWORD_RESET_SUCCESS: "Your password has been reset successfully.",
     PASSWORD_STRENGTH: {
       PROMPT: 'Choose a password',
       WEAK: 'Too simple',
@@ -423,8 +579,11 @@ export default {
       CONFIRM_PASSWORD_REQUIRED: 'Password confirmation is required',
       PASSWORDS_NOT_MATCH: 'Passwords do not match',
       OLD_PASSWORD_REQUIRED: 'Old password is required',
-      PASSWORD_WEAK: 'Password must be at least 8 characters long and include a number'
-    }
+      PASSWORD_WEAK: 'Password must be at least 8 characters long and include a number',
+      CODE_REQUIRED: "Verification code is required",
+      CODE_INVALID: "Verification code must be 6 digits"
+    },
+    AUTHENTICATION_REQUIRED: "You need to authenticate to perform this action."
   },
   NAVIGATION: {
     HOME: "Home",
@@ -435,7 +594,8 @@ export default {
   ARTICLES: {
     LATEST: "Some Latest Articles",
     READ_MORE: "Read More",
-    SHOW_MORE: "Show more articles"
+    SHOW_MORE: "Show more articles",
+    EXPLORE_BLOGS: "Explore our featured travel stories and guides"
   },
   AIRPORT: {
     title: "World's leading Meet & Greet service",
@@ -496,6 +656,11 @@ export default {
     BLOG_FETCH_FAILED: "Failed to load articles. Please try again later.",
     BLOG_FETCH_FAILED_DETAILS: "Error Loading Blog Post. Please try again later.",
     TRY_AGAIN: "Try again.",
+    REQUIRED_AIRPORT: "Please select an airport",
+    REQUIRED_SERVICE_TYPE: "Please select a service type",
+    REQUIRED_DATE: "Please select a service date",
+    REQUIRED_EMAIL: "Please enter your email",
+    INVALID_EMAIL: "Please enter a valid email address"
   },
   BLOG_ARTICLES: {
     TITLE: "Blog Articles",
@@ -516,12 +681,12 @@ export default {
     PENDING:  "Pending",
     RESOLVED: "Resolved",
     CANCELED: "Canceled",
-    OPEN: 'Open', 
-    IN_PROGRESS: 'In progress', 
-    WAITING_FOR_CUSTOMER: 'Waiting for customer response', 
-    ESCALATED: 'Escalated', 
-    RESOLVED: 'Resolved', 
-    CLOSED: 'Closed', 
+    OPEN: 'Open',
+    IN_PROGRESS: 'In progress',
+    WAITING_FOR_CUSTOMER: 'Waiting for customer response',
+    ESCALATED: 'Escalated',
+    RESOLVED: 'Resolved',
+    CLOSED: 'Closed',
     TYPE: "Type",
     URGENT: "Urgent",
     SEARCH_PLACEHOLDER: "Title/Firstname/LastName/Description/Type/Status",
@@ -569,5 +734,58 @@ export default {
     EUR: "Euro",
     USD: "United States Dollar",
     SELECT_CURRENCY: "Select Currency"
+  },
+  ORDERS: {
+    TITLE: 'Orders',
+    ORDER: 'Order',
+    AIRPORT: 'Airport',
+    DATE: 'Date',
+    ACTIONS: 'Actions',
+    DISPLAY: 'Display',
+    CANCEL:'Cancel',
+    ORDER_EMPTY: 'No orders found',
+    CONFIRM_CANCEL: 'Are you sure you want to cancel this order?',
+    PENDING_PAYMENT: 'Pending payment',
+    PENDING_VALIDATION: 'Pending validation',
+    CREATED: 'Created',
+    HANDLED: 'Handled',
+    CANCELED: 'Canceled',
+    STATUT: 'Status',
+    PRICE: 'Price',
+    PAYMENT: 'Payment',
+    DETAILS: 'Details',
+    ORDER_INFO: 'Order Information',
+    HAS_DISABILITY: 'Has disability',
+    PASSENGERS: 'Passengers',
+    EMAIL: 'Email',
+    CONFIRM_DESACTIVATE_ORDER: 'Are you sure you want to desactivate this order?',
+    CONFIRM_ACTIVATE_ORDER: 'Are you sure you want to activate this order?',
+    AVAILABLE: 'Available Orders',
+    PRIMARY_PASSENGER: 'Primary passenger',
+    RATING: 'Rating',
+    FEEDBACK: 'Feedback',
+    TICKETS: 'Tickets',
+    NO_TICKETS: 'No tickets available for this order',
+    VALUE: 'Value',
+    EMAIL: 'Email',
+    TELEPHONE: 'Phone Number',
+    TEXT: 'Text',
+    DATE: 'Date',
+    NUMBER: 'Number',
+    ADDRESS: 'Addresse',
+    SUCCES: 'The element information has been successfully added',
+    ERROR_LABEL: 'Label already exists',
+    PRIORITY: 'Priority',
+    TICKET_STATUS: 'Ticket Status',
+    YOUR_FEEDBACK: 'Your Feedback',
+    DESCRIPTION:"Tell us more",
+    CANCELED_SUCCESS: 'successfully canceled.',
+    STATUS_UPDATED: 'Status successfully updated.',
+    NO_PRIMARY_PASSENGER: 'No primary passenger found.'
+
+  },
+  CURRENCY: {
+    TITLE: 'Currencies',
+    EXCHANGE_VALUE: 'Exchange Value'
   }
 }
