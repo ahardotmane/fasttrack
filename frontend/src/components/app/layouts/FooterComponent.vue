@@ -7,6 +7,9 @@
             <router-link to="/privacy-policy">
                 <div>Privacy Policy</div>
             </router-link>
+            <router-link to="/terms-conditions">
+                <div>Terms and Conditions</div>
+            </router-link>
         </div>
         <div class="copy-right">
             © {{ year }} Copyright <a href="/" target="_blank">Fast Track</a>
