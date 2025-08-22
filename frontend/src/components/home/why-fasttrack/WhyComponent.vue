@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full flex flex-col">
+  <div class="w-full flex flex-col" v-animateonscroll="{ enterClass: 'animate-fade-in-10 animate-spin-in-45 animate-slide-in-from-t-16' }">
     <h1 class="mt-10 font-sans font-semibold max-md:text-2xl md:text-3xl text-center">
       {{ $t('WHY_CHOOSE.TITLE') }}
     </h1>

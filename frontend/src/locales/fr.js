@@ -1,7 +1,7 @@
 export default {
   message: {
     hello: 'Bonjour',
-    welcomeHomePage: 'Bienvenue au '
+    welcomeHomePage: 'Bienvenue au {title}'
   },
   USER: {
     TITLE: 'Utilisateurs',

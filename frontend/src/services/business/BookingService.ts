@@ -11,11 +11,26 @@ export default class BookingService extends ContextService {
     super(app)
   }
 
+  public book(callback: HttpCallback,data) {
+    this.getApp().blockScreen();
+    callback.beforeSend();
+    this.axios.post(BOOKINGS_PATH,data)
+    .then(response => {
+        callback.onSuccess(response.data); 
+      }).catch(error => {   
+        callback.onError(error);
+      }).finally(() => {
+        this.getApp().releaseScreen();
+        callback.onComplete();
+      }
+    );
+  };
+
   public getBookings(callback: HttpCallback) {
     this.getApp().blockScreen();
     callback.beforeSend();
     this.axios.get(BOOKINGS_PATH).then(response => {
-        callback.onSuccess(response.data.length > 0 ? response.data : booking); 
+        callback.onSuccess(response.data); 
       }).catch(error => {   
         callback.onError(error);
       }).finally(() => {

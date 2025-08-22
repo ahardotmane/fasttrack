@@ -42,7 +42,7 @@
         }"
       >
         <blog-list-card
-          v-for="(blog, index) in blogs" 
+          v-for="(blog, index) in blogsToShow" 
           :key="blog.id" 
           :blog="blog"
           class="blog-card" 
@@ -83,7 +83,6 @@
 </template>
 
 <script>
-import BlogService from "@/services/business/BlogService";
 import Blogs from '@/mixins/common/Blogs';
 
 export default {
@@ -104,7 +103,10 @@ export default {
   },
   computed: {
     totalCards() {
-      return this.blogs.length
+      return this.blogsToShow.length
+    },
+    blogsToShow(){
+      return this.blogs?.slice(0,6)??[];
     },
     maxIndex() {
       return this.totalCards - this.cardsToShow

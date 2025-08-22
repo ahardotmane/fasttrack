@@ -26,5 +26,6 @@ public class BookingRequest {
     private PrimaryPassengerRequest primaryPassengerRequest;
     private List<PassengerRequest> passengersRequest;
     private Integer planId;
+    private Date date;
     private boolean acceptMarketing;
 }
