@@ -100,11 +100,14 @@ export default {
     CONFIRM_HIDE: 'Are you sure you want to hide this review?',
     CONFIRM_UNHIDE: 'Are you sure you want to show this review?',
     CONFIRM_DELETE: 'Are you sure you want to delete this review?',
-    CONFIRM_MODIFY: 'Are you sure you want to modify this review?'
+    CONFIRM_MODIFY: 'Are you sure you want to modify this review?',
+    MODIFIED_SUCCES: 'Feedback has been successfully modified',
+    NO_FEEDBACK_AVAILABLE: 'There is no feedback for the moment',
   },
   GLOBAL: {
     TOTAL: "Total",
     NEXT: "Next",
+    ID: 'ID',
     SEND: 'Send',
     SAVE: 'Save',
     UPDATE: 'Update',
@@ -418,6 +421,61 @@ export default {
     NOTE: "Enter a note",
     DRIVER_NOTE: "Enter note for driver"
   },
+  PRIVACY: {
+    TITLE: 'Privacy Policy',
+    DESCRIPTION: 'This policy explains how we collect, use, and protect your personal information.',
+    SECTIONS: {
+      INTRODUCTION: {
+        TITLE: 'Our Commitment to Your Privacy',
+        CONTENT: 'We are committed to protecting your privacy and ensuring that your personal information is handled responsibly. will not be shared with third parties for marketing purposes. Your data will not be transferred to external organizations.'
+      },
+      INFORMATION_COLLECTION: {
+        TITLE: 'Information Collection',
+        CONTENT: 'We may collect personal information from you when you use our services, including your name, email address, and payment information.'
+      },
+      INFORMATION_USE: {
+        TITLE: 'Information Use',
+        CONTENT: 'We use your personal information to provide and improve our services, communicate with you, and process your transactions.'
+      },
+      INFORMATION_PROTECTION: {
+        TITLE: 'Information Protection',
+        CONTENT: 'We take the security of your personal information seriously. We use reasonable technical, administrative, and physical safeguards to protect your data against unauthorized access, loss, misuse, or alteration. While we strive to protect your personal information, no method of transmission over the Internet or electronic storage is 100% secure, so we cannot guarantee absolute security.'
+      },
+      CHANGES: {
+        TITLE: 'Changes to This Policy',
+        CONTENT: 'We may update this Privacy Policy periodically to reflect changes in our practices, technology, legal requirements, or for other reasons. When we do, we will post the updated version on our website with the revised date. We encourage you to review this page regularly to stay informed about how we protect your information.'
+      }
+    },
+    OUR_COMMITMENT: {
+      TITLE: 'Our Commitment to Your Privacy',
+      CONTENT: 'We are committed to protecting your privacy. Your data, including mobile information, will not be shared with third parties for marketing purposes. Your data will not be transferred to external organizations.'
+    }
+  },
+  TERMS: {
+    TITLE: 'Terms and Conditions',
+    CONTENT: 'Please read these terms and conditions carefully.',
+    SECTIONS: {
+      PAR1: {
+        CONTENT: 'Our services are not intended to be used as a means of avoiding mandatory official procedures during passenger handling, including passport control, passenger screening, or customs clearance.'
+      },
+      PAR2: {
+        CONTENT: 'Immigration and customs areas are independent entities operating under their own regulations, which must be followed at all times. Passengers are solely responsible for carrying and managing their own travel documents and belongings while in these areas.'
+      },
+      PAR3: {
+        CONTENT: 'Please note that the airline, immigration authorities, and service representatives operate independently from each other. In the event of flight delays, cancellations, or changes in border regulations that prevent passengers from boarding or entering a country, these Terms and Conditions will still apply.'
+      },
+      PAR4: {
+        CONTENT: 'If passengers are unable to travel and therefore cannot use the booked services, fees remain non-refundable to cover airport charges and the time allocated by our staff for the scheduled service.'
+      },
+
+      PAR5: {
+        CONTENT: 'We are not responsible for decisions made by airlines, customs, or immigration officials. The level of assistance our representatives can provide is subject to the authorization of airport authorities, as rules and service availability may vary from one airport to another.'
+      },
+    }
+
+  },
+
+
   CONTACT: {
     TITLE: 'Contact us',
     SUBTITLE: 'Our multilingual team is ready to assist you 24/7',
@@ -650,5 +708,58 @@ export default {
     EUR: "Euro",
     USD: "United States Dollar",
     SELECT_CURRENCY: "Select Currency"
+  },
+  ORDERS: {
+    TITLE: 'Orders',
+    ORDER: 'Order',
+    AIRPORT: 'Airport',
+    DATE: 'Date',
+    ACTIONS: 'Actions',
+    DISPLAY: 'Display',
+    CANCEL:'Cancel',
+    ORDER_EMPTY: 'No orders found',
+    CONFIRM_CANCEL: 'Are you sure you want to cancel this order?',
+    PENDING_PAYMENT: 'Pending payment',
+    PENDING_VALIDATION: 'Pending validation',
+    CREATED: 'Created',
+    HANDLED: 'Handled',
+    CANCELED: 'Canceled',
+    STATUT: 'Status',
+    PRICE: 'Price',
+    PAYMENT: 'Payment',
+    DETAILS: 'Details',
+    ORDER_INFO: 'Order Information',
+    HAS_DISABILITY: 'Has disability',
+    PASSENGERS: 'Passengers',
+    EMAIL: 'Email',
+    CONFIRM_DESACTIVATE_ORDER: 'Are you sure you want to desactivate this order?',
+    CONFIRM_ACTIVATE_ORDER: 'Are you sure you want to activate this order?',
+    AVAILABLE: 'Available Orders',
+    PRIMARY_PASSENGER: 'Primary passenger',
+    RATING: 'Rating',
+    FEEDBACK: 'Feedback',
+    TICKETS: 'Tickets',
+    NO_TICKETS: 'No tickets available for this order',
+    VALUE: 'Value',
+    EMAIL: 'Email',
+    TELEPHONE: 'Phone Number',
+    TEXT: 'Text',
+    DATE: 'Date',
+    NUMBER: 'Number',
+    ADDRESS: 'Addresse',
+    SUCCES: 'The element information has been successfully added',
+    ERROR_LABEL: 'Label already exists',
+    PRIORITY: 'Priority',
+    TICKET_STATUS: 'Ticket Status',
+    YOUR_FEEDBACK: 'Your Feedback',
+    DESCRIPTION:"Tell us more",
+    CANCELED_SUCCESS: 'successfully canceled.',
+    STATUS_UPDATED: 'Status successfully updated.',
+    NO_PRIMARY_PASSENGER: 'No primary passenger found.'
+
+  },
+  CURRENCY: {
+    TITLE: 'Currencies',
+    EXCHANGE_VALUE: 'Exchange Value'
   }
 }

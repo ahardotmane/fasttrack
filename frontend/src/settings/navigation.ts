@@ -29,6 +29,15 @@ export default [
     "children": []
   },
   {
+    "title": $t("CURRENCY.TITLE"),
+    "path": "/currencies",
+    "icons": null,
+    "roles": [],
+    "svg": 'CurrencyIcon',
+    "application": ['CT'],
+    "children": []
+  },
+  {
     "title": $t("REVIEWS.TITLE"),
     "path": "/reviews",
     "icons":null,
@@ -61,6 +70,15 @@ export default [
     "icons":'',
     "roles": [],
     "svg": 'PlaneIcon',
+    "application": ['CT'],
+    "children": []
+  },
+  {
+    "title": $t("ORDERS.TITLE"),
+    "path": "/orders",
+    "icons": '',
+    "roles": [],
+    "svg": 'OrdersIcon',
     "application": ['CT'],
     "children": []
   },

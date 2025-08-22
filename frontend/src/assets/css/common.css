@@ -398,6 +398,16 @@ span.unit {
 }
 
 
+.p-rating-icon:hover {
+  transform: scale(1.1);
+  color: #ffd700 !important;
+}
+
+.p-rating-icon.p-rating-on-icon {
+  color: #ffd700 !important;
+}
+
+
 
 .ct-carousel .carousel-container .d-flex.flex-column.flex-center.mx-auto.ct-card {
    flex: 1;
