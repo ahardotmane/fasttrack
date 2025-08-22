@@ -1,5 +1,26 @@
 <template>
   <div>
+    <div class="w-full nav-bar-news">
+      <div class="d-flex gap-3">
+        <svg class="w-6 h-6 text-green-600 pointer" width="15" height="15" fill="currentColor" viewBox="0 0 24 24" @click="openWhatsApp">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+        <i class="pi pi-inbox black fz-24 pointer" @click="sendEmail"></i>
+      </div>
+      <Select  :modelValue="selectedCurrency" :placeholder="$t('CURRENCIES.SELECT_CURRENCY')" class="select-transparent" v-if="!$vuetify.display.smAndDown" :options="availableCurrencies"  optionLabel="name" optionValue="code" @update:modelValue="setSelectedCurrency">
+        <template #value="slotProps">
+          <div v-if="slotProps.value">{{$t("CURRENCIES."+slotProps.value)}} ({{getCurrencySymbol(slotProps.value)}})</div>
+          <div v-else>{{slotProps.placeholder}}</div>
+        </template>
+        <template #option="slotProps">
+          <div class="flex items-center gap-small">
+            <span>{{slotProps.option.name}}</span>
+            <span>{{ $t("CURRENCIES."+slotProps.option.code) }}</span>
+          </div>
+        </template>
+      </Select>
+        
+    </div>
     <ButtonScrollTop />
     <nav class="nb-default w-100">
       <div class="nb-container d-flex flex-aligned mx-auto w-100">
@@ -14,7 +35,7 @@
           </v-icon>
 
           <!-- Logo -->
-          <router-link to="/home" class="nav-logo d-flex flex-center">
+          <router-link to="/" class="nav-logo d-flex flex-center">
             <img src="/logo.png" class="logo" />
           </router-link>
         </div>
@@ -38,7 +59,7 @@
             }}</v-icon>
             {{ sessionService.isAuthenticated() ? 'Dashboard' : $t('USER.LOGIN') }}
           </router-link> -->
-          <router-link to="/customer-questions" class="nb-link">
+          <router-link to="/contact-us" class="nb-link">
             <v-icon>mdi-headset</v-icon> {{$t('NAVIGATION.CONTACT_US')}}
           </router-link>
         </div>
@@ -51,7 +72,7 @@
           optionLabel="name" 
           optionValue="code"
           :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')" 
-          class="language-chooser only-flag-select"
+          class="language-chooser select-without-border"
           @update:modelValue="modifyLocale"
         >
           <template #value="slotProps">
@@ -76,11 +97,11 @@
 
         <!-- Desktop Login Button -->
         <router-link
-          to="/login"
+          :to="sessionService.isAuthenticated()?'/dashboard':'/login'"
           :class="{ hidden: hideLogin }"
           v-if="!$vuetify.display.smAndDown"
         >
-          <outlined-btn type="primary" class="nav-btn">{{ $t('USER.LOGIN') }}</outlined-btn>
+          <outlined-btn type="primary" class="nav-btn">{{ $t(sessionService.isAuthenticated()?'USER.DASHBOARD':'USER.LOGIN') }}</outlined-btn>
         </router-link>
       </div>
     </nav>
@@ -125,13 +146,34 @@
           <span>{{ sessionService.isAuthenticated() ? 'Dashboard' : $t('USER.LOGIN') }}</span>
         </router-link> -->
 
-        <router-link to="/customer-questions" class="mobile-link" @click="showMobile = false">
+        <router-link to="/contact-us" class="mobile-link" @click="showMobile = false">
           <v-icon>mdi-headset</v-icon>
           <span>{{$t('NAVIGATION.CONTACT_US')}}</span>
         </router-link>
 
         <!-- Language Chooser (Mobile) -->
-        <div class="mobile-language-container">
+        <div class="mobile-selectors-container">
+          <Select :modelValue="selectedCurrency" :options="availableCurrencies"  optionLabel="name" optionValue="code" class="mobile-language-chooser" @update:modelValue="(val)=>{setSelectedCurrency(val);showMobile=false;}">
+            <template #value="slotProps">
+              <div v-if="slotProps.value" class="flex items-center gap-small">
+                <span  class="mr-2" style="font-size: 16px;">{{getCurrencySymbol(slotProps.value)}}</span>
+                <span>{{ $t("CURRENCIES."+slotProps.value) }}</span>
+              </div>
+              <span v-else>
+                {{ $t('CURRENCIES.SELECT_CURRENCY') }}
+              </span>
+            </template>
+            <template #option="slotProps">
+              <div class="flex items-center gap-small">
+                <span>{{slotProps.option.name}}</span>
+                <span>{{ $t("CURRENCIES."+slotProps.option.code) }}</span>
+              </div>
+            </template>
+            <template #dropdownicon>
+              <i class="pi pi-money-bill" />
+            </template>
+          </Select>
+
           <Select
             v-model="selectedLanguage"
             :options="languages"
@@ -150,7 +192,7 @@
                 <span>{{ $t(getLanguageName(slotProps.value)) }}</span>
               </div>
               <span v-else>
-                Select Language
+                {{ $t('LANGUAGES.SELECT_PLACEHOLDER') }}
               </span>
             </template>
             <template #option="slotProps">
@@ -173,12 +215,12 @@
 
         <!-- Mobile Login Button -->
         <router-link
-          to="/support?demo=1"
+          :to="sessionService.isAuthenticated()?'/dashboard':'/login'"
           :class="{ hidden: hideLogin }"
           @click="showMobile = false"
         >
           <outlined-btn type="primary" class="mobile-login-btn">{{
-            $t('USER.LOGIN')
+            $t(sessionService.isAuthenticated()?'USER.DASHBOARD':'USER.LOGIN')
           }}</outlined-btn>
         </router-link>
       </div>
@@ -190,10 +232,8 @@
 import SessionService from '@/services/common/SessionService'
 import ButtonScrollTop from '@/components/app/ButtonScrollTop.vue'
 import Select from 'primevue/select';
-import Languages from '@/mixins/common/Languages';
 
 export default {
-  mixins:[Languages],
   props: {
     hideLogin: {
       type: Boolean,
@@ -238,7 +278,7 @@ export default {
 }
 
 .nb-container {
-  max-width: 1200px !important;
+  max-width: 1500px !important;
   justify-content: space-between;
   padding: 15px 20px;
   height: 80px;
@@ -270,7 +310,7 @@ export default {
 }
 
 .nb-link:hover {
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .nav-btn {
@@ -280,7 +320,7 @@ export default {
 }
 
 a.router-link-active.nb-link {
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .logo {
@@ -296,8 +336,8 @@ a.router-link-active.nb-link {
 }
 
 .language-chooser :deep(.p-select:focus) {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 1px #d4af37;
+  border-color: var(--fs-lux-color);
+  box-shadow: 0 0 0 1px var(--fs-lux-color);
 }
 
 .language-chooser :deep(.p-select-dropdown) {
@@ -371,11 +411,11 @@ a.router-link-active.nb-link {
 
 .mobile-link:hover {
   background-color: #f5f5f5;
-  color: #d4af37;
+  color: var(--fs-lux-color);
 }
 
 .mobile-link.router-link-active {
-  color: #d4af37;
+  color: var(--fs-lux-color);
   background-color: #f5f5f5;
 }
 
@@ -389,9 +429,12 @@ a.router-link-active.nb-link {
   font-size: 15px;
 }
 
-.mobile-language-container {
+.mobile-selectors-container {
   padding: 0 20px;
   margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .mobile-language-chooser {
@@ -407,14 +450,17 @@ a.router-link-active.nb-link {
 }
 
 .mobile-language-chooser :deep(.p-select:focus) {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 1px #d4af37;
+  border-color: var(--fs-lux-color);
+  box-shadow: 0 0 0 1px var(--fs-lux-color);
 }
 
 /* Hide desktop nav on mobile */
 @media (max-width: 959px) {
   .nb-links-container {
     display: none;
+  }
+  .nav-bar-news{
+    display: none!important;
   }
 }
 
@@ -451,5 +497,34 @@ a.router-link-active.nb-link {
   .md\:w-32 {
     width: 8rem;
   }
+}
+.currency-selector{
+  color: var(--fs-primary-color);
+  border-radius: 50%;
+  border: 1px solid var(--fs-primary-color);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.6s ease-in;
+}
+
+.select-transparent{
+  background-color: transparent!important;
+  border:unset!important;
+}
+
+.currency-selector:hover{
+  color: white!important;
+  background-color: var(--fs-primary-color)!important;
+}
+.nav-bar-news{
+  height: 30px;
+  padding: 2px 30px;
+  background-color: #f1f2f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 </style>

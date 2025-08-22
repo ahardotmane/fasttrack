@@ -1,8 +1,6 @@
 <template>
-    <img src="/logo.png" class="logo-login"/>
+    <img src="/logo.png"/>
 </template>
 <style scoped>
-.logo-login{
-    width: 300px;
-}
+
 </style>

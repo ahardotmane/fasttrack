@@ -2,7 +2,6 @@
 import { provide, ref, onMounted, onBeforeUnmount } from 'vue'
 import SessionService from "@/services/common/SessionService";
 import SideBar from "@/components/app/side-bar/SideBar.vue";
-import NotificationsContent from '@/components/common/NotificationsContent.vue';
 import RightsService from "@/services/business/RightsService";
 import Notifications from '@/mixins/common/Notifications';
 
@@ -90,17 +89,16 @@ provide('scrollBottom', scrollBottomEmitter);
           v-if="isMobile"
           @click="toggleMobileMenu"
         >mdi-menu-close</v-icon>
-        <span class="ml-4 title">{{ titlePage }}</span>
+        <span class="title">{{ titlePage }}</span>
       </div>
-      <div class="post-header d-flex gap-15">
+      <div class="post-header d-flex flex-aligned gap-2">
         <Select 
-          v-model="selectedLanguage" 
-          v-if="!$vuetify.display.smAndDown"
+          v-model="selectedLanguage"
           :options="languages" 
           optionLabel="name" 
           optionValue="code"
           :placeholder="$t('LANGUAGES.SELECT_PLACEHOLDER')" 
-          class="language-chooser only-flag-select"
+          class="language-chooser select-without-border"
           @update:modelValue="updateLocale"
         >
           <template #value="slotProps">
@@ -122,37 +120,51 @@ provide('scrollBottom', scrollBottomEmitter);
             <div class="font-medium p-3">{{$t('LANGUAGES.AVAILABLE_LANGUAGES')}}</div>
           </template>
         </Select>
-        <div id="menu-notification-activator" class="notif-btn d-flex flex-center">
-          <v-badge :content="0" color="error" size="x-large">
-            <v-icon class="icon-header logout-icon">mdi-bell</v-icon>
-          </v-badge>
+        <div @click="showAssets=true" class="notif-btn d-flex flex-center">
+          <v-icon class="icon-header logout-icon">mdi-paperclip</v-icon>
         </div>
-        <div @click="logout" class="logout-btn d-flex flex-center">
-          <v-icon class="icon-header logout-icon">mdi-logout</v-icon>
-        </div>
+        <span @click="openPopover" class="pi pi-user user-popover"></span>
       </div>
-      <NotificationsContent />
     </header>
     <div id="main" ref="mainContainer" @scroll="handleScroll">
       <router-view></router-view>
     </div>
+    <AssetDialog v-model="showAssets" />
+    <Popover ref="op">
+      <ul class="list-none user-popover-list p-0 m-0 flex flex-col">
+        <router-link to="/profile/update">
+          <li class="flex items-center gap-2 cursor-pointer rounded-border">
+            <i class="pi pi-user"></i>
+            <span>Update profile</span>
+          </li>
+        </router-link>
+        <li class="flex items-center gap-2 cursor-pointer rounded-border logout-li" @click="logout">
+          <i class="pi pi-sign-out"></i>
+           <span>Logout</span>
+          </li>
+        </ul>
+    </Popover>
   </div>
 </template>
 
 <script lang="ts">
-import Languages from '@/mixins/common/Languages';
+import AssetDialog from '@/components/dialogs/AssetDialog.vue';
 
 export default {
-  mixins: [Notifications,Languages],
+  mixins: [Notifications],
   components: {
-    NotificationsContent
+    AssetDialog
   },
   data() {
     return {
       rightService: new RightsService(this),
+      showAssets:false
     }
   },
   methods: {
+    openPopover(event){
+      this.$refs.op.toggle(event);
+    },
     checkAccess() {
       let rightsCheck = this.$router.currentRoute.value.meta?.roles;
       if (typeof rightsCheck === 'function') {
@@ -166,7 +178,9 @@ export default {
       (async () => {
         await this.rightService.getRights({
           onSuccess: (response) => {
-            this.setRights(response.data);
+            const body = response.data;
+            this.setRights(body?.privileges??[]);
+            this.setCurrentUsername(body?.username??null);
             this.fetchedRightsFinished();
             this.checkAccess();
           },
@@ -207,6 +221,11 @@ export default {
 <style scoped>
 @media (max-width: 768px) {
 
+  .ct-header .title {
+    font-size: 18px!important;
+    margin-left: 5px!important;
+  }
+
   .menu-icon {
     cursor: pointer;
     margin-left: 0.5rem !important;
@@ -220,7 +239,7 @@ export default {
     margin-left: 0 !important;
     width: 100vw !important;
     margin-top: 50px;
-    padding: 10px 16px 16px 16px;
+    padding: 10px 5px 10px 5px;
     transition: margin-left 0.5s;
     overflow: auto;
     overflow-x: hidden;
@@ -288,6 +307,7 @@ export default {
 
 .ct-header .title {
   font-size: 20px;
+    margin-left: 16px;
 }
 
 .logout-icon {
@@ -321,5 +341,33 @@ export default {
 #main::-webkit-scrollbar-thumb {
   background: #c4cfd8 !important;
   border-radius: 50px !important;
+}
+.user-popover{
+  border:1px solid black;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 5px;
+}
+.user-popover-list li span{
+  font-size: smaller;
+}
+.user-popover-list li{
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.user-popover-list li:not(:last-child) {
+  border-bottom: 1px solid #b9b8b87e;
+}
+.user-popover-list li{
+  color: black;
+}
+.user-popover-list li:hover{
+  color: var(--fs-secondary-color-2);
+}
+.logout-li{
+  color: var(--fs-error-color)!important;
+}
+.logout-li:hover{
+  color: var(--fs-error-color-2)!important;
 }
 </style>

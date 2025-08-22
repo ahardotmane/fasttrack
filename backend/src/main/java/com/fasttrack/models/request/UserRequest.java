@@ -11,8 +11,7 @@ import java.util.Set;
 public class UserRequest {
     private String firstName;
     private String lastName;
-    private String username;
     private String email;
     private String rawPassword;
-    private Set<Long> rolesIds;
+    private Set<Integer> rolesIds;
 }

@@ -11,43 +11,56 @@ export default class BookingService extends ContextService {
     super(app)
   }
 
-  public getBookings(){
-    try {
-      const data = booking;
-      return data;
-    } catch (error) {
-      console.error('Error loading booking:', error);
-      return [];
-    }
+  public book(callback: HttpCallback,data) {
+    this.getApp().blockScreen();
+    callback.beforeSend();
+    this.axios.post(BOOKINGS_PATH,data)
+    .then(response => {
+        callback.onSuccess(response.data); 
+      }).catch(error => {   
+        callback.onError(error);
+      }).finally(() => {
+        this.getApp().releaseScreen();
+        callback.onComplete();
+      }
+    );
   };
 
-  public changeStatus(id: number, callback: HttpCallback) {
+  public getBookings(callback: HttpCallback) {
     this.getApp().blockScreen();
-    this.axios.patch(`${BOOKINGS_PATH}/${id}`)
-      .then(response => {
-        NotificationService.successSwal('Success', $t('BOOKING.MODIFICATION_SUCCEED'));
-        if (callback) {
-          callback.onSuccess(response.data);
-        }
-      })
-      .catch(error => {
-        NotificationService.errorSwal('Error', error.response.data?.message);
-        if (callback) {
-          callback.onError(error);
-        }
+    callback.beforeSend();
+    this.axios.get(BOOKINGS_PATH).then(response => {
+        callback.onSuccess(response.data); 
+      }).catch(error => {   
+        callback.onError(error);
+      }).finally(() => {
+        this.getApp().releaseScreen();
+        callback.onComplete();
+      }
+    );
+  };
+
+  public toggleActive(id: number, isActive: boolean, callback: HttpCallback) {
+    this.getApp().blockScreen();
+    this.axios.patch(`${BOOKINGS_PATH}/${id}/active`, null, {
+      params: { active: isActive } }
+    ).then(response => {
+        callback.onSuccess(response.data);
+      }).catch(error => {
+       callback.onError(error);
       }).finally(() => {
         this.getApp().releaseScreen();
       });
   }
 
-  public editBooking(booking: any, idBooking: number) {
+  public editAdminBooking(booking: any, idBooking: number, callback: HttpCallback) {
     this.getApp().blockScreen();
     this.axios.post(`${BOOKINGS_PATH}/${idBooking}`, booking)
       .then(response => {
-          NotificationService.successSwal('Success', $t('BOOKING.MODIFICATION_SUCCEED'));
+        callback.onSuccess(response.data);
       }) 
       .catch(error => {
-        NotificationService.errorSwal('Error',error.response.data?.message);
+        callback.onError(error);
       }).finally(()=>{
         this.getApp().releaseScreen();
       });

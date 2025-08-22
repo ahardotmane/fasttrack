@@ -1,6 +1,8 @@
 <template>
-  <div class="card reviews">
-  
+  <div v-if="loading" class="card reviews">
+    <SkeletonTable :nbColumn="5"></SkeletonTable>
+  </div>
+  <div v-else class="card reviews">
     <div class="rating-filter-wrapper">
         <label for="rating-filter">{{ $t('REVIEWS.RATING') }} </label>
         <!--<select id="rating-filter" v-model="selectedFilter">
@@ -26,7 +28,7 @@
         </thead>
         <tbody>
             <tr v-for="(review, index) in paginatedReviews" :key="index">
-            <td >{{ review.createdBy }}</td>
+            <td >{{ review.createdBy.firstName || review.createdBy.lastName }}</td>
             <td>{{ review.createdAt }}</td>
             <td>{{ review.rate ?? $t('REVIEWS.NO_RATING') }} ⭐</td>
             <td>
@@ -35,7 +37,7 @@
             </td>
             <td>
               <span class="pl-4">
-                <Tag v-if="review.isHidden" :value="$t('GLOBAL.YES')" severity="danger" class="mb-2"></Tag>
+                <Tag v-if="review.hidden" :value="$t('GLOBAL.YES')" severity="danger" class="mb-2"></Tag>
                 <Tag v-else :value="$t('GLOBAL.NO')" severity="success" class="mb-2"></Tag>
               </span>
             </td>
@@ -47,8 +49,10 @@
         </table>
         <PaginationComponent :total="filteredReviews?.length" v-model="pagination" />
     </div>
-    <p v-else>{{ $t('GLOBAL.EMPTY') }}</p>
-    <ViewReviewComment ref="viewReviewComment" />
+    <div v-else class="empty-skelet-container">
+      <el-empty :description="$t('GLOBAL.EMPTY')" />
+    </div>
+    <ViewFullText ref="viewReviewComment"/>
 </div>
 
 </template>
@@ -58,11 +62,12 @@ import { FILTERS } from '@/utils/RatingUtils';
 import { paginateData } from "@/utils/globalFunctions.ts";
 import notificationService from '@/services/common/NotificationService'
 import ReviewService from '@/services/business/ReviewService';
-import ViewReviewComment from '../Dialog/ViewReviewComment.vue';
+import ViewFullText from '../Dialog/ViewFullText.vue';
+import SkeletonTable from '../CommonSkeleton/SkeletonTable.vue';
 
 export default {
   name: 'RatingTable',
-  components:{ ViewReviewComment},
+  components:{ ViewFullText, SkeletonTable},
   emits: ['update:isHidden'],
   data() {
     return {
@@ -73,8 +78,9 @@ export default {
       },
       reviews: [],
       FILTERS,
-      reviewService: new ReviewService(),
-      viewReviewComment: null
+      reviewService: new ReviewService(this),
+      viewReviewComment: null,
+      loading: false,
     };
   },
   computed: {
@@ -88,17 +94,29 @@ export default {
   },
   methods: {
     fetReviews(){
-      this.reviews = this.reviewService.getReviews();
+      this.reviews = this.reviewService.getReviews({
+        beforeSend: () => { this.loading = true },
+        onSuccess: (data) => { 
+          this.reviews = data;
+        },
+        onError: (error) => {},
+        onComplete: () => { this.loading = false },
+      });
     },
     hideReview(index) {
-      const text = this.paginatedReviews[index].isHidden
+      const text = this.paginatedReviews[index].hidden
         ? this.$t('REVIEWS.CONFIRM_UNHIDE')
         : this.$t('REVIEWS.CONFIRM_HIDE');
 
       notificationService.confirm(text, {
         done: () => {
-          this.paginatedReviews[index].isHidden = !this.paginatedReviews[index].isHidden;
-          this.reviewService.hideUnhideReview(this.paginatedReviews[index].id, this.paginatedReviews[index]);
+          this.reviewService.hideReview(this.paginatedReviews[index].id, {
+            onSuccess: (response) => {
+              this.paginatedReviews[index].hidden = response.hidden;
+              notificationService.inform(this.$t('REVIEWS.HIDDEN_SUCCES'));
+            },
+            onError: (error) => {}
+          });
         },
         cancel: () => {
           notificationService.inform(this.$t('GLOBAL.CANCEL'));
@@ -106,7 +124,7 @@ export default {
       });
     },
     openViewCommentDialog(comment){
-      this.$refs.viewReviewComment.consultComment(comment);  
+      this.$refs.viewReviewComment.consultComment(comment, this.$t('REVIEWS.COMMENT'));  
     },
   },
   created() {

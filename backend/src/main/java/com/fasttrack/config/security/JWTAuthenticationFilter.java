@@ -4,6 +4,7 @@ import com.fasttrack.models.ErrorMessage;
 import com.fasttrack.repositories.UserRepository;
 import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.utils.JSONConverter;
+import com.fasttrack.utils.services.LocaleService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,6 +34,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     private final AuthenticationManager authenticationManager;
     private final LoggedUserService loggedUserService;
     private final UserRepository userRepository;
+    private final LocaleService localeService;
 
     @Override
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) {
@@ -51,7 +53,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         auth.getAuthorities().forEach(a ->
                 roles.add(a.getAuthority())
         );
-        com.fasttrack.entities.auth.User account = this.userRepository.findByEmailOrUsername(foundUser.getUsername());
+        com.fasttrack.entities.auth.User account = this.userRepository.findByEmail(foundUser.getUsername());
         if(account==null)
         {
             showErrorResponse(response,LOGIN_DETAILS_WRONG);
@@ -71,9 +73,11 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     private void showErrorResponse(HttpServletResponse response, ErrorMessage errorMessage) throws IOException {
         response.setContentType(APPLICATION_JSON_VALUE);
         response.setStatus(errorMessage.getCode());
+        ErrorMessage copy = errorMessage.copy();
+        copy.setMessage(localeService.getMessage(copy.getMessage()));
         JSONConverter.getMapper().writeValue(
                 response.getOutputStream(),
-                errorMessage
+                copy
         );
     }
 }

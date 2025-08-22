@@ -8,8 +8,9 @@ import java.util.List;
 
 public interface RoleService {
     RoleResponse createRole(RoleRequest request);
-    RoleResponse updateRole(Long id,RoleRequest request);
+    RoleResponse updateRole(Integer id,RoleRequest request);
     List<RoleResponse> getAllRoles();
-    void deleteRole(Long id);
+    void deleteRole(Integer id);
+    RoleResponse toggleRoleStatus(Integer id);
     List<PrivilegeResponse> getAllPrivileges();
 }

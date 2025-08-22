@@ -46,7 +46,7 @@
             </div>
           </div>
         </div>
-        <img :src="this.generateR2Link(blog.photoUrl)" :alt="blog.title" class="hero-image" />
+        <img :src="generateR2Link(blog.photoUrl)" :alt="blog.title" class="hero-image" />
       </div>
 
       <!-- Content Section -->
@@ -121,13 +121,10 @@ export default {
         beforeSend: () => {
           this.loading = true
           this.error = null
-          console.log('Fetching blog with ID:', id)
         },
         onSuccess: (data) => {
-          console.log('Blog data received:', data)
           if (data) {
             this.blog = data
-            console.log('Generated R2 URL:', this.generateR2Link(data.photoUrl))
           } else {
             this.error = 'Blog post not found'
           }
@@ -342,6 +339,7 @@ export default {
   background: white;
   padding: 40px;
   border-radius: 12px;
+  max-width: 1200px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -350,7 +348,7 @@ export default {
   padding: 20px;
   background: #f8f9fa;
   border-radius: 8px;
-  border-left: 4px solid #d4af37;
+  border-left: 4px solid var(--fs-lux-color);
 }
 
 .summary-text {
@@ -397,7 +395,7 @@ export default {
 }
 
 .tag {
-  background: #d4af37;
+  background: var(--fs-lux-color);
   color: white;
   padding: 6px 12px;
   border-radius: 20px;

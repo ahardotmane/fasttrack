@@ -5,20 +5,27 @@ import type { Axios } from "axios";
 import {$t } from "@/plugins/i18n";
 import users from './demoData/users.json';
 import NotificationService from '../common/NotificationService';
+import { ca } from 'element-plus/es/locale/index.mjs';
 
 export default class UsersService extends ContextService {
   constructor(app: any) {
     super(app)
   }
 
-  public getUsers(){
-    try {
-      const data = users;
-      return data;
-    } catch (error) {
-      console.error('Error loading users:', error);
-      return [];
-    }
+  public getUsers(callback: HttpCallback){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.get(`${USERS_PATH}`)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
   };
 
   public changeStatus(id: number, active: boolean, callback: HttpCallback) {
@@ -28,7 +35,6 @@ export default class UsersService extends ContextService {
         if (callback) {
           callback.onSuccess(response.data);
         }
-        NotificationService.successSwal('Success', $t('USER.MODIFICATION_SUCCEED'));
       })
       .catch(error => {
         if (callback) {
@@ -39,14 +45,14 @@ export default class UsersService extends ContextService {
       });
   }
 
-  public editUser(user: any, idUser: number) {
+  public editUser(user: any, idUser: number, callback: HttpCallback) {
     this.getApp().blockScreen();
     this.axios.put(`${USERS_PATH}/${idUser}`, user)
       .then(response => {
-        NotificationService.successSwal('Success', $t('USER.MODIFICATION_SUCCEED'));
+        callback.onSuccess(response.data);
       }) 
       .catch(error => {
-        NotificationService.errorSwal('Error', error.response.data?.message);
+        callback.onError(error);
       }).finally(() => {
         this.getApp().releaseScreen();
       });
@@ -70,5 +76,53 @@ export default class UsersService extends ContextService {
         this.getApp().releaseScreen();
       });
   }
+
+  public getProfileData(callback: HttpCallback){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.get(`${USERS_PATH}/profile`)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  };
+
+  public updateProfileData(callback: HttpCallback,data){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.patch(`${USERS_PATH}/profile`,data)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  };
+
+  public updatePasswordProfile(callback: HttpCallback,data){
+      this.getApp().blockScreen();
+      callback?.beforeSend();
+      this.axios.post(`${USERS_PATH}/password/update`,data)
+      .then(response => {
+        callback?.onSuccess(response.data);  
+      })
+      .catch(error => {
+        callback?.onError(error);
+      })
+      .finally(() => {
+        this.getApp().releaseScreen();
+        callback?.onComplete();
+      });
+  };
 
 }

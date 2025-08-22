@@ -23,4 +23,5 @@ public class TicketResponse {
     private Date updatedAt;
     private UserResponse createdBy;
     private UserResponse updatedBy;
+    private List<AttachmentResponse> attachments;
 }

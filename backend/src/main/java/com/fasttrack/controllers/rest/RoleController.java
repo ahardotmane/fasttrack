@@ -24,7 +24,7 @@ public class RoleController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RoleResponse> updateRole(@PathVariable Long id, @RequestBody RoleRequest request) {
+    public ResponseEntity<RoleResponse> updateRole(@PathVariable Integer id, @RequestBody RoleRequest request) {
         return ResponseEntity.ok(roleService.updateRole(id, request));
     }
 
@@ -39,8 +39,14 @@ public class RoleController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteRole(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteRole(@PathVariable Integer id) {
         roleService.deleteRole(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/active")
+    public ResponseEntity<RoleResponse> toggleRoleActive(@PathVariable Integer
+                                                                     id) {
+        return ResponseEntity.ok(roleService.toggleRoleStatus(id));
     }
 }

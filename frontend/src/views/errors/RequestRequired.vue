@@ -6,7 +6,7 @@
         <h5 class="text-center">
             You don't have access to our application, you need to request access by contacting us.
         </h5>
-        <router-link to="/support?demo=1">
+        <router-link to="/">
             <PrimaryBtn>
                 <v-icon>mdi-security</v-icon>
                  <span>Get Access</span>

@@ -8,7 +8,9 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Table(name = "ticket")
 @Entity
@@ -36,4 +38,13 @@ public class Comment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(columnDefinition = "VARCHAR(255)")
     private Ticket ticket;
+
+    @OneToMany(mappedBy = "comment",cascade = CascadeType.ALL)
+    private List<CommentAttachment> attachments;
+
+    public void addAttachment(CommentAttachment attachment){
+        if(attachments==null) attachments = new ArrayList<>();
+        attachment.setComment(this);
+        attachments.add(attachment);
+    }
 }

@@ -6,6 +6,7 @@ import com.fasttrack.config.security.SecurityParameters;
 import com.fasttrack.repositories.UserRepository;
 import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.services.imp.LoggedUserServiceImp;
+import com.fasttrack.utils.services.LocaleService;
 import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -46,7 +47,7 @@ public class SecurityConfig {
     private final UserRepository userRepository;
     private final LoggedUserService loggedUserService;
     private final SecurityParameters securityParameters;
-    private final UserDetailsService userDetailsService;
+    private final LocaleService localeService;
     private final AuthenticationManagerBuilder authManagerBuilder;
     private final AccessDeniedHandler accessDeniedHandler;
     private final AuthenticationEntryPoint authenticationEntryPoint;
@@ -86,7 +87,7 @@ public class SecurityConfig {
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(e->e.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-        http.addFilter(new JWTAuthenticationFilter(authenticationManager(),loggedUserService,userRepository))
+        http.addFilter(new JWTAuthenticationFilter(authenticationManager(),loggedUserService,userRepository,localeService))
                 .addFilterBefore(new JWTAuthorizationFilter(securityParameters), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

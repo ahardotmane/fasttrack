@@ -42,38 +42,13 @@
 
 <script>
 import BlogListCard from '../cards/BlogListCard.vue';
-import BlogService from '@/services/business/BlogService'
+import BlogService from '@/services/business/BlogService';
+import Blogs from '@/mixins/common/Blogs';
 
 export default {
+  mixins:[Blogs],
   components: {
     BlogListCard
-  },
-  data() {
-    return {
-      blogs: [],
-      loading: true,
-      error: null,
-      blogService:new BlogService(this)
-    };
-  },
-  methods: {
-    fetchBlogs() {
-      this.blogService.getBlogs({
-        beforeSend: () => {
-          this.error = null;
-          this.loading = true;
-        },
-        onSuccess: (data) => {
-          this.blogs = data;
-        },
-        onError: (error) => {
-          this.error = this.$t('ERRORS.BLOG_FETCH_FAILED');
-        },
-        onComplete: () => {
-          this.loading = false;
-        }
-      });
-    }
   },
   created() {
     this.fetchBlogs();

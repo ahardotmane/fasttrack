@@ -11,6 +11,7 @@ import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.*;
 
 import java.io.IOException;
+import java.util.Comparator;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -94,5 +95,26 @@ public class CloudflareR2Service {
                 .prefix(path)
                 .build()
         ).contents().stream().map(S3Object::key).toList();
+    }
+
+    public List<String> getListObjectKeysDesc(String bucket, String path){
+        return s3Client.listObjects(ListObjectsRequest
+                .builder()
+                .bucket(bucket)
+                .prefix(path)
+                .build()
+        ).contents()
+                .stream()
+                .sorted(Comparator.comparingInt(e->e.lastModified().getNano()))
+                .map(S3Object::key).toList();
+    }
+
+    public List<S3Object> getListObjects(String bucket, String path){
+        return s3Client.listObjects(ListObjectsRequest
+                .builder()
+                .bucket(bucket)
+                .prefix(path)
+                .build()
+        ).contents();
     }
 }

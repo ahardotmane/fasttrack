@@ -3,122 +3,15 @@
     <div class="background-overlay">
       <div class="content-wrapper">
         <div class="header-text">
-          <h5 class="tagline">{{ $t('message.welcomeHomePage') }} {{ $t('VIP.TITLE') }}</h5>
+          <h5 class="tagline">{{ $t('message.welcomeHomePage',{title:'Fast Track'}) }}</h5>
           <h1 class="main-heading">
             {{ $t('VIP.MAIN_HEADING') }}
           </h1>
         </div>
 
-        <div class="booking-form">
-          <div class="form-inputs-row">
-            <div class="input-group-first">
-              <span class="p-input-icon-left">
-                <Dropdown
-                  v-model="selectedAirport"
-                  :options="airports"
-                  optionLabel="name"
-                  :placeholder="$t('BOOKING.AIRPORT')"
-                  class="dropdown-first bg-white"
-                />
-              </span>
-            </div>
+        <CheckPriceForm linear/>
 
-            <div class="input-group-middle">
-              <Dropdown
-                v-model="selectedServiceType"
-                :options="serviceTypes"
-                optionLabel="name"
-                :placeholder="$t('BOOKING.SERVICE_TYPE')"
-                class="dropdown-middle bg-white"
-              />
-            </div>
-
-            <div class="input-group-middle ">
-              <Calendar
-                v-model="serviceDate"
-                :placeholder="$t('VIP.SERVICE_DATE')"
-                class="calendar-middle"
-              />
-            </div>
-
-            <div class="input-group-middle">
-              <div class="passenger-selector bg-white">
-                <Button
-                  type="button"
-                  class="passenger-btn w-full"
-                  @click="togglePassengerDropdown"
-                >
-                  <i class="pi pi-users"></i>
-                  <span>
-                    {{ passengerCount }} {{ $t('BOOKING.ADULT') }}{{ passengerCount > 1 ? 's' : '' }} •
-                    {{ childrenCount > 0 ? childrenCount + ' ' + $t('BOOKING.CHILD') + (childrenCount > 1 ? ($i18n.locale === 'fr' ? 's' : 'ren') : '') : $t('VIP.NO_CHILDREN') }}
-                  </span>
-                </Button>
-                <div v-if="showPassengerDropdown" class="passenger-dropdown">
-                  <div class="passenger-type">
-                    <div class="passenger-label">
-                      <div>{{ $t('BOOKING.ADULT') }}</div>
-                      <div class="passenger-sublabel">{{ $t('VIP.ADULT_DESCRIPTION') }}</div>
-                    </div>
-                    <div class="passenger-controls">
-                      <button
-                        class="counter-btn"
-                        :disabled="passengerCount <= 1"
-                        @click="decrementPassengers"
-                      >
-                        <span class="custom-icon">−</span>
-                      </button>
-                      <span class="passenger-count">{{ passengerCount }}</span>
-                      <button class="counter-btn" @click="incrementPassengers">
-                        <span class="custom-icon">+</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="passenger-type">
-                    <div class="passenger-label">
-                      <div>{{ $t('BOOKING.CHILD') }}</div>
-                      <div class="passenger-sublabel">{{ $t('VIP.CHILD_DESCRIPTION') }}</div>
-                    </div>
-                    <div class="passenger-controls">
-                      <button
-                        class="counter-btn"
-                        :disabled="childrenCount <= 0"
-                        @click="decrementChildren"
-                      >
-                        <span class="custom-icon">−</span>
-                      </button>
-                      <span class="passenger-count">{{ childrenCount }}</span>
-                      <button class="counter-btn" @click="incrementChildren">
-                        <span class="custom-icon">+</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="input-group-last">
-              <InputText
-                v-model="email"
-                :placeholder="$t('USER.EMAIL')"
-                class="input-last bg-white"
-              />
-            </div>
-          </div>
-
-          <div class="button-container">
-            <Button
-              :label="$t('VIP.CHECK_PRICE')"
-              class="check-price-btn"
-              @click="checkPrice"
-            />
-            <small class="disclaimer">
-              {{ $t('VIP.DISCLAIMER') }}
-            </small>
-          </div>
-        </div>
-
-        <div class="trusted-by">
+        <!--<div class="trusted-by">
           <div class="logo-container">
             <a href="https://www.royalairmaroc.com/" target="_blank">
               <img src="/RAM.png" alt="Royal Air Maroc" class="logo" />
@@ -126,105 +19,24 @@
             <img src="https://placehold.co/100x40" alt="Points Guy" class="logo" />
             <img src="https://placehold.co/100x40" alt="Barron's" class="logo" />
           </div>
-        </div>
+        </div>-->
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import { Dropdown, Calendar, Button, InputText } from 'primevue';
+import CheckPriceForm from '@/components/form/CheckPriceForm.vue';
 
 export default {
-  data() {
-    return {
-      selectedAirport: null,
-      selectedServiceType: null,
-      serviceDate: null,
-      email: '',
-      passengerCount: 1,
-      childrenCount: 0,
-      showPassengerDropdown: false,
-
-      airports: [
-        { name: 'JFK - New York', code: 'JFK' },
-        { name: 'LAX - Los Angeles', code: 'LAX' },
-        { name: 'LHR - London Heathrow', code: 'LHR' },
-        { name: 'CDG - Paris Charles de Gaulle', code: 'CDG' },
-        { name: 'DXB - Dubai International', code: 'DXB' }
-      ],
-
-      serviceTypes: [
-        { name: this.$t('BOOKING.ARRIVAL'), code: 'ARR' },
-        { name: this.$t('BOOKING.DEPARTURE'), code: 'DEP' },
-        { name: this.$t('BOOKING.CONNECTION'), code: 'CON' },
-        { name: this.$t('VIP.FULL_SERVICE'), code: 'FULL' }
-      ]
-    };
-  },
-
-  components: {
-    Dropdown,
-    Calendar,
-    Button,
-    InputText
-  },
-
-  methods: {
-    checkPrice() {
-      alert(
-        this.$t('VIP.CHECK_PRICE') + ' ' +
-          (this.selectedAirport ? this.selectedAirport.name : this.$t('BOOKING.AIRPORT'))
-      );
-    },
-
-    togglePassengerDropdown() {
-      this.showPassengerDropdown = !this.showPassengerDropdown;
-
-      if (this.showPassengerDropdown) {
-        this.$nextTick(() => {
-          document.addEventListener('click', this.closePassengerDropdown);
-        });
-      }
-    },
-
-    closePassengerDropdown(event) {
-      const dropdown = this.$el.querySelector('.passenger-dropdown');
-      const button = this.$el.querySelector('.passenger-btn');
-
-      if (dropdown && !dropdown.contains(event.target) && !button.contains(event.target)) {
-        this.showPassengerDropdown = false;
-        document.removeEventListener('click', this.closePassengerDropdown);
-      }
-    },
-
-    incrementPassengers() {
-      this.passengerCount++;
-    },
-
-    decrementPassengers() {
-      if (this.passengerCount > 1) {
-        this.passengerCount--;
-      }
-    },
-
-    incrementChildren() {
-      this.childrenCount++;
-    },
-
-    decrementChildren() {
-      if (this.childrenCount > 0) {
-        this.childrenCount--;
-      }
-    }
-  }
+  components:{CheckPriceForm}
 };
 </script>
 
 <style scoped>
 .airport-vip-container {
   @apply relative max-md:w-[90%] md:w-full md:max-w-[1300px] mx-auto min-h-[600px] text-white rounded-[40px] mt-2.5;
-  background-image: url('/flight-attendant.webp');
+  background-image: url('/flight-attendent.webp');
   background-size: cover;
   background-position: center;
 }

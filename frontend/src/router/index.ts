@@ -22,11 +22,17 @@ import BlogDetails from '@/views/public/BlogDetails.vue';
 import {$t } from "@/plugins/i18n"
 import Booking from '@/views/internal/booking/Booking.vue';
 import Setting from '@/views/internal/settings/Setting.vue';
+import TicketsAdmin from '@/views/internal/supportAdmin/TicketsAdmin.vue';
 import Blog from '@/views/internal/blog/Blog.vue';
 import BlogDetail from '@/views/internal/blog/BlogDetail.vue';
 import AddBlog from '@/views/internal/blog/AddBlog.vue';
 import SendEmail from '@/views/internal/marketing/SendEmail.vue';
 import BasePublic from '@/views/BasePublic.vue';
+import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
+import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
+import SignUp from '@/views/SignUp.vue';
+import ResetPassword from '@/views/ResetPassword.vue';
+import ReservationPage from '@/views/public/ReservationPage.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -40,6 +46,15 @@ const router = baseUrl => {
         meta: { requiresAuth: false },
         children: [
           {
+            path: '/home',
+            name:'Dashboard',
+            component: Dashboard,
+            meta: {
+              title: $t('DASHBOARD.TITLE'),
+              roles: (roles)=>true
+            },
+          },
+          {
             path: '/marketing',
             name:'marketing-send',
             component: SendEmail,
@@ -50,29 +65,29 @@ const router = baseUrl => {
           },
           {
             path: '/blogs/management',
-            name:'Blogs',
+            name:'Blog',
             component: Blog,
             meta: {
               title: $t('BLOG.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
-            path: '/blogs/:id',
+            path: '/blogs/management/:id',
             name:'BlogDetail',
             component: BlogDetail,
             meta: {
               title: $t('BLOG.DETAIL'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
-            path: '/blog',
+            path: '/blog/management',
             name:'AddBlog',
             component: AddBlog,
             meta: {
               title: $t('BLOG.ADD'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -81,7 +96,7 @@ const router = baseUrl => {
             component: Review,
             meta: {
               title: $t('REVIEWS.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -90,7 +105,7 @@ const router = baseUrl => {
             component: User,
             meta: {
               title: $t ('USER.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -99,7 +114,7 @@ const router = baseUrl => {
             component: Role,
             meta: {
               title: $t ('ROLE.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -108,7 +123,7 @@ const router = baseUrl => {
             component: Booking,
             meta: {
               title: $t ('BOOKING.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>true
             },
           },
           {
@@ -117,6 +132,24 @@ const router = baseUrl => {
             component: Setting,
             meta: {
               title: $t ('SETTINGS.TITLE'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/profile/update',
+            name: 'UpdateProfile',
+            component: UpdateProfile,
+            meta: {
+              title: $t ('PROFILE.TITLE'),
+              roles: (roles)=>true
+            },
+          },
+          {
+            path: '/tickets/admin',
+            name: 'TicketsAdmin',
+            component: TicketsAdmin,
+            meta: {
+              title: $t ('TICKETS.TITLE'),  
               roles: (roles)=>!roles.legal
             },
           }
@@ -149,7 +182,7 @@ const router = baseUrl => {
             component: BlogDetails,
           },
           {
-            path: '/customer-questions',
+            path: '/contact-us',
             name: 'Customer Questions',
             component: CustomerQuestions,
           },
@@ -158,12 +191,29 @@ const router = baseUrl => {
             name: 'Locations',
             component: Locations,
           },
+          {
+            path:'/book',
+            name: "ReservationPage",
+            component: ReservationPage
+          }
         ]
       },
       {
         path: '/login',
         name: 'Login',
         component: Login,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/reset/password',
+        name: 'ResetPassword',
+        component: ResetPassword,
+        meta: { preventAuth: true }
+      },
+      {
+        path: '/signup',
+        name: 'SignUp',
+        component: SignUp,
         meta: { preventAuth: true }
       },
       {

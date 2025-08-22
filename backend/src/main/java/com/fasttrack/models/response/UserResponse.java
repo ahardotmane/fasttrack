@@ -17,11 +17,7 @@ public class UserResponse implements Serializable {
     private Integer id;
     private String firstName;
     private String lastName;
-    private String username;
     private String email;
-    private String password;
     private Boolean active;
     private Set<RoleResponse> roles;
-    private UserResponse createdBy;
-    private UserResponse updatedBy;
 }

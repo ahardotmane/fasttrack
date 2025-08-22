@@ -1,5 +1,8 @@
 <template>
-  <div class="card my-4">
+  <div v-if="loading" class="card my-4">
+    <BlogDetailsSkeleton></BlogDetailsSkeleton>
+  </div>
+  <div v-else class="card my-4">
     <div class="bg-light rounded-4 p-4">
       <div class="row g-4">
         <div class="col-12 col-lg-8">
@@ -74,7 +77,10 @@ import Editor from 'primevue/editor';
 import Button from 'primevue/button';
 import Textarea from 'primevue/textarea';
 import {$t } from "@/plugins/i18n";
+import BlogDetailsSkeleton from '../CommonSkeleton/BlogDetailsSkeleton.vue';
+import notificationService from '@/services/common/NotificationService'
 import BlogService from "@/services/business/BlogService";
+import { appendDataToForm } from '@/utils/globalFunctions';
 
 export default {
   components: {
@@ -82,13 +88,15 @@ export default {
     CustomCard,
     Editor,
     Button,
-    Textarea
+    Textarea,
+    BlogDetailsSkeleton
   },
   data() {
     return {
       src: null,
       blog: {},
       submitted: false,
+      loading: false,
       form: {
         title: '',
         description: '',
@@ -98,27 +106,35 @@ export default {
         metaTitle: '',
         metaDescription: ''
       },
-      blogService: new BlogService(this, this.$router)
+      blogService: new BlogService(this)
     }
   },
   methods: {
     getBlogDetail(id){
-        this.blog = this.blogService.getBlogById(id);
-        this.form = {
-          title: this.blog.title,
-          description: this.blog.description,
-          photoUpload: '',
-          tags: this.blog.tags || [],
-          tag: '',
-          metaTitle: this.blog.meta.title,
-          metaDescription: this.blog.meta.description
-        }
-        this.src = this.blog.photoUrl;
+        this.blogService.getBlogById(id, {
+          beforeSend: () => { this.loading = true;},
+          onSuccess: (data) => {
+            this.blog = data;
+            this.form = {
+              id: this.blog.id,
+              title: this.blog.title,
+              description: this.blog.description,
+              photoUpload: '',
+              tags: this.blog.tags || [],
+              tag: '',
+              metaTitle: this.blog.meta.title,
+              metaDescription: this.blog.meta.description
+            }
+            this.src = this.generateR2Link(this.blog.photoUrl);
+          },
+          onError: (error) => {},
+          onComplete: ()  => { this.loading = false }
+        });
+        
     },
     onFileSelect(event) {
       const file = event.files[0];
       const reader = new FileReader();
-
       reader.onload = async (e) => {
           this.src = e.target.result;
       };
@@ -130,12 +146,22 @@ export default {
     },
     saveData(){
       this.submitted = true;
-      const isValid = this.form.title && this.photoUpload && this.form.description && this.form.metaTitle && this.form.metaDescription
+      const isValid = this.form.title && this.form.description && this.form.metaTitle && this.form.metaDescription
       && this.form.tags?.length > 0;
+
       if (!isValid) return;
-      this.blogService.editBlogBlog(this.form,this.blog.id);
-    },reset(){
-      this.$router.push({ name: 'Blogs' });
+
+      const dataForm = new FormData();
+      this.blogService.editAdminBlog(appendDataToForm(dataForm, this.form),this.blog.id, {
+        onSuccess: (data) => {
+          this.blog = data;
+          notificationService.success($t('BLOG.MODIFIED_SUCCES'));
+        },
+        onError: (error) => {}
+      });
+    },
+    reset(){
+      this.$router.push({ name: 'Blog' });
     }
   },
   created() {

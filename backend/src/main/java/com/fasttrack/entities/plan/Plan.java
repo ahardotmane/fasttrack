@@ -1,8 +1,11 @@
 package com.fasttrack.entities.plan;
 
+import com.fasttrack.utils.converters.jpa.StringListConverter;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.List;
 
 @Table(name = "plan")
 @Entity
@@ -14,10 +17,16 @@ public class Plan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private Float price;
+    private String code;
 
-    @Column(columnDefinition = "JSON")
-    private String data;
+    private Float priceAdult;
+
+    private Float priceMinor;
+
+    private Float priceBaby;
+
+    @Convert(converter = StringListConverter.class)
+    private List<String> airports;
 
     @Column(name="active",columnDefinition = "TINYINT(1) default 1")
     private Boolean active;

@@ -1,18 +1,20 @@
 package com.fasttrack.models.response;
 
+import com.fasttrack.models.response.generic.AuditResponse;
 import com.fasttrack.utils.enumeration.BookingStatus;
 import com.fasttrack.utils.enumeration.ServiceType;
 import lombok.Data;
 import lombok.Value;
 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.List;
 
 /**
  * DTO for {@link com.fasttrack.entities.booking.Booking}
  */
 @Data
-public class BookingResponse implements Serializable {
+public class BookingResponse extends AuditResponse {
     private String id;
     private String airport;
     private ServiceType type;
@@ -30,7 +32,9 @@ public class BookingResponse implements Serializable {
     private PhoneNumberResponse phone;
     private PrimaryPassengerResponse primaryPassenger;
     private List<PassengerResponse> passengers;
-    private UserResponse creator;
+    private List<UnitTicketResponse> tickets;
+    private UnitUserResponse creator;
     private RateResponse rate;
     private Boolean active;
+    private Date date;
 }

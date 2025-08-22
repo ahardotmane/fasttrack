@@ -60,4 +60,14 @@ public class ErrorMessage {
             subMessages.add(throwable.getLocalizedMessage());
         }
     }
+
+    public ErrorMessage copy() {
+        return ErrorMessage.builder()
+                .message(this.message)
+                .subMessages(this.subMessages == null ? null : new HashSet<>(this.subMessages))
+                .cause(this.cause)
+                .code(this.code)
+                .self(this.self)
+                .build();
+    }
 }

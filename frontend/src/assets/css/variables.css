@@ -1,11 +1,13 @@
 :root {
     --fs-bg-color: #eff3f6;
     --fs-primary-color: #0a47ed;
+    --fs-lux-color: #d4af37;
     --fs-save-color: #146b63;
     --fs-secondary-bg: #fff;
     --fs-secondary-color-1: #969696;
     --fs-secondary-color-2: #4c4c4c;
     --fs-error-color: #f44336;
+    --fs-error-color-2: #d32f2f;
     --fs-silver-color : #ccc;
     --fs-lightGrey-color : #ddd;
     --fs-jetBlack-color: #343434;

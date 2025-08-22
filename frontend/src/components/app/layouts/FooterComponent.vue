@@ -1,5 +1,5 @@
 <template>
-    <footer class="d-flex flex-aligned">
+    <footer class="d-flex flex-aligned mt-2">
         <div class="d-flex flex-aligned" style="gap: 10px;">
             <router-link to="/support">
                 <div>Support</div>
@@ -9,7 +9,7 @@
             </router-link>
         </div>
         <div class="copy-right">
-            © {{ year }} Copyright <a href="https://www.vml.com/" target="_blank">VML</a>
+            © {{ year }} Copyright <a href="/" target="_blank">Fast Track</a>
         </div>
     </footer>
 </template>

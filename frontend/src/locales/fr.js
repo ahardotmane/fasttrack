@@ -1,7 +1,7 @@
 export default {
   message: {
     hello: 'Bonjour',
-    welcomeHomePage: 'Bienvenue au '
+    welcomeHomePage: 'Bienvenue au {title}'
   },
   USER: {
     TITLE: 'Utilisateurs',
@@ -37,6 +37,8 @@ export default {
     CONFIRM_ACTIVATE_USER: 'Voulez-vous vraiment activer ce compte ?',
     MODIFICATION_SUCCEED: 'Utilisateur modifié avec succès',
     ADDED_SUCCES: 'Utilisateur ajouté avec succès',
+    ERROR_FETCHING_USERS: 'Échec du chargement des utilisateurs. Veuillez réessayer ultérieurement.',
+    ERROR_MODIFYING_USER: 'Une erreur s\'est produite lors de la modification de l\'utilisateur',
   },
   PROFILE: {
     PROFILE: 'Profil',
@@ -62,6 +64,9 @@ export default {
     CONFIRM_ACTIVATE_ROLE: 'Êtes-vous sûr de vouloir activer cet rôle?',
     MODIFICATION_SUCCEED: 'Rôle modifié avec succès',
     ADDED_SUCCES: 'Rôle ajouté avec succès',
+    ERROR_FETCHING_ROLES: 'Échec du chargement des rôles. Veuillez réessayer ultérieurement.',
+    ERROR_MODIFYING_ROLE: 'Une erreur s\'est produite lors de la modification du rôle',
+    ROLE_EXIST: 'Ce rôle existe déjà',
   },
   REVIEWS: {
     TITLE: 'Avis',
@@ -102,7 +107,7 @@ export default {
     SEARCH: 'Rechercher',
     NO_RECORD_FOUND: 'Aucun élément trouvé',
     CONFIRMATION: 'Confirmation',
-    DELETE_MESSAGE: 'Êtes-vous sûr de bien vouloir deletedr cet enregistrement (',
+    DELETE_MESSAGE: 'Êtes-vous sûr de bien vouloir deletedr cet enregistrement?',
     VALIDATE: 'Valider',
     ADDING_DATE: 'Date de création ',
     MODIFING_DATE: 'Date de modification',
@@ -146,6 +151,9 @@ export default {
     DAYS: 'Jours',
     SEE_MORE: 'Voir plus',
     SEE_LESS: 'Voir moins',
+    DELETE: 'Supprimer',
+    DELETED_SUCCES: 'Supprimé avec succès',
+    MODIFY: 'Editer',
   },
   REQUIRED: {
     ROLE: 'Le rôle est obligatoire',
@@ -230,6 +238,8 @@ export default {
     ADDRESS: 'Addresse',
     SUCCES: 'Les informations de contact sont mis à jour avec succés',
     ERROR_LABEL: 'Le libellé existe déjà',
+    CONFIRM_DELETE: 'Êtes-vous sûr de vouloir supprimer cet element ?',
+    DELETED_SUCCES: 'Paramètre supprimé avec succés',
   },
   BLOG: {
     TITLE: "Articles",
@@ -331,7 +341,6 @@ export default {
       DESCRIPTION: 'Nous serons heureux de répondre à toutes vos questions et de vous fournir un devis pour les services de votre choix.'
     },
     PHONE_NUMBER: '+1 855 575 98 47',
-    EMAIL: 'reservations@usvipservices.com',
     WHATSAPP: 'Contactez-nous via WhatsApp',
     WHATSAPP_MESSAGE: 'Bonjour, je souhaiterais me renseigner sur vos services VIP.',
     FORM: {
@@ -477,5 +486,50 @@ export default {
     TITLE: "Articles de blog",
     DESCRIPTION: "Découvrez nos derniers articles de blog sur les services VIP, les tendances de voyage et plus encore.",
     LOADING: "Chargement des articles...",
-  }
+  },
+  TICKETS: {
+    TITLE: "Tickets", 
+    ADD: "Ajouter un ticket",
+    MODIFICATION: "Modifier un ticket",  
+    DETAIL: "Détail du ticket",
+    DESCRIPTION: "Description",
+    STATUS: "Statut",
+    PRIORITY: "Priorité",
+    CREATED_AT: "Créé le",
+    UPDATED_AT: "Mis à jour le",
+    PENDING:  "En attente",
+    RESOLVED: "Résolu",
+    CANCELED: "Annulé",
+    TYPE: "Type",
+    STATUS: "Statut",
+    URGENT: "Urgent",
+    SEARCH_PLACEHOLDER: "Titre/Description/Type/Statut",
+  },
+  DASHBOARD: {
+    TITLE: "Tableau de bord",
+    WELCOME_MESSAGE: "Bienvenue sur votre tableau de bord",
+    OVERVIEW: "Vue d'ensemble",
+    STATISTICS: "Statistiques",
+    RECENT_ACTIVITIES: "Activités récentes",
+    TOTAL_USERS: "Total des utilisateurs",
+    TOTAL_BOOKINGS: "Total des réservations",
+    TOTAL_REVENUE: "Revenu total",
+    TOTAL_TICKETS: "Total des tickets",
+    OPEN_TICKETS: "Tickets ouverts",
+    ACTIVE_USERT_COUNT: "Utilisateurs actifs",
+    PENDING_PAYMENTS: "Paiements en attente",
+    ACTIVE_TICKETS: "Tickets actifs",
+    MONTHLY_ACTIVITY: "Activité mensuelle",
+    CURRENT_MONTH_ACTIVITY: "Activité du mois courant",
+    BOOKINGS_CHART_TITLE: "Répartition des statuts de réservation",
+    TICKETS_CHART_TITLE: "Répartition des statuts de ticket",
+    USERS_CHART_TITLE: "Statistiques des utilisateurs",
+    MONTHLY_ACTIVITY_CHART_TITLE: "Statistiques d'activité mensuelle",
+  },
+  CURRENCIES:{
+      MAD: "Dirham marocain",
+      GBP: "Livre sterling britannique",
+      EUR: "Euro",
+      USD: "Dollar américain"
+    }
 };

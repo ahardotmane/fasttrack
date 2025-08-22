@@ -50,6 +50,9 @@ public class Ticket extends AbstractAudit {
     @OneToMany(mappedBy = "ticket",cascade = CascadeType.ALL)
     private List<Comment> comments;
 
+    @OneToMany(mappedBy = "ticket",cascade = CascadeType.ALL)
+    private List<TicketAttachment> attachments;
+
     public void addComment(Comment comment){
         if(comment==null) return;
         if(CollectionsUtil.isEmpty(comments))

@@ -8,7 +8,7 @@
     <div v-if="reviews.length > 0" class="w-fit flex flex-row gap-x-10 mx-auto my-10">
       <p
         @click="previousReview"
-        class="my-auto cursor-pointer md:ml-auto max-md:ml-[1rem] text-5xl text-[#D4AF37] hover:opacity-75"
+        class="my-auto cursor-pointer md:ml-auto max-md:ml-[1rem] text-5xl text-[var(--fs-lux-color)] hover:opacity-75"
       >
         &lt;
       </p>
@@ -18,7 +18,7 @@
       />
       <p
         @click="nextReview"
-        class="my-auto cursor-pointer md:ml-4 max-md:mr-4 text-5xl text-[#D4AF37] hover:opacity-75"
+        class="my-auto cursor-pointer md:ml-4 max-md:mr-4 text-5xl text-[var(--fs-lux-color)] hover:opacity-75"
       >
         &gt;
       </p>

@@ -1,5 +1,8 @@
 <template>
-    <div class="card blogs">
+    <div v-if="loading" class="card blogs">
+        <SkeletonCard :nbRow="3"></SkeletonCard>
+    </div>
+    <div v-else class="card blogs">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-2">
             <AddNewElementBtn :text=" $t('BLOG.ADD')"  @click="redirectAddBlog" class="mb-2"/>
             <FloatLabel variant="on" class="w-90 w-md-50 w-lg-30 mb-2">
@@ -20,19 +23,20 @@
                     </template>
                     <template #content>
                         <div class="d-flex flex-column h-100">
-                            <img :src="article.photoUrl" class="img-fluid mb-3" style="height:180px; object-fit:cover;">
+                            <img :src="this.generateR2Link(article.photoUrl)" class="img-fluid mb-3" style="height:180px; object-fit:cover;">
                             <h6 class="text-muted mb-2">{{ article.meta.title }}</h6>
-                            <p class="mb-3">{{ article.meta.description }}</p>
+                            <p class="mb-3">{{ article.meta.description.slice(0, 100) }}  ... </p>
                             <div class="d-flex justify-content-between align-items-center mt-auto fw-semibold">
                                 <span><i class="mdi mdi-clock-outline"></i> {{ daysAgo(article.time) }}</span>
+                                <span class="mdi mdi-delete-circle" style="cursor: pointer" @click="deleteBlog(article.id)">{{  $t('GLOBAL.DELETE') }}</span>
                                 <span class="mdi mdi-book-edit-outline" style="cursor: pointer" @click="getDetail(article.id)"> {{  $t('BLOG.DETAIL') }}</span>
                             </div>
                         </div>
                     </template>
                 </CustomCard>
             </div>
-            <div class="col-12 text-center" v-else>
-                <p>{{ $t('GLOBAL.NO_RECORD_FOUND') }}</p>
+            <div class="col-12 empty-skelet-containerty" v-else>
+                  <el-empty :description="$t('GLOBAL.NO_RECORD_FOUND')" />
             </div>
         </div>
         <PaginationComponent :total="filterdBlogs.length" v-model="pagination" />
@@ -42,16 +46,18 @@
 <script>
 import { default as CustomCard } from 'primevue/card';
 import BlogService from "@/services/business/BlogService";
+import NotificationService from '@/services/common/NotificationService'
 import { paginateData } from "@/utils/globalFunctions.ts";
-import {$t } from "@/plugins/i18n"
+import SkeletonCard from '../CommonSkeleton/SkeletonCard.vue';
+import {$t } from "@/plugins/i18n";
 
 export default {
     name: "Blog",
-    components: { CustomCard },
+    components: { CustomCard, SkeletonCard },
     data() {
         return {
             blogs: [],
-            blogService: new BlogService(this, this.$router),
+            blogService: new BlogService(this),
             pagination: {
                 currentPage: 1,
                 pageSize: 6,
@@ -59,6 +65,7 @@ export default {
             filters: {
                 search: ''
             },
+            loading: false,
         };
     },
     computed:{
@@ -78,7 +85,12 @@ export default {
     },
     methods: {
         fetchBlogs() {
-            this.blogs = this.blogService.getBlogs(); 
+            this.blogService.getBlogs({
+                beforeSend: () => { this.loading = true; },
+                onSuccess: (data) => {  this.blogs = data; },
+                onError: (error) => {},
+                onComplete: () => { this.loading = false; }
+            }); 
         },
         getDetail(blogId){
             this.$router.push({ name: 'BlogDetail', params: { id: blogId } });
@@ -92,6 +104,14 @@ export default {
             const diff = Math.floor((now - date) / (1000 * 60 * 60 * 24));
             return diff > 0 ? `${diff}  ${diff > 1 ? $t('GLOBAL.DAYS') : $t('GLOBAL.DAY')}` : $t('GLOBAL.TODAY');
         },
+        deleteBlog(blogId){
+            this.blogService.deleteBlog(blogId, {
+                beforeSend: () => {},
+                onSuccess: () => { NotificationService.success($t('BLOG.DELETED_SUCCES'));},
+                onError: () => {},
+                onComplete: () => {}
+            });
+        }
     },
     created() {
         this.fetchBlogs();
@@ -108,12 +128,5 @@ export default {
   max-width: 100%;
   padding: 2rem;
   font-family: sans-serif;
-}
-.card-img-top {
-  border-top-left-radius: 0.5rem;
-  border-top-right-radius: 0.5rem;
-}
-.position-relative .rounded-circle {
-  transform: translateY(50%);
 }
 </style>

@@ -3,7 +3,7 @@
         <div class="flex flex-col gap-6">
             <div>
                 <label for="code" class="block font-bold mb-3">{{$t('ROLE.CODE')}}<span class="text-red">*</span></label>
-                <InputText id="code" v-model.trim="roleForm.code" required autofocus :invalid="submitted && !roleForm.code" fluid />
+                <InputText id="code" v-model.trim="roleForm.code" required autofocus :invalid="submitted && !roleForm.code" fluid/>
                 <small v-if="submitted && !roleForm.code" class="text-red">{{$t('REQUIRED.CODE')}}</small>
             </div>
             <div>
@@ -23,8 +23,12 @@
         </div>
 
         <template #footer>
-            <Button :label="$t('GLOBAL.CANCEL')" severity="danger" icon="mdi mdi-close" text @click="showDialog=false;" />
-            <Button :label="$t('GLOBAL.SAVE')" icon="mdi mdi-check" @click="save" />
+            <CancelIconBtn icon="mdi mdi-close" @click="showDialog=false;">
+                {{ $t('GLOBAL.CANCEL') }}
+            </CancelIconBtn>
+            <SaveIconBtn icon="mdi mdi-check" @click="save">
+                {{ $t('GLOBAL.SAVE') }}
+            </SaveIconBtn>
         </template>
     </Dialog>
 </template>

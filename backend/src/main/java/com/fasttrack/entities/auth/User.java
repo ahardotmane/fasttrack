@@ -1,6 +1,7 @@
 package com.fasttrack.entities.auth;
 
 import com.fasttrack.entities.audit.AbstractAudit;
+import com.fasttrack.entities.audit.TimeAudit;
 import com.fasttrack.utils.CollectionsUtil;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -8,10 +9,7 @@ import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Entity
 @Table(name = "user")
@@ -19,7 +17,7 @@ import java.util.Set;
 @Setter
 @DynamicUpdate
 @DynamicInsert
-public class User extends AbstractAudit {
+public class User extends TimeAudit {
     @Id
     @Column(name = "id", nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,9 +28,6 @@ public class User extends AbstractAudit {
 
     @Column(name = "lastname")
     private String lastName;
-
-    @Column(name = "username", unique = true)
-    private String username;
 
     @Column(name = "email", unique = true)
     private String email;
@@ -46,6 +41,10 @@ public class User extends AbstractAudit {
     @ManyToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
     @JoinTable(name = "users_roles")
     private Set<Role> roles = new HashSet<>();
+
+    private String resetCode;
+
+    private Date resetCodeAt;
 
     public void addRole(Role role) {
         roles.add(role);
