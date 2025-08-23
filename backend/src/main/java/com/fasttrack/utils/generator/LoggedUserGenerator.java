@@ -13,13 +13,14 @@ import org.hibernate.tuple.ValueGenerator;
  * @author medam
  */
 public class LoggedUserGenerator implements ValueGenerator<User> {
-    private static LoggedUserService loggedUserGenerator = LoggedUserServiceImp.getInstance();
 
     @Override
     public User generateValue(Session session, Object o) {
+        LoggedUserService loggedUserService = LoggedUserServiceImp.getInstance();
+        if(loggedUserService==null) return null;
         return session
-                .createQuery("from User where username = :username", User.class)
-                .setParameter("username", loggedUserGenerator.getUsernameSafe())
+                .createQuery("from User where email = :username", User.class)
+                .setParameter("username", loggedUserService.getUsernameSafe())
                 .getSingleResultOrNull();
     }
 }

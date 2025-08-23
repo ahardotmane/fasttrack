@@ -32,7 +32,7 @@ public class LoggedUserServiceImp implements LoggedUserService {
     private static LoggedUserService instance;
 
     @PostConstruct
-    private void registerInstance() {
+    public void registerInstance() {
         instance = this;
     }
 
