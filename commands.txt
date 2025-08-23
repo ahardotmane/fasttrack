@@ -1,0 +1,5 @@
+scp "C:\Users\medam\OneDrive - WPP Cloud\Desktop\Projects\fasttrack\backend\target\app.war" root@38.242.203.244:~/app
+
+java -Dspring.profiles.active=prod -jar app.war
+
+ssh root@38.242.203.244

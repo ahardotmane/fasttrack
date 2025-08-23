@@ -29,7 +29,7 @@ export default class SettingService extends ContextService {
 
   // New method to fetch public settings from API
   public getPublicSettings(callback: HttpCallback) {
-    this.axios.get('https://fasttrack-app-f97fd32bffc8.herokuapp.com/api/settings/public')
+    this.axios.get(`${SETTINGS_PATH}/public`)
       .then(response => {
         if (callback) {
           callback.onSuccess(response.data);

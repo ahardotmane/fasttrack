@@ -11,7 +11,7 @@
     <groupId>com.fasttrack</groupId>
     <artifactId>backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>upla</name>
+    <name>fasttrack</name>
     <packaging>war</packaging>
     <description>Fast Track</description>
     <url/>
@@ -141,6 +141,7 @@
     </profiles>
 
     <build>
+        <finalName>app</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
