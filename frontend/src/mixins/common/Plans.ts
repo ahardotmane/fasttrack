@@ -13,9 +13,6 @@ export default {
       selectedPlansDesc(){
         if(!this.planDescription) return this.planDescription;
         return this.planDescription?.[this.$i18n.locale]??{};
-      },
-      planColors(){
-        return this.planDescription?.colors??{};
       }
     },
     methods: {
@@ -49,7 +46,7 @@ export default {
             return this.plans.filter(plan => plan.airports.includes(airportCode?.toUpperCase()))
         },
         getPlanDescription(code){
-            return {...(this.selectedPlansDesc?.[code]??{}),color:(this.planColors?.[code]??"#000")}
+            return this.selectedPlansDesc?.[code]??{};
         }
     }
 };

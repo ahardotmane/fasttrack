@@ -132,7 +132,6 @@ import ScrollPanel from 'primevue/scrollpanel';
 import TicketService from '@/services/business/TicketService';
 import notificationService from '@/services/common/NotificationService';
 import ViewBookingDetails from '../Dialog/ViewBookingDetails.vue';
-import { $t } from '@primevue/themes';
 import User from '@/mixins/user/User';
 import ParametreService from '@/services/business/ParametreService';
 import BookingService from '@/services/business/BookingService';
@@ -244,7 +243,7 @@ export default {
             this.ticketService.openTicket( formData,
                 {
                     beforeSend: () => {},
-                    onSuccess: (response) => {notificationService.success($t('TICKETS.TICKET_CREATED'));},
+                    onSuccess: (response) => {notificationService.success(this.$t('TICKETS.TICKET_CREATED'));},
                     onError: (error) => {},
                     onComplete: () => {}
                 }
