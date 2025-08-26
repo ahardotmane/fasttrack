@@ -40,6 +40,7 @@ import ResetPassword from '@/views/ResetPassword.vue';
 import ReservationPage from '@/views/public/ReservationPage.vue';
 import TicketDetail from '@/views/internal/supportAdmin/TicketDetail.vue';
 import OpenTicket from '@/views/internal/supportAdmin/OpenTicket.vue';
+import Thank from '@/views/public/Thank.vue';
 
 const router = baseUrl => {
   const router = createRouter({
@@ -252,6 +253,11 @@ const router = baseUrl => {
             path: '/locations',
             name: 'Locations',
             component: Locations,
+          },
+          {
+            path: '/thank-you',
+            name: 'Thank',
+            component: Thank
           },
           {
             path:'/book',

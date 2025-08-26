@@ -9,7 +9,7 @@ export default {
         }
     },
     computed: {
-      ...mapState(useSettings, ['settings'])
+      ...mapState(useSettings, ['settings'])  
     },
     methods: {
         ...mapActions(useSettings, ['setSettings']),
