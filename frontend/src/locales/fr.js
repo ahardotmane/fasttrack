@@ -55,6 +55,10 @@ export default {
     ENTER_NEW_PASSWORD: 'Nouveau mot de passe',
     CONFIRM_NEW_PASSWORD: 'Confirmation du nouveau mot de passe'
   },
+  Thanks: {
+    TITLE: 'Merci pour votre réservation !',
+    MESSAGE: 'Merci pour votre réservation !'
+  },
   ROLE: {
     TITLE: 'Rôles',
     NAME: 'Rôle',
@@ -224,6 +228,11 @@ export default {
     MODIFICATION_SUCCEED: 'Réservation modifiée avec succès',
     DELETED_SUCCES: 'Réservation supprimée avec succès',    
     ADDED_SUCCES: 'Réservation ajoutée avec succès',
+    RIB: "RIB",
+    IBAN: "IBAN",
+    WARNING_RECEIPT: "Envoyez-nous votre reçu de paiement via WhatsApp ou par e-mail en utilisant la même adresse e-mail associée à votre compte.",
+    SHOW_BOOKINGS: "Afficher les reservations",
+
   },
   SETTINGS: {
     TITLE: 'Paramètres',

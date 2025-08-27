@@ -60,6 +60,10 @@ export default {
     PROFILE_UPDATED: 'Profile updated with success.',
     PASSWORD_CHANGED: 'Password changed successfully.'
   },
+  Thanks: {
+    TITLE: 'Thank You for Booking with Us!',
+    MESSAGE: 'Thank you for your booking!',
+  },
   ROLE: {
     TITLE: 'Roles',
     NAME: 'Role',
@@ -299,7 +303,11 @@ export default {
     LATE_ALERT: "For urgent booking, you need to contact us directly to book.",
     ACCEPT_MARKETING_LABEL: "Would like to receive promotion emails?",
     ACCEPT_POLICIES_FIRST: "Please accept terms of use before!",
-    ACCEPT_POLICIES: "I acknowledge and accept the terms and policies."
+    ACCEPT_POLICIES: "I acknowledge and accept the terms and policies.",
+    RIB: "RIB",
+    IBAN: "IBAN",
+    WARNING_RECEIPT: "Send your payment receipt to us via WhatsApp or email using the same email associated with your account.",
+    SHOW_BOOKINGS: "Show Bookings",
   },
   SETTINGS: {
     TITLE: 'Settings',
@@ -772,7 +780,7 @@ export default {
     TEXT: 'Text',
     DATE: 'Date',
     NUMBER: 'Number',
-    ADDRESS: 'Addresse',
+    ADDRESS: 'Address',
     SUCCES: 'The element information has been successfully added',
     ERROR_LABEL: 'Label already exists',
     PRIORITY: 'Priority',
