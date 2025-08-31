@@ -87,6 +87,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/contact").permitAll()
                         .requestMatchers("/api/marketing").hasAuthority("EMAIL_MARKETING")
                         .requestMatchers("/api/params").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/rates").permitAll()
                         .requestMatchers(HttpMethod.GET,"/api/rates/mine").hasAuthority("RESERVE_BOOKING")
                         .requestMatchers(HttpMethod.POST,"/api/rates").hasAuthority("RESERVE_BOOKING")
                         .requestMatchers("/api/rates/**").hasAuthority("MANAGE_REVIEWS")

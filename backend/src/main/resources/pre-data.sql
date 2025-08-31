@@ -36,9 +36,8 @@ INSERT INTO privilege (id, code, name) VALUES
 (13, 'RESERVE_BOOKING', 'Reserve Booking'),
 (14, 'EMAIL_MARKETING', 'Email Marketing');
 
-/*PW: 'pMQ|hfM0p{ur' */
 INSERT INTO user(id,active, email, firstname, lastname, password) 
-VALUES (1,true,'admin@fasttrack.com','Admin','Admin','$2b$10$G1uOVpQaoO5yJSMY0VduyOvN3Gel1SS5TQDsWk8pVo39hmjtd0i5.')
+VALUES (1,true,'admin@fasttrack.com','Admin','Admin','$2b$10$G1uOVpQaoO5yJSMY0VduyOvN3Gel1SS5TQDsWk8pVo39hmjtd0i5.');
 
 
 INSERT INTO role( id, code, name, touchable)
