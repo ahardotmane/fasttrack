@@ -61,12 +61,12 @@
                       <td>{{ booking.lastname + ' ' + booking.firstname }}</td>
                       <td>{{ booking.phone }}</td>
                       <td>{{ booking.airport }}</td>
-                      <td>{{ booking.primaryPassenger.lastname + ' ' +  booking.primaryPassenger.firstname}}</td>
-                      <td>{{ booking.plan.price }}</td>
-                      <td>{{ booking.creator.lastname + ' ' +  booking.creator.firstname}}</td>
+                      <td>{{ booking.primaryPassenger?.lastname??'' + ' ' +  booking.primaryPassenger?.firstname??''}}</td>
+                      <td>{{ booking.price??'N/A' }} {{defaultCurrency}}</td>
+                      <td>{{ (booking.creator?.lastname??'') + ' ' +  (booking.creator?.firstname??'')}}</td>
                       <td>
-                          <PrimaryIconBtn :icon="booking.serviceType === 'DEPARTURE' ? 'mdi-airplane-takeoff' : ( booking.serviceType === 'ARRIVAL' ? 'mdi-airplane-landing' : 'mdi-transit-connection-horizontal') ">
-                            {{ $t('BOOKING.' + booking.serviceType ) }}
+                          <PrimaryIconBtn :icon="booking.type === 'DEPARTURE' ? 'mdi-airplane-takeoff' : ( booking.type === 'ARRIVAL' ? 'mdi-airplane-landing' : 'mdi-transit-connection-horizontal') ">
+                            {{ $t('BOOKING.' + booking.type ) }}
                           </PrimaryIconBtn> 
                       </td>
                       <td>
@@ -79,8 +79,8 @@
                                   :isActive="booking.active"
                                   @update:activate="desactivateActivate(index)"
                               />
-                              <EditBookingBtn :size="30" @click="openEditBookingDialog(booking)" />
-                              <ConsultDetailBtn :size="30" @click="openConsultBookingDialog(booking)"></ConsultDetailBtn>
+                              <EditBookingBtn :size="30" @click="openEditBookingDialog(booking.id)" />
+                              <ConsultDetailBtn :size="30" @click="openConsultBookingDialog(booking.id)"></ConsultDetailBtn>
                           </div>
                       </td>
                   </tr>
@@ -163,7 +163,7 @@ export default {
         const match = (val, filter) => !filter || val?.toLowerCase().includes(filter.toLowerCase());
         const matchStatus = this.filters.status === null ? true : booking.status === this.filters.status?.value;
         const matchActive = this.filters.active?.value === '' ? true : booking.active === this.filters.active?.value;
-        const matchServiceType = this.filters.serviceType === null ? true : booking.serviceType === this.filters.serviceType?.value;
+        const matchServiceType = this.filters.serviceType === null ? true : booking.type === this.filters.serviceType?.value;
         return (
           (
             match(booking.email, this.filters.search) || match(booking.firstname, this.filters.search) || match(booking.lastname, this.filters.search) || match(booking.airport, this.filters.search) || match(booking.phone, this.filters.search)
@@ -204,24 +204,32 @@ export default {
         }
       });
     },
-    openEditBookingDialog(booking) {
-      this.$refs.dialogRefUpdate.updateOne(booking);
+    openEditBookingDialog(id) {
+      this.bookingService.getBookingById({
+        beforeSend:()=>{},
+        onComplete:()=>{},
+        onSuccess:(data)=>{
+          this.$refs.dialogRefUpdate.updateOne(data);
+        },
+        onError:(err)=>{}
+      },id)  
     },
-    openConsultBookingDialog(booking){
-      this.$refs.dialogRef.consultBooking(booking);  
+    openConsultBookingDialog(id){
+      this.bookingService.getBookingById({
+        beforeSend:()=>{},
+        onComplete:()=>{},
+        onSuccess:(data)=>{
+          this.$refs.dialogRef.consultBooking(data);
+        },
+        onError:(err)=>{}
+      },id)  
     },
     handleUpdateBooking({ data, id }) {
       const index = this.bookings.findIndex(booking => booking.id === id);
-      this.bookings[index].lastname = data.lastname;
-      this.bookings[index].firstname = data.firstname;
-      this.bookings[index].email = data.email;
-      this.bookings[index].serviceType = data.serviceType;
-      this.bookings[index].status = data.status;
-      this.bookings[index].active = data.active;
-      this.bookingService.editAdminBooking(id, this.bookings[index], {
+      this.bookingService.editAdminBooking(data,id, {
         onSuccess: (response) => {
           notificationService.success(this.$t('BOOKING.MODIFICATION_SUCCEED'));
-          this.bookings[index] = {...this.bookings[index], ...response};
+          this.bookings[index] = response;
         },
         onError: (error) => { notificationService.error(error.message); }
       });

@@ -27,8 +27,8 @@
             </div>
             <div>
                 <label for="type" class="block font-bold mb-3">{{$t('BOOKING.SERVICE_TYPE')}}<span class="text-red">*</span></label>
-                <Select id="type" v-model="bookingForm.serviceType" :options="type" optionLabel="name" optionValue="value" fluid></Select>
-                <small v-if="submitted && !bookingForm.serviceType" class="text-red">{{$t('REQUIRED.SERVICE_TYPE')}}</small>
+                <Select id="type" v-model="bookingForm.type" :options="type" optionLabel="name" optionValue="value" fluid></Select>
+                <small v-if="submitted && !bookingForm.type" class="text-red">{{$t('REQUIRED.SERVICE_TYPE')}}</small>
             </div>
         </div>
         <div class="d-flex flex-aligned gap-2 mt-2">
@@ -71,7 +71,7 @@
                     firstname: '', 
                     email: '',
                     status: '',
-                    serviceType: ''
+                    type: ''
                 }
             }
         },
@@ -86,9 +86,9 @@
                     && this.bookingForm.firstname 
                     && this.bookingForm.email 
                     && this.bookingForm.status 
-                    && this.bookingForm.serviceType;
+                    && this.bookingForm.type;
                 
-                const isEmailValid = isValidEmail(this.bookingForm.email);
+                const isEmailValid = this.isValidEmail(this.bookingForm.email);
                 if(!isValid || !isEmailValid) return;
 
                 if(this.idEdit){

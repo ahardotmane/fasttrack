@@ -45,7 +45,7 @@
             </div>
 
             <div class="input-group-middle">
-            <div class="passenger-selector bg-white no-border">
+            <div class="passenger-selector bg-white" :class="{'border-1':!linear,'no-border':linear}">
                 <button
                 type="button"
                 class="passenger-btn w-full"
@@ -400,7 +400,7 @@ export default {
 }
 
 .passenger-dropdown {
-  @apply absolute top-full left-0 max-md:w-full md:w-[130%] bg-white shadow-lg z-[1000] mt-1 p-4 border border-gray-200;
+  @apply absolute top-full left-0 max-md:w-full md:w-[100%] bg-white shadow-lg z-[1000] mt-1 p-4 border border-gray-200;
 }
 
 .passenger-type {
@@ -445,7 +445,7 @@ export default {
 }
 
 .disclaimer {
-  @apply text-gray-300 text-xs mt-2;
+  @apply text-gray-500 text-xs mt-2;
 }
 
 /* Responsive */

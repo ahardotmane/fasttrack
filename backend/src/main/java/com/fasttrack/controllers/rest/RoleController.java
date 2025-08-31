@@ -33,7 +33,7 @@ public class RoleController {
         return ResponseEntity.ok(roleService.getAllRoles());
     }
 
-    @GetMapping("privileges")
+    @GetMapping("/privileges")
     public ResponseEntity<List<PrivilegeResponse>> getAllPrivileges() {
         return ResponseEntity.ok(roleService.getAllPrivileges());
     }

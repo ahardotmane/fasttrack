@@ -2,7 +2,7 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useUser = defineStore('user', () => {
-  const rights = ref({})
+  const rights = ref([])
   const currentUsername = ref(null);
   const fetchedRights = ref(false);
   function setRights(right:any) {

@@ -12,7 +12,7 @@ export default class DashboardService extends ContextService {
         this.getApp().blockScreen();
         callback.beforeSend();
         this.axios.get(DASHBOARD_ROUTE).then(response => {
-            callback.onSuccess(response.data.length > 0 ? response.data : dashboard);
+            callback.onSuccess(response.data);
         }).catch(error => {
             callback.onError(error);
         }).finally(() => {

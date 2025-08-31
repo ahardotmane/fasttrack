@@ -40,11 +40,25 @@ export default class BookingService extends ContextService {
     );
   };
 
+  public getBookingById(callback: HttpCallback,id) {
+    this.getApp().blockScreen();
+    callback.beforeSend();
+    this.axios.get(`${BOOKINGS_PATH}/${id}`).then(response => {
+        callback.onSuccess(response.data); 
+      }).catch(error => {   
+        callback.onError(error);
+      }).finally(() => {
+        this.getApp().releaseScreen();
+        callback.onComplete();
+      }
+    );
+  };
+
   public getMyBooking(callback: HttpCallback){
     this.getApp().blockScreen();
     callback.beforeSend();
     this.axios.get(`${BOOKINGS_PATH}/my-booking`).then(response => {
-        callback.onSuccess(response.data.length > 0 ? response.data : booking); 
+        callback.onSuccess(response.data); 
       }).catch(error => {   
         callback.onError(error);
       }).finally(() => {
@@ -69,7 +83,7 @@ export default class BookingService extends ContextService {
 
   public editAdminBooking(booking: any, idBooking: number, callback: HttpCallback) {
     this.getApp().blockScreen();
-    this.axios.post(`${BOOKINGS_PATH}/${idBooking}`, booking)
+    this.axios.put(`${BOOKINGS_PATH}/${idBooking}`, booking)
       .then(response => {
         callback.onSuccess(response.data);
       }) 

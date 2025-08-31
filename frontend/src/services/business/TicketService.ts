@@ -1,8 +1,6 @@
 import { ContextService } from '@/services/ContextService';
 import type HttpCallback from '@/utils/HttpCallback';
 import { TICKETS_PATH } from '@/settings/backend-routes';
-import type { Axios } from "axios";
-import tickets from './demoData/tickets.json';
 export default class TicketService extends ContextService {
   constructor(app: any) {
     super(app)
@@ -12,7 +10,7 @@ export default class TicketService extends ContextService {
     this.getApp().blockScreen();
     callback?.beforeSend();
     this.axios.get(`${TICKETS_PATH}/all`)
-      .then(response => { callback?.onSuccess(tickets); })
+      .then(response => { callback?.onSuccess(response.data); })
       .catch(error => { callback?.onError(error); })
       .finally(() => {
         this.getApp().releaseScreen();
@@ -25,7 +23,7 @@ export default class TicketService extends ContextService {
     callback?.beforeSend();
     this.axios.get(`${TICKETS_PATH}/${idTicket}`)
       .then(response => {callback?.onSuccess(response.data)})
-      .catch(error => {callback?.onError(tickets.find(item => item.id === idTicket))})
+      .catch(error => {callback?.onError(error)})
       .finally(() => {
         this.getApp().releaseScreen();
         callback?.onComplete();

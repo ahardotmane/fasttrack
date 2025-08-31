@@ -9,21 +9,29 @@ import com.fasttrack.exceptions.EntityNotFoundException;
 import com.fasttrack.exceptions.ValidationException;
 import com.fasttrack.mappers.BookingMapper;
 import com.fasttrack.models.request.BookingRequest;
+import com.fasttrack.models.request.UpdateBookingRequest;
 import com.fasttrack.models.response.BookingResponse;
 import com.fasttrack.models.response.PlanResponse;
 import com.fasttrack.models.response.UnitBookingResponse;
 import com.fasttrack.repositories.*;
 import com.fasttrack.services.BookingService;
 import com.fasttrack.services.LoggedUserService;
+import com.fasttrack.utils.CollectionsUtil;
+import com.fasttrack.utils.enumeration.AdultyType;
 import com.fasttrack.utils.enumeration.BookingStatus;
 import com.fasttrack.utils.services.EmailService;
+import com.fasttrack.utils.services.LocaleService;
 import com.fasttrack.utils.views.TemplateEngine;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -37,6 +45,7 @@ public class BookingServiceImp implements BookingService {
     private final BookingMapper bookingMapper;
     private final LoggedUserService loggedUserService;
     private final EmailService emailService;
+    private final LocaleService localeService;
     private final TemplateEngine templateEngine;
 
     @Override
@@ -57,38 +66,27 @@ public class BookingServiceImp implements BookingService {
         PrimaryPassenger primaryPassenger = bookingMapper.fromRequest(request.getPrimaryPassengerRequest());
         primaryPassenger = primaryPassengerRepository.save(primaryPassenger);
 
-        // Create and save Passengers
-        List<Passenger> passengers = request.getPassengersRequest().stream()
-                .map(bookingMapper::fromRequest)
-                .collect(Collectors.toList());
-        passengers = passengerRepository.saveAll(passengers);
-
         // Create Booking from request
         Booking booking = bookingMapper.fromRequest(request);
-
-        // Link entities
         booking.setPlan(plan);
         booking.setPrimaryPassenger(primaryPassenger);
-        booking.setPassengers(passengers);
 
-        // Set initial status
+        List<Passenger> passengers = request.getPassengersRequest().stream()
+                .map(bookingMapper::fromRequest)
+                .toList();
+
         booking.setStatus(BookingStatus.PENDING_PAYMENT);
+        booking.setPrice(generatePrice(plan, passengers));
+        booking.setCreator(loggedUserService.getCurrentUser());
 
-        // Simulate payment
-        boolean paymentSuccess = takePayment(booking);
+        passengers.forEach(booking::addPassenger);
 
-        if (paymentSuccess) {
-            booking.setStatus(BookingStatus.CREATED);
-            booking = bookingRepository.save(booking);
-        }
-
-        // Save booking (with all relations)
-        booking = bookingRepository.save(booking);
 
         if(request.isAcceptMarketing()){
             addToMailingList(request.getEmail());
         }
-
+        booking = bookingRepository.save(booking);
+        sendBookingCreatedEmail(booking);
         return bookingMapper.toResponse(booking);
     }
 
@@ -109,11 +107,11 @@ public class BookingServiceImp implements BookingService {
     }
 
     @Override
-    public BookingResponse updateBooking(String id, BookingRequest request) {
+    public UnitBookingResponse updateBooking(String id, UpdateBookingRequest request) {
         Booking existing = bookingRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("booking.not.found"));
         Booking updated = bookingMapper.partialUpdate(request,existing);
-        return bookingMapper.toResponse(bookingRepository.save(updated));
+        return bookingMapper.toUnitResponse(bookingRepository.save(updated));
     }
 
     @Override
@@ -244,5 +242,54 @@ public class BookingServiceImp implements BookingService {
             toInsert.setEmail(email);
             mailingListRepository.save(toInsert);
         }
+    }
+
+    private Float generatePrice(Plan plan,List<Passenger> passengers){
+        if(CollectionsUtil.isEmpty(passengers))
+            return plan.getPriceAdult();
+        Long countAdult = passengers.stream().filter(e-> AdultyType.ADULT.equals(e.getType())).count()+1;
+        Long countChild = passengers.stream().filter(e-> AdultyType.CHILD.equals(e.getType())).count();
+        Long countBaby = passengers.stream().filter(e-> AdultyType.BABY.equals(e.getType())).count();
+        return countBaby*plan.getPriceBaby()+countChild*plan.getPriceMinor()+countAdult*plan.getPriceAdult();
+    }
+
+    private String getBookingBody(String fullName, String bookingId, int passengerCount, String totalPrice) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("fullName", fullName);
+        params.put("bookingId", bookingId);
+        params.put("passengerCount", passengerCount);
+        params.put("totalPrice", totalPrice);
+        params.put("defaultCurrency",CurrencyServiceImp.base);
+
+        params.put("labelBookingTitle", localeService.getMessage("booking.label.title"));
+        params.put("labelHello", localeService.getMessage("booking.label.hello"));
+        params.put("labelBookingBody", localeService.getMessage("booking.label.body"));
+        params.put("labelBookingId", localeService.getMessage("booking.label.id"));
+        params.put("labelPassengerCount", localeService.getMessage("booking.label.passenger.count"));
+        params.put("labelTotalPrice", localeService.getMessage("booking.label.total.price"));
+        params.put("labelFooterNote", localeService.getMessage("booking.label.footer.note"));
+
+        try {
+            return templateEngine.renderFile("booking_success.html", params);
+        } catch (IOException e) {
+            throw new ValidationException("template.not.rendered", e);
+        }
+    }
+
+    private void sendBookingCreatedEmail(Booking booking) {
+        String fullName = booking.getFirstname() + " " + booking.getLastname();
+        String bookingId = booking.getId();
+        int passengerCount = booking.getPassengers().size()+1;
+        String totalPrice = String.valueOf(booking.getPrice());
+
+        String subject = localeService.getMessage("booking.label.title");
+
+        String body = getBookingBody(fullName, bookingId, passengerCount, totalPrice);
+
+        emailService.sendEmailBCCAsync(
+                Arrays.asList(booking.getEmail(),booking.getCreator().getEmail()),
+                body,
+                subject
+        );
     }
 }

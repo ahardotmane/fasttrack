@@ -2,13 +2,9 @@
   <div v-if="loading" class="card ticket-detail modern-card">
     <TicketDetailSkeleton></TicketDetailSkeleton>
   </div>
-
-  <div v-else class="card ticket-detail modern-card">
+  <div v-else-if="error==0" class="card ticket-detail modern-card">
     <div class="d-flex justify-content-end">
-        <GoBackBtn
-            routeName="TicketsAdmin"
-            :text="$t('GLOBAL.BACK')"
-        />
+        <GoBackBtn routeName="TicketsAdmin" :text="$t('GLOBAL.BACK')" />
     </div>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
       <div>
@@ -212,42 +208,8 @@
         </div>
       </div>
     </div>
-  <!--  <div class="row g-4 mb-2">
-      <div class="col-lg-12">
-        <div class="section-card p-3 d-flex flex-column gap-2">
-          <div class="d-flex align-items-center justify-content-between">
-            <h6 class="mb-0">{{ $t('TICKETS.POST_COMMENT') }}</h6>
-          </div>
-
-          <Textarea
-            v-model="newCommentForm.comment"
-            rows="4"
-            autoResize
-            :placeholder="$t('TICKETS.COMMENT_PLACEHOLDER')"
-            :invalid="submitted && !newCommentForm.comment"
-          />
-          <small v-if="submitted && !newCommentForm.comment" class="text-danger">{{ $t('REQUIRED.DESCRIPTION') }}</small>
-          <h6 class="mb-0">{{ $t('TICKETS.ATTACHMENT') }}</h6>
-          <FileUpload
-            mode="basic"
-            severity="secondary"
-            :auto="false"
-            :customUpload="true"
-            @select="onFileSelect"
-            :showChooseButton="true"
-            :chooseLabel="$t('GLOBAL.CHOOSE')"
-          />
-
-          <div class="d-flex justify-content-end">
-            <SaveIconBtn icon="mdi mdi-send" @click="saveData">
-              {{ $t('GLOBAL.SEND') }}
-            </SaveIconBtn>
-          </div>
-        </div>
-      </div>
-    </div>
-  -->
   </div>
+  <component v-else :is="errorView" back-route="TicketsAdmin" :text="$t(errorLabel)"/>
   <ViewBookingDetails ref="dialogOpenBookingRef" />
 </template>
 
@@ -261,7 +223,8 @@ import Badge from 'primevue/badge';
 import Divider from 'primevue/divider';
 import Chip from 'primevue/chip';
 import ScrollPanel from 'primevue/scrollpanel';
-
+import NotFound from "@/components/common/NotFound.vue";
+import BadRequest from '@/components/common/BadRequest.vue'
 import TicketService from '@/services/business/TicketService';
 import notificationService from '@/services/common/NotificationService';
 import { formatDate as formatDateUtil, appendDataToForm, paginateData } from '@/utils/globalFunctions.ts';
@@ -285,7 +248,9 @@ export default {
     Divider,
     Chip,
     ScrollPanel,
-    ViewBookingDetails
+    ViewBookingDetails,
+    NotFound,
+    BadRequest
   },
   data() {
     return {
@@ -311,21 +276,28 @@ export default {
         { label: this.$t('TICKETS.WAITING_FOR_CUSTOMER'), value: 'WAITING_FOR_CUSTOMER'},
         { label: this.$t('TICKETS.ESCALATED'), value: 'ESCALATED'},
         { label: this.$t('TICKETS.CANCELED'), value: 'CANCEL'}
-      ]
+      ],
+      error:0
     };
   },
   computed: {
     paginatedComments() {
       return paginateData(this.ticket.comments || [], this.pagination.pageSize, this.pagination.currentPage);
+    },
+    errorView(){
+      return this.error===1?'NotFound':'BadRequest';
+    },
+    errorLabel(){
+      return this.error===1?'ERROR.TICKET_NOT_FOUND':'ERROR.TICKET_ERROR';
     }
   },
   methods: {
     fetchTicket() {
       const id = this.$route.params.id;
       this.ticketService.getTicketById(id, {
-        beforeSend: () => { this.loading = true; },
+        beforeSend: () => { this.loading = true;this.error=0; },
         onSuccess: (data) => { this.ticket = data || { comments: [], attachments: [] };},
-        onError: (data) => { this.ticket = data || { comments: [], attachments: [] };},
+        onError: (error) => { this.error = (error?.response?.status==404?1:2)},
         onComplete: () => { this.loading = false; }
       }); 
     

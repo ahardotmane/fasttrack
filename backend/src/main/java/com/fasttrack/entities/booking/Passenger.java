@@ -5,8 +5,6 @@ import com.fasttrack.utils.enumeration.FlightClassType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.DynamicInsert;
-import org.hibernate.annotations.DynamicUpdate;
 
 import java.util.Date;
 
@@ -14,11 +12,9 @@ import java.util.Date;
 @Entity
 @Getter
 @Setter
-@DynamicUpdate
-@DynamicInsert
 public class Passenger {
     @Id
-    @Column(name = "id", nullable = false)
+    @Column(name = "id", nullable = false,unique = true)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
@@ -40,7 +36,7 @@ public class Passenger {
     @Column(name = "has_disability", columnDefinition = "tinyint(1) default 0")
     private Boolean hasDisability;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id")
     private Booking booking;
 }

@@ -1,6 +1,7 @@
 package com.fasttrack.controllers.rest;
 
 import com.fasttrack.models.request.BookingRequest;
+import com.fasttrack.models.request.UpdateBookingRequest;
 import com.fasttrack.models.response.BookingResponse;
 import com.fasttrack.models.response.PlanResponse;
 import com.fasttrack.models.response.UnitBookingResponse;
@@ -38,7 +39,7 @@ public class BookingController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BookingResponse> update(@PathVariable String id, @RequestBody BookingRequest request) {
+    public ResponseEntity<UnitBookingResponse> update(@PathVariable String id, @RequestBody UpdateBookingRequest request) {
         return ResponseEntity.ok(bookingService.updateBooking(id, request));
     }
 

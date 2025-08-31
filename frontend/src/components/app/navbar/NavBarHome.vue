@@ -22,7 +22,7 @@
         
     </div>
     <ButtonScrollTop />
-    <nav class="nb-default w-100">
+    <nav class="nb-default w-100 bg-white border-b border-gray-300 shadow-sm">
       <div class="nb-container d-flex flex-aligned mx-auto w-100">
         <div class="d-flex flex-aligned gap-10">
           <!-- Mobile Menu Button -->
@@ -47,8 +47,8 @@
           v-if="!$vuetify.display.smAndDown"
         >
           <router-link to="/" class="nb-link"> <v-icon>mdi-home</v-icon> {{$t('NAVIGATION.HOME')}} </router-link>
-          <router-link to="/locations" class="nb-link">
-            <v-icon>mdi-map-marker-radius-outline</v-icon> {{$t('NAVIGATION.LOCATION')}}
+          <router-link to="/services" class="nb-link">
+            <v-icon>mdi-airplane</v-icon> {{$t('NAVIGATION.SERVICES')}}
           </router-link>
           <router-link to="/articles" class="nb-link">
             <v-icon>mdi-post</v-icon> {{ $t('NAVIGATION.BLOG') }}
@@ -129,9 +129,9 @@
           <span>{{$t('NAVIGATION.HOME')}}</span>
         </router-link>
 
-        <router-link to="/locations" class="mobile-link" @click="showMobile = false">
-          <v-icon>mdi-map-marker-radius-outline</v-icon>
-          <span>{{$t('NAVIGATION.LOCATION')}}</span>
+        <router-link to="/services" class="mobile-link" @click="showMobile = false">
+          <v-icon>mdi-airplane</v-icon>
+          <span>{{$t('NAVIGATION.SERVICES')}}</span>
         </router-link>
 
         <router-link to="/support" class="mobile-link" @click="showMobile = false">
@@ -314,7 +314,7 @@ export default {
 }
 
 .nav-btn {
-  width: 120px;
+  min-width: 120px;
   margin-left: 10px;
   font-size: 15px;
 }

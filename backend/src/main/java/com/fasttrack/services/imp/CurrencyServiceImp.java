@@ -26,7 +26,7 @@ public class CurrencyServiceImp implements CurrencyService {
     private final CloudflareR2Service r2Service;
     private final R2Params r2Params;
     private static HttpClient httpClient;
-    private static final String base = "MAD";
+    public static final String base = "MAD";
     private static final List<String> availableCurrencies = Arrays.asList("EUR","GBP","USD");
 
     @Value("${currency.exchange.endpoint}")

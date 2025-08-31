@@ -42,6 +42,8 @@ import TicketDetail from '@/views/internal/supportAdmin/TicketDetail.vue';
 import OpenTicket from '@/views/internal/supportAdmin/OpenTicket.vue';
 import Thank from '@/views/public/Thank.vue';
 
+import { hasValue } from '@/utils/CollectionUtils';
+
 const router = baseUrl => {
   const router = createRouter({
      //history: createWebHistory(import.meta.env.BASE_URL),
@@ -51,15 +53,15 @@ const router = baseUrl => {
         path: '/dashboard',
         name: 'base',
         component: Base,
-        meta: { requiresAuth: false },
+        meta: { requiresAuth: true },
         children: [
           {
-            path: '/home',
+            path: '/statistics',
             name:'Dashboard',
             component: Dashboard,
             meta: {
               title: $t('DASHBOARD.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['VIEW_STATISTICS'])
             },
           },
           {
@@ -68,7 +70,7 @@ const router = baseUrl => {
             component: SendEmail,
             meta: {
               title: $t('MARKETING.TITLE_VIEW'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['EMAIL_MARKETING'])
             },
           },
           {
@@ -77,7 +79,7 @@ const router = baseUrl => {
             component: Blog,
             meta: {
               title: $t('BLOG.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_BLOGS'])
             },
           },
           {
@@ -86,7 +88,7 @@ const router = baseUrl => {
             component: BlogDetail,
             meta: {
               title: $t('BLOG.DETAIL'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_BLOGS'])
             },
           },
           {
@@ -95,7 +97,7 @@ const router = baseUrl => {
             component: AddBlog,
             meta: {
               title: $t('BLOG.ADD'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_BLOGS'])
             },
           },
           {
@@ -104,7 +106,7 @@ const router = baseUrl => {
             component: Review,
             meta: {
               title: $t('REVIEWS.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_REVIEWS'])
             },
           },
           {
@@ -113,7 +115,7 @@ const router = baseUrl => {
             component: Currency,
             meta: {
               title: $t('CURRENCY.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['VIEW_CURRENCY_EXCHANGE'])
             },
           },
           {
@@ -122,7 +124,7 @@ const router = baseUrl => {
             component: MyOrders,
             meta: {
               title: $t ('ORDERS.TITLE'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>hasValue(roles,['RESERVE_BOOKING'])
             },
           },
           {
@@ -131,7 +133,7 @@ const router = baseUrl => {
             component: OrderDetails,
             meta: {
               title: $t('ORDERS.DETAILS'),
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>hasValue(roles,['RESERVE_BOOKING'])
             },
           },
           {
@@ -140,7 +142,7 @@ const router = baseUrl => {
             component: User,
             meta: {
               title: $t ('USER.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_USERS'])
             },
           },
           {
@@ -149,7 +151,7 @@ const router = baseUrl => {
             component: Role,
             meta: {
               title: $t ('ROLE.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_ROLES'])
             },
           },
           {
@@ -158,7 +160,7 @@ const router = baseUrl => {
             component: Booking,
             meta: {
               title: $t ('BOOKING.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_BOOKING'])
             },
           },
           {
@@ -167,7 +169,7 @@ const router = baseUrl => {
             component: Setting,
             meta: {
               title: $t ('SETTINGS.TITLE'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_SETTINGS'])
             },
           },
           {
@@ -185,16 +187,16 @@ const router = baseUrl => {
             component: TicketsAdmin,
             meta: {
               title: $t ('TICKETS.TITLE'),  
-              roles: (roles)=>!roles.legal
+              roles: (roles)=>hasValue(roles,['MANAGE_TICKET'])
             },
           },
           {
-            path: '/tickets/management/:id',
+            path: '/ticket/:id',
             name:'TicketDetail',
             component: TicketDetail,
             meta: {
               title: $t('TICKETS.DETAIL'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['MANAGE_TICKET','OPEN_TICKET'])
             },
           },
           {
@@ -203,7 +205,7 @@ const router = baseUrl => {
             component: OpenTicket,
             meta: {
               title: $t('TICKETS.OPEN_TICKET'),
-              roles: (roles)=>true
+              roles: (roles)=>hasValue(roles,['OPEN_TICKET'])
             },
           }
         ]
@@ -220,8 +222,8 @@ const router = baseUrl => {
             component: Home
           },
           {
-            path: '/airport-services',
-            name: 'Airport Services',
+            path: '/services/:code?',
+            name: 'Services',
             component: ServicesDetails,
           },
           {

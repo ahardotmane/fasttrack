@@ -17,7 +17,7 @@ export default {
     .overlay-app{
         z-index: 1000000;
         background-color: rgb(0 0 0 / 28%);
-        position: absolute;
+        position: fixed;
         top: 0;
         right: 0;
         left: 0;

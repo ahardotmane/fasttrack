@@ -33,4 +33,7 @@ public class Role {
     @ManyToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
     @JoinTable(name = "roles_privileges")
     private Set<Privilege> privileges = new HashSet<>();
+
+    @Column(name="touchable",columnDefinition = "TINYINT(1) default 1")
+    private Boolean touchable;
 }

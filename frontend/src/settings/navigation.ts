@@ -2,20 +2,20 @@ import {$t} from "@/plugins/i18n"
 
 export default [
   {
-    "title": $t("BLOG.TITLE"),
-    "path": "/blogs/management",
-    "icons": null,
-    "roles": [],
-    "svg": 'BlogIcon',
+    "title": $t("DASHBOARD.TITLE"),
+    "path": "/statistics",
+    "icon": null,
+    "roles": ["VIEW_STATISTICS"],
+    "svg": 'DashboardIcon',
     "application": ['CT'],
     "children": []
   },
   {
-    "title": $t("DASHBOARD.TITLE"),
-    "path": "/home",
-    "icon": null,
-    "roles": [],
-    "svg": 'DashboardIcon',
+    "title": $t("BLOG.TITLE"),
+    "path": "/blogs/management",
+    "icons": null,
+    "roles": ["MANAGE_BLOGS"],
+    "svg": 'BlogIcon',
     "application": ['CT'],
     "children": []
   },
@@ -23,7 +23,7 @@ export default [
     "title": $t("SETTINGS.TITLE"),
     "path": "/settings",
     "icons":'',
-    "roles": [],
+    "roles": ['MANAGE_SETTINGS'],
     "svg": 'SettingIcon',
     "application": ['CT'],
     "children": []
@@ -32,7 +32,7 @@ export default [
     "title": $t("CURRENCY.TITLE"),
     "path": "/currencies",
     "icons": null,
-    "roles": [],
+    "roles": ["VIEW_CURRENCY_EXCHANGE"],
     "svg": 'CurrencyIcon',
     "application": ['CT'],
     "children": []
@@ -41,7 +41,7 @@ export default [
     "title": $t("REVIEWS.TITLE"),
     "path": "/reviews",
     "icons":null,
-    "roles": [],
+    "roles": ["MANAGE_REVIEWS"],
     "svg": 'ReviewIcon',
     "application": ['CT'],
     "children": []
@@ -50,7 +50,7 @@ export default [
     "title": $t("USER.TITLE"),
     "path": "/users",
     "icons":null,
-    "roles": [],
+    "roles": ['MANAGE_USERS'],
     "svg": 'UserManagementIcon',
     "application": ['CT'],
     "children": []
@@ -59,7 +59,7 @@ export default [
     "title": $t("ROLE.TITLE"),
     "path": "/roles",
     "icons":'',
-    "roles": [],
+    "roles": ['MANAGE_ROLES'],
     "svg": 'RoleManagementIcon',
     "application": ['CT'],
     "children": []
@@ -68,7 +68,7 @@ export default [
     "title": $t("BOOKING.TITLE"),
     "path": "/bookings",
     "icons":'',
-    "roles": [],
+    "roles": ['MANAGE_BOOKING'],
     "svg": 'PlaneIcon',
     "application": ['CT'],
     "children": []
@@ -77,7 +77,7 @@ export default [
     "title": $t("ORDERS.TITLE"),
     "path": "/orders",
     "icons": '',
-    "roles": [],
+    "roles": ['RESERVE_BOOKING'],
     "svg": 'OrdersIcon',
     "application": ['CT'],
     "children": []
@@ -86,7 +86,7 @@ export default [
     "title": $t("MARKETING.TITLE_VIEW"),
     "path": "/marketing",
     "icons":'',
-    "roles": [],
+    "roles": ["EMAIL_MARKETING"],
     "svg": 'MarketingIcon',
     "application": ['CT'],
     "children": []
@@ -95,7 +95,7 @@ export default [
     "title": $t("TICKETS.TITLE"),
     "path": "/tickets/admin",
     "icons":'',
-    "roles": [],
+    "roles": ['MANAGE_TICKET'],
     "svg": 'TicketsIcon',
     "application": ['CT'],
     "children": []
@@ -104,7 +104,7 @@ export default [
     "title": $t("TICKETS.OPEN_TICKET"),
     "path": "/tickets",
     "icons":'',
-    "roles": [],
+    "roles": ['OPEN_TICKET'],
     "svg": 'OpenTicketIcon',
     "application": ['CT'],
     "children": []

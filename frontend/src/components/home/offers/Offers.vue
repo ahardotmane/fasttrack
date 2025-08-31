@@ -8,23 +8,14 @@
         {{ $t('FAST_TRACK.DESCRIPTION') }}
       </p>
     </div>
-    <div class="w-fit flex md:flex-row max-md:flex-col gap-x-10 mx-auto my-10 max-md:gap-4">
-      <card-home />
-      <card-home
-        :package-name="$t('FAST_TRACK.GOLD_PACKAGE')"
-        badge-color="#FFD700"
+    <div class="w-fit flex flex-row flex-mobile flex-wrap gap-x-10 mx-auto my-10 gap-4">
+      <card-home v-for="(item,i) in plansList" :key="i"
+        :badge-color="item.color"
         subtitleColor="#000000"
-        :title="$t('FAST_TRACK.VIP_SALON')"
-        :subtitle="$t('FAST_TRACK.VIP_SALON_SUBTITLE')"
-        :description="$t('FAST_TRACK.VIP_SALON_DESCRIPTION')"
-      />
-      <card-home
-        :package-name="$t('FAST_TRACK.BLACK_PACKAGE')"
-        subtitleColor="#172476"
-        badge-color="#000000"
-        :title="$t('FAST_TRACK.VIP_PRIVATE_SUITE')"
-        :subtitle="$t('FAST_TRACK.VIP_PRIVATE_SUITE_SUBTITLE')"
-        :description="$t('FAST_TRACK.VIP_PRIVATE_SUITE_DESCRIPTION')"
+        :title="item.title"
+        :code="item.code"
+        :subtitle="item.shortDesc"
+        :description="item.desc"
       />
     </div>
   </div>

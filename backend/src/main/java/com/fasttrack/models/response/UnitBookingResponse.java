@@ -9,6 +9,9 @@ import java.util.List;
 @Data
 public class UnitBookingResponse {
     private String id;
+    private String firstname;
+    private String lastname;
+    private String email;
     private String airport;
     private ServiceType type;
     private Integer luggageNumber;
@@ -17,7 +20,9 @@ public class UnitBookingResponse {
     private Boolean hasPet;
     private BookingStatus status;
     private String statusLabel;
+    private PrimaryPassengerResponse primaryPassenger;
     private UnitUserResponse creator;
     private RateResponse rate;
     private Boolean active;
+    private Float price;
 }

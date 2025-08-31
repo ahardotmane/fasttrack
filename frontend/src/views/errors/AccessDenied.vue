@@ -11,17 +11,17 @@ onMounted(() => {
 
 
 <template >
-    <div class="d-flex flex-center flex-column gap-15 h-80vh">
+    <div class="d-flex flex-center flex-column gap-15">
         <div class="svg-access-denied-container">
             <img src="@/assets/img/access-denied.jpg" class="svg-access-denied"/>
         </div>
         <h5 v-show="showed" class="text-center access-denied-text">
-            Oops! You don't have access to this page. Please contact support if this wasn't supposed to happen.
+            {{ $t('ERROR.ACCESS_DENIED_TEXT') }}
         </h5>
-        <router-link to="/dashboard">
+        <router-link to="/">
             <PrimaryBtn>
                 <v-icon>mdi-keyboard-backspace</v-icon>
-                 Go Back
+                 {{ $t('GLOBAL.BACK') }}
             </PrimaryBtn>
         </router-link>
     </div>

@@ -79,7 +79,7 @@ public class Booking extends AbstractAudit {
     @JoinColumn(name = "primary_passenger_id")
     private PrimaryPassenger primaryPassenger;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "booking", cascade = CascadeType.ALL)
+    @OneToMany(fetch = FetchType.LAZY,mappedBy = "booking", cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Passenger> passengers = new ArrayList<>();
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "booking", cascade = CascadeType.ALL)
@@ -98,4 +98,18 @@ public class Booking extends AbstractAudit {
 
     @Column(name="active",columnDefinition = "TINYINT(1) default 1")
     private Boolean active;
+
+    private Float price;
+
+    public void addPassengers(List<Passenger> list){
+        list.forEach(e->e.setBooking(this));
+        this.passengers.clear();
+        this.passengers.addAll(list);
+    }
+
+    public void addPassenger(Passenger passenger){
+        if(this.passengers==null) this.passengers = new ArrayList<>();
+        passenger.setBooking(this);
+        this.passengers.add(passenger);
+    }
 }

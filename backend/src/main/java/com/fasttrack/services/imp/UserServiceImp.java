@@ -96,6 +96,7 @@ public class UserServiceImp implements UserService {
     public UserResponse updateUser(Integer id, UpdateUserRequest request) {
         checkEmail(request.getEmail(),id);
         User user = getOne(id);
+        linkRoles(user,request.getRolesIds());
         user = userMapper.partialUpdate(request,user);
         return userMapper.toResponse(userRepository.save(user));
     }

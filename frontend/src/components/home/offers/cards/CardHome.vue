@@ -1,17 +1,13 @@
 <template>
   <div class="card-container">
-    <span
-      class="card-header"
-      :style="{ background: `radial-gradient(circle, white, ${badgeColor})` }"
-    />
-    <h2 class="package-badge" :style="{ backgroundColor: badgeColor }">
-      {{ displayPackageName }}
-    </h2>
+    <span class="card-header" :style="{ background: `radial-gradient(ellipse, white, ${badgeColor})` }"/>
     <h3 class="title">{{ displayTitle }}</h3>
     <div class="subtitle" :style="{ color: subtitleColor }">{{ displaySubtitle }}</div>
     <p class="description">{{ displayDescription }}</p>
-    <router-link to="/airport-services" class="nb-link read-more-btn mx-auto">
-      <v-btn class="">{{ $t('FAST_TRACK.READ_MORE') }}</v-btn>
+    <router-link :to="'/services/'+code" class="mx-auto">
+      <outlined-btn type="primary">{{
+        $t('FAST_TRACK.READ_MORE')}}
+      </outlined-btn>
     </router-link>
   </div>
 </template>
@@ -20,13 +16,9 @@
 export default {
   name: 'CardHome',
   props: {
-    packageName: {
-      type: String,
-      default: ''
-    },
     badgeColor: {
       type: String,
-      default: '#6b7280' // Default to slate-500
+      default: '#00000' // Default to slate-500
     },
     title: {
       type: String,
@@ -38,25 +30,26 @@ export default {
     },
     subtitleColor: {
       type: String,
-      default: '#FB8C00' // Default to slate-600
+      default: '#000000' // Default to slate-600
     },
     description: {
+      type: String,
+      default: ''
+    },
+    code: {
       type: String,
       default: ''
     }
   },
   computed: {
-    displayPackageName() {
-      return this.packageName || this.$t('FAST_TRACK.SILVER_PACKAGE')
-    },
     displayTitle() {
-      return this.title || this.$t('FAST_TRACK.VIP_MEET_GREET')
+      return this.title 
     },
     displaySubtitle() {
-      return this.subtitle || this.$t('FAST_TRACK.VIP_MEET_GREET_SUBTITLE')
+      return this.subtitle
     },
     displayDescription() {
-      return this.description || this.$t('FAST_TRACK.VIP_MEET_GREET_DESCRIPTION')
+      return this.description
     }
   }
 }
@@ -64,7 +57,7 @@ export default {
 
 <style scoped>
 .card-container {
-  @apply relative p-6 w-80 h-[30rem] flex flex-col bg-white border border-gray-200 rounded-md;
+  @apply relative p-6 w-80 flex flex-col bg-white border border-gray-200 rounded-md;
 }
 
 .card-header {
@@ -84,7 +77,7 @@ export default {
 }
 
 .description {
-  @apply text-justify font-sans mt-4;
+  @apply text-justify font-sans mt-4 h-[150px] line-clamp-6 overflow-hidden;
 }
 
 .read-more-btn {

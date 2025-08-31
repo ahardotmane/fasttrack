@@ -6,6 +6,7 @@ export default {
     data() {
         return {
             currencyService: new CurrencyService(this),
+            defaultCurrency: "MAD"
         }
     },
     computed: {
@@ -17,7 +18,7 @@ export default {
       availableCurrencies(){
         if(!this.currencies) return [];
         const codes = Object.keys(this.currencies)
-        codes.unshift("MAD");
+        codes.unshift(this.defaultCurrency);
         return codes.map(e=>{return {"name":this.getCurrencySymbol(e),"code":e};});
       }
     },
@@ -50,7 +51,7 @@ export default {
             }
         },
         getPrice(price){
-            if("MAD"===this.selectedCurrency)
+            if(this.defaultCurrency===this.selectedCurrency)
                 return price;
             if(!this.currencies||!this.currencies[this.selectedCurrency]) return price;
             return price*this.currencies[this.selectedCurrency];

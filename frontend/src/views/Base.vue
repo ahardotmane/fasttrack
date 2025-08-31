@@ -120,7 +120,7 @@ provide('scrollBottom', scrollBottomEmitter);
             <div class="font-medium p-3">{{$t('LANGUAGES.AVAILABLE_LANGUAGES')}}</div>
           </template>
         </Select>
-        <div @click="showAssets=true" class="notif-btn d-flex flex-center">
+        <div @click="showAssets=true" v-if="hasRight('MANAGE_FILES')" class="notif-btn d-flex flex-center">
           <v-icon class="icon-header logout-icon">mdi-paperclip</v-icon>
         </div>
         <span @click="openPopover" class="pi pi-user user-popover"></span>
@@ -129,7 +129,7 @@ provide('scrollBottom', scrollBottomEmitter);
     <div id="main" ref="mainContainer" @scroll="handleScroll">
       <router-view></router-view>
     </div>
-    <AssetDialog v-model="showAssets" />
+    <AssetDialog v-model="showAssets" v-if="hasRight('MANAGE_FILES')" />
     <Popover ref="op">
       <ul class="list-none user-popover-list p-0 m-0 flex flex-col">
         <router-link to="/profile/update">

@@ -115,6 +115,7 @@ export default {
     NO_FEEDBACK_AVAILABLE: 'There is no feedback for the moment',
   },
   GLOBAL: {
+    FREE: "Free",
     TOTAL: "Total",
     NEXT: "Next",
     ID: 'ID',
@@ -306,8 +307,14 @@ export default {
     ACCEPT_POLICIES: "I acknowledge and accept the terms and policies.",
     RIB: "RIB",
     IBAN: "IBAN",
-    WARNING_RECEIPT: "Send your payment receipt to us via WhatsApp or email using the same email associated with your account.",
+    WARNING_RECEIPT: "After making the payment to the account below, please send an email or WhatsApp message with your booking reference and payment receipt to the contact information provided below.",
     SHOW_BOOKINGS: "Show Bookings",
+    SHOW_YOUR_BOOKINGS: "Show Your Bookings",
+    ID: "ID #",
+    BOOK_JOURNEY: "Book your journey now.",
+    PRICE_FOR: "Price for",
+    AIRPORTS: "Airports",
+    PRICING: "Pricing"
   },
   SETTINGS: {
     TITLE: 'Settings',
@@ -487,10 +494,7 @@ export default {
         CONTENT: 'We are not responsible for decisions made by airlines, customs, or immigration officials. The level of assistance our representatives can provide is subject to the authorization of airport authorities, as rules and service availability may vary from one airport to another.'
       },
     }
-
   },
-
-
   CONTACT: {
     TITLE: 'Contact us',
     SUBTITLE: 'Our multilingual team is ready to assist you 24/7',
@@ -597,7 +601,8 @@ export default {
     HOME: "Home",
     LOCATION: "Location",
     CONTACT_US: "Contact Us",
-    BLOG: "Blog"
+    BLOG: "Blog",
+    SERVICES: "Services"
   },
   ARTICLES: {
     LATEST: "Some Latest Articles",
@@ -633,7 +638,6 @@ export default {
       zagora: "Zagora",
       tetouan: "Tetouan"
     },
-
     AIRPORTNAMES: {
       CMN: "Mohammed V International Airport",
       RAK: "Marrakech Menara Airport",
@@ -656,6 +660,7 @@ export default {
   LANGUAGES: {
     ENGLISH: "English",
     FRENCH: "French",
+    SPANISH: "Spanish",
     SELECT_PLACEHOLDER: "Select language",
     AVAILABLE_LANGUAGES: "Available Languages",
   },
@@ -693,7 +698,6 @@ export default {
     IN_PROGRESS: 'In progress',
     WAITING_FOR_CUSTOMER: 'Waiting for customer response',
     ESCALATED: 'Escalated',
-    RESOLVED: 'Resolved',
     CLOSED: 'Closed',
     TYPE: "Type",
     URGENT: "Urgent",
@@ -775,10 +779,8 @@ export default {
     TICKETS: 'Tickets',
     NO_TICKETS: 'No tickets available for this order',
     VALUE: 'Value',
-    EMAIL: 'Email',
     TELEPHONE: 'Phone Number',
     TEXT: 'Text',
-    DATE: 'Date',
     NUMBER: 'Number',
     ADDRESS: 'Address',
     SUCCES: 'The element information has been successfully added',
@@ -790,10 +792,14 @@ export default {
     CANCELED_SUCCESS: 'successfully canceled.',
     STATUS_UPDATED: 'Status successfully updated.',
     NO_PRIMARY_PASSENGER: 'No primary passenger found.'
-
   },
   CURRENCY: {
     TITLE: 'Currencies',
     EXCHANGE_VALUE: 'Exchange Value'
+  },
+  ERROR:{
+    TICKET_NOT_FOUND: "Ticket not found, check if it is deleted by our admins or ID is wrong.",
+    TICKET_ERROR: "Something went wrong while getting this ticket.",
+    ACCESS_DENIED_TEXT: "Oops! You don't have access to this page. Please contact support if this wasn't supposed to happen."
   }
 }

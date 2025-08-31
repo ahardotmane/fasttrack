@@ -6,6 +6,10 @@ export default {
       ...mapState(useUser, ['rights','fetchedRights','currentUsername'])
     },
     methods: {
-      ...mapActions(useUser, ['setRights','fetchedRightsFinished','setCurrentUsername'])
+      ...mapActions(useUser, ['setRights','fetchedRightsFinished','setCurrentUsername']),
+      hasRight(right){
+        if(!this.rights) return false;
+        return this.rights.includes(right);
+      }
     }
   };

@@ -17,13 +17,13 @@
         :title="$t('WHY_CHOOSE.VIP_DEPARTURE.TITLE')"
         :description="$t('WHY_CHOOSE.VIP_DEPARTURE.DESCRIPTION')"
         :button-text="$t('WHY_CHOOSE.VIP_DEPARTURE.BUTTON')"
-        image-src="/vip-departure.jpg"
+        image-src="/vip-departure.jpeg"
       />
       <why-features 
         :title="$t('WHY_CHOOSE.VIP_LOUNGE.TITLE')"
         :description="$t('WHY_CHOOSE.VIP_LOUNGE.DESCRIPTION')"
         :button-text="$t('WHY_CHOOSE.VIP_LOUNGE.BUTTON')"
-        image-src="/vip-lounge.jpg"
+        image-src="/vip-lounge.webp"
       />
     </div>
   </div>

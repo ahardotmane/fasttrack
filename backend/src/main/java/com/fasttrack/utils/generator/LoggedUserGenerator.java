@@ -4,6 +4,7 @@ package com.fasttrack.utils.generator;
 import com.fasttrack.entities.auth.User;
 import com.fasttrack.services.LoggedUserService;
 import com.fasttrack.services.imp.LoggedUserServiceImp;
+import jakarta.persistence.FlushModeType;
 import org.hibernate.Session;
 import org.hibernate.tuple.ValueGenerator;
 
@@ -16,6 +17,7 @@ public class LoggedUserGenerator implements ValueGenerator<User> {
 
     @Override
     public User generateValue(Session session, Object o) {
+        session.setFlushMode(FlushModeType.COMMIT);
         LoggedUserService loggedUserService = LoggedUserServiceImp.getInstance();
         if(loggedUserService==null) return null;
         return session

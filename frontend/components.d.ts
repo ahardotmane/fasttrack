@@ -143,6 +143,8 @@ declare module 'vue' {
     PopularPlaces: typeof import('./src/components/home/services-details/common/PopularPlaces.vue')['default']
     PopularPlacesList: typeof import('./src/components/home/services-details/common/PopularPlacesList.vue')['default']
     PotentialAnalysisIcon: typeof import('./src/components/icons/sidebar/PotentialAnalysisIcon.vue')['default']
+    PriceTable: typeof import('./src/components/booking/PriceTable.vue')['default']
+    PricingTable: typeof import('./src/components/booking/PricingTable.vue')['default']
     PrimaryBtn: typeof import('./src/components/buttons/PrimaryBtn.vue')['default']
     PrimaryIconBtn: typeof import('./src/components/buttons/icons/PrimaryIconBtn.vue')['default']
     PrivacyPolicy: typeof import('./src/components/home/Footer-Privacy-Policy/PrivacyPolicy.vue')['default']

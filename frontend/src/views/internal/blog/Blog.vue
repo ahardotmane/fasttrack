@@ -28,7 +28,7 @@
                             <p class="mb-3">{{ article.meta.description.slice(0, 100) }}  ... </p>
                             <div class="d-flex justify-content-between align-items-center mt-auto fw-semibold">
                                 <span><i class="mdi mdi-clock-outline"></i> {{ formatDate(article.time) }}</span>
-                                <span class="mdi mdi-delete-circle" style="cursor: pointer" @click="deleteBlog(article.id)">{{  $t('GLOBAL.DELETE') }}</span>
+                                <span class="mdi mdi-delete-circle" v-if="hasRight('DELETE_BLOGS')" style="cursor: pointer" @click="deleteBlog(article.id)">{{  $t('GLOBAL.DELETE') }}</span>
                                 <span class="mdi mdi-book-edit-outline" style="cursor: pointer" @click="getDetail(article.id)"> {{  $t('BLOG.DETAIL') }}</span>
                             </div>
                         </div>
@@ -107,7 +107,7 @@ export default {
         deleteBlog(blogId){
             this.blogService.deleteBlog(blogId, {
                 beforeSend: () => {},
-                onSuccess: () => { NotificationService.success($t('BLOG.DELETED_SUCCES'));},
+                onSuccess: () => { NotificationService.success($t('GLOBAL.DELETED_SUCCES'));},
                 onError: () => {},
                 onComplete: () => {}
             });

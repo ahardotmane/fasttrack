@@ -13,6 +13,12 @@ export default {
       selectedPlansDesc(){
         if(!this.planDescription) return this.planDescription;
         return this.planDescription?.[this.$i18n.locale]??{};
+      },
+      plansList(){
+        if(!this.selectedPlansDesc) return [];
+        let out = Object.entries(this.selectedPlansDesc).map(([key, value]) => ({ code: key, ... value }));
+        if(!this.plans) return out;
+        return out.map(e=>({...e,plans:this.getServicesByCode(e.code)}));
       }
     },
     methods: {
@@ -44,6 +50,10 @@ export default {
         getServicesByAirport(airportCode) {
             if(!this.plans||!airportCode) return [];
             return this.plans.filter(plan => plan.airports.includes(airportCode?.toUpperCase()))
+        },
+        getServicesByCode(code) {
+            if(!this.plans||!code) return [];
+            return this.plans.filter(plan => plan.code===code);
         },
         getPlanDescription(code){
             return this.selectedPlansDesc?.[code]??{};

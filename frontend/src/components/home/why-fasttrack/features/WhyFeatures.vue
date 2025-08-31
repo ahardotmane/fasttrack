@@ -6,10 +6,10 @@
     />
     <div class="z-10 bg-black/50 h-full">
       <h2 class="text-xl font-semibold mx-auto text-white z-20 mt-[15rem] ml-4">{{ title }}</h2>
-      <p class="text-white mb-2 text-justify mx-auto z-20 text-base overflow-hidden line-clamp mt-2 font-sans w-[90%]">
+      <p class="text-white mb-2 text-justify mx-auto z-20 text-base overflow-hidden line-clamp-2 mt-2 font-sans w-[90%]">
         {{ description }}
       </p>
-      <outlined-btn type="primary" class="nav-btn mx-auto bg-[#1A1F71] mb-2 ml-4">{{ buttonText }}</outlined-btn>
+      <outlined-btn @click="$router.push('/services')" type="primary" class="white mx-auto bg-[#1A1F71] mb-2 ml-4">{{ buttonText }}</outlined-btn>
     </div>
   </div>
 </template>

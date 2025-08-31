@@ -37,4 +37,5 @@ public class BookingResponse extends AuditResponse {
     private RateResponse rate;
     private Boolean active;
     private Date date;
+    private Float price;
 }

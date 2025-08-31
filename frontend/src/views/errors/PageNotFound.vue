@@ -11,7 +11,7 @@ import {RouterLink} from 'vue-router';
         <router-link to="/">
             <PrimaryBtn>
                 <v-icon>mdi-keyboard-backspace</v-icon>
-                 Go Back
+                 {{ $t('GLOBAL.BACK') }}
             </PrimaryBtn>
         </router-link>
     </div>

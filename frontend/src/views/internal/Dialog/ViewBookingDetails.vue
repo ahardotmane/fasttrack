@@ -11,7 +11,7 @@
                     <div class="col-md-6"><strong>{{$t('USER.EMAIL')}}: </strong>  {{ booking?.email }}</div>
                     <div class="col-md-6"><strong>{{$t('USER.PHONE')}}: </strong>  {{ booking?.phone }}</div>
                     <div class="col-md-6"><strong>{{$t('BOOKING.AIRPORT')}}: </strong>  {{ booking?.airport }}</div>
-                    <div class="col-md-6"><strong>{{$t('BOOKING.SERVICE_TYPE')}}: </strong> {{ $t('BOOKING.'+ booking?.serviceType) }}</div>
+                    <div class="col-md-6"><strong>{{$t('BOOKING.SERVICE_TYPE')}}: </strong> {{ $t('BOOKING.'+ booking?.type) }}</div>
                     <div class="col-md-6"><strong>{{$t('GLOBAL.STATUS')}}: </strong> {{ $t('BOOKING.'+ booking?.status) }}</div>
                     <div class="col-md-6"><strong>{{$t('BOOKING.HAS_PET')}}: </strong>{{ booking?.hasPet ?  $t('GLOBAL.YES') : $t('GLOBAL.NO') }}</div>
                     <div class="col-md-6"><strong>{{$t('BOOKING.LUGGAGE_NUMBER')}}: </strong>{{ booking?.luggageNumber }}</div>

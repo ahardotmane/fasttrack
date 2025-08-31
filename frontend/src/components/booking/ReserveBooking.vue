@@ -1025,6 +1025,7 @@ export default {
                     return;
                 }
                 const toSend = {...this.form}
+                toSend['flightTickets'] = [...this.form.flightTickets]
                 toSend.flightTickets[0] = this.airline1+this.form.flightTickets[0];
                 if(toSend.flightTickets[1]){
                     toSend.flightTickets[1] = this.airline2+this.form.flightTickets[1];
@@ -1038,12 +1039,12 @@ export default {
                     },
                     onSuccess:(data)=>{
                         this.setOldData(null);
-                        this.$router.replace("/thank-you");
+                        this.$router.replace({ path: '/thank-you', query: { id:data.id,price:data.price } });
                     },
                     onError:(err)=>{
                     
                     }
-                },this.form);
+                },toSend);
             }
         }
     },

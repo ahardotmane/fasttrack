@@ -26,6 +26,7 @@ public abstract class BookingMapper {
     public abstract UnitBookingResponse toUnitResponse(Booking booking);
     public abstract Booking fromRequest(BookingRequest request);
     public abstract Booking partialUpdate(BookingRequest request, @MappingTarget Booking booking);
+    public abstract Booking partialUpdate(UpdateBookingRequest request, @MappingTarget Booking booking);
 
     // Passenger
     public abstract PassengerResponse toResponse(Passenger passenger);

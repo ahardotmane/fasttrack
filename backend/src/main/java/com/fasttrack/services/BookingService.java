@@ -1,6 +1,7 @@
 package com.fasttrack.services;
 
 import com.fasttrack.models.request.BookingRequest;
+import com.fasttrack.models.request.UpdateBookingRequest;
 import com.fasttrack.models.response.BookingResponse;
 import com.fasttrack.models.response.PlanResponse;
 import com.fasttrack.models.response.UnitBookingResponse;
@@ -13,7 +14,7 @@ public interface BookingService {
     BookingResponse book(BookingRequest request);
     BookingResponse getBookingById(String id);
     List<UnitBookingResponse> getAllBookings();
-    BookingResponse updateBooking(String id, BookingRequest request);
+    UnitBookingResponse updateBooking(String id, UpdateBookingRequest request);
     void deleteBooking(String id);
     BookingResponse changeStatus(String id, BookingStatus status);
     List<UnitBookingResponse> getBookingsByStatus(BookingStatus status);

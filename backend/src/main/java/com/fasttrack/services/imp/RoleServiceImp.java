@@ -3,6 +3,7 @@ package com.fasttrack.services.imp;
 import com.fasttrack.entities.auth.Privilege;
 import com.fasttrack.entities.auth.Role;
 import com.fasttrack.exceptions.EntityNotFoundException;
+import com.fasttrack.exceptions.ValidationException;
 import com.fasttrack.mappers.RoleMapper;
 import com.fasttrack.models.request.RoleRequest;
 import com.fasttrack.models.response.PrivilegeResponse;
@@ -49,6 +50,8 @@ public class RoleServiceImp implements RoleService {
     @Override
     public void deleteRole(Integer id) {
         Role role = getOne(id);
+        if(Boolean.FALSE.equals(role.getTouchable()))
+            throw new ValidationException("role.untouchable");
         role.setActive(false);
         roleRepository.save(role);
     }

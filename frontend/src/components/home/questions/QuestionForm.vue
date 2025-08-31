@@ -6,7 +6,7 @@
       <h2 class="mx-auto -mt-6 font-normal text-lg">{{ $t('CONTACT.SUBTITLE') }}</h2>
 
       <!-- Contact Information Container - Fixed Sidebar on Desktop -->
-    <ContactCard class="lg:fixed lg:right-4 lg:top-4 lg:w-[30%] lg:my-[6rem]"/>
+    <ContactCard class="lg:fixed lg:right-4 lg:top-6 lg:w-[30%] lg:my-[6rem]"/>
       
       <h1 class="mx-auto">{{ $t('CONTACT.FORM.TITLE') }}</h1>
       <div class="flex flex-col gap-2 w-full">

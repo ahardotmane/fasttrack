@@ -8,10 +8,12 @@
 <script>
 
 export default {
-    size:{
-        type: Number,
-        default(){
-            return 30;
+    props:{
+        size:{
+            type: Number,
+            default(){
+                return 30;
+            }
         }
     }
 }

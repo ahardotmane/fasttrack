@@ -9,5 +9,5 @@ public class UpdateUserRequest {
     private String firstName;
     private String lastName;
     private String email;
-    private Set<Long> rolesIds;
+    private Set<Integer> rolesIds;
 }
