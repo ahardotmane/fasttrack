@@ -1,18 +1,15 @@
 <template>
     <footer class="d-flex flex-aligned mt-2">
         <div class="d-flex flex-aligned" style="gap: 10px;">
-            <router-link to="/support">
-                <div>Support</div>
-            </router-link>
             <router-link to="/privacy-policy">
-                <div>Privacy Policy</div>
+                <div>{{$t('NAVIGATION.PRIVACY_POLICY')}}</div>
             </router-link>
             <router-link to="/terms-conditions">
-                <div>Terms and Conditions</div>
+                <div>{{$t('NAVIGATION.TERMS_AND_CONDITIONS')}}</div>
             </router-link>
         </div>
         <div class="copy-right">
-            © {{ year }} Copyright <a href="/" target="_blank">Fast Track</a>
+            © {{ year }} {{ $t('NAVIGATION.COPYRIGHT') }} <a href="/" target="_blank">Fast Track</a>
         </div>
     </footer>
 </template>

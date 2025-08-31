@@ -120,7 +120,7 @@ const router = baseUrl => {
           },
           {
             path: '/orders',
-            name:$t('ORDERS.TITLE'),
+            name:'MyOrders',
             component: MyOrders,
             meta: {
               title: $t ('ORDERS.TITLE'),
@@ -309,7 +309,10 @@ const router = baseUrl => {
         name: 'error',
         component: PageNotFound
       }
-    ]
+    ],
+    scrollBehavior(to, from, savedPosition) {
+      return { top: 0 }
+    }
   });
 
   router.beforeEach((to, from, next) => {

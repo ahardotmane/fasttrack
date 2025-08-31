@@ -56,32 +56,25 @@
         <Button :loading="loading" class="mt-4" severity="success" @click="submitContactForm">{{ $t('CONTACT.FORM.SUBMIT') }}</Button>
       </div>
       <h1 class="text-black text-3xl font-bold">{{ $t('CONTACT.FAQ.TITLE') }}</h1>
-      <div class="w-full mx-auto bg-white">
-        <FAQItem
-          v-for="(faq, index) in translatedFAQs"
-          :key="index"
-          :title="faq.title"
-          :description="faq.description"
-          :initially-expanded="faq.expanded || false"
-        />
-      </div>
+      <h4>{{$t('FAQ.FAST_TRACK_FAQ')}}</h4>
+      <FreqQuestContainer suffix="F" :total="23" />
+      <h4>{{$t('FAQ.LAUNGE_FAQ')}}</h4>
+      <FreqQuestContainer suffix="L" :total="8" />
     </div>
-
-    
   </div>
 </template>
     
 <script>
-import FAQItem from '../services-details/common/FAQItem.vue';
 import ValidationFunctions from '@/mixins/functions/ValidationFunctions';
 import ContactService from '@/services/business/ContactService'
 import NotificationService from '@/services/common/NotificationService';
-import ContactCard from '@/components/home/questions/ContactCard.vue'
+import ContactCard from '@/components/home/questions/ContactCard.vue';
+import FreqQuestContainer from '@/components/home/services-details/services-choice/FreqQuestContainer.vue'
 
 export default {
   mixins:[ValidationFunctions],
   components: {
-    FAQItem,
+    FreqQuestContainer,
     ContactCard
   },
   data() {

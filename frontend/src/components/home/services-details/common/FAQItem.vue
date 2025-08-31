@@ -39,7 +39,7 @@
     <!-- Description Content with Animation -->
     <transition name="faq-expand" @enter="onEnter" @leave="onLeave">
       <div v-show="isExpanded" class="px-4 pb-4 overflow-hidden" ref="content">
-        <div class="text-sm text-gray-600 leading-relaxed" v-html="description"></div>
+        <div class="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{{description}}</div>
       </div>
     </transition>
   </div>

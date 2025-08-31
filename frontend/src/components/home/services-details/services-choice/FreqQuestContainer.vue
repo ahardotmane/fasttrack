@@ -3,47 +3,52 @@
     <FAQItem
       v-for="(faq, index) in faqs"
       :key="index"
-      :title="faq.title"
-      :description="faq.description"
+      :title="$t(faq.title)"
+      :description="$t(faq.description,{'airportsAsString':airportsAsString,'email':settings?.email,'phone':settings?.phone,'fix':settings?.fix})"
       :initially-expanded="faq.expanded || false"
     />
   </div>
 </template>
   
   <script>
-import FAQItem from '../common/FAQItem.vue'
+import FAQItem from '../common/FAQItem.vue';
 
 export default {
   components: {
     FAQItem
   },
+  props:{
+    suffix:{
+      required:true
+    },
+    total:{
+      required:true
+    }
+  },
   data() {
     return {
-      faqs: [
-        {
-          title: 'What is VIP Airport Meet & Greet service?',
-          description: `
-              <p class="mb-4">VIP Airport Meet & Greet service offers travelers personalized assistance and expedited procedures at the airport.</p>
-              <p><strong>Personalized Greeting:</strong> Professional greeter meets you at arrival.</p>
-              <p><strong>Fast Track Security:</strong> Expedited security checkpoints.</p>
-            `,
-          expanded: true
-        },
-        {
-          title:
-            'What is the difference between Meet & Greet, VIP Salon, and VIP Private Suite services?',
-          description: `
-              <p><strong>Meet & Greet:</strong> Basic personalized assistance.</p>
-              <p><strong>VIP Salon:</strong> Includes lounge access.</p>
-              <p><strong>VIP Private Suite:</strong> Premium private facilities.</p>
-            `
-        },
-        {
-          title: 'What is included in VIP Airport Meet & Assist?',
-          description: 'Comprehensive support services for a seamless airport experience.'
-        }
-      ]
+      faqs:[]
     }
-  }
+  },
+  methods: {
+    generateData(){
+      for(let i=1;i<=this.total;i++){
+        this.faqs.push({
+          title: `FAQ.Q${this.suffix}${i}`,
+          description: `FAQ.A${this.suffix}${i}`,
+          expanded: (i==1?true:false)
+        })
+        console.log(this.$t(`FAQ.A${this.suffix}${i}`))
+      }
+    }
+  },
+  created() {
+    this.generateData();
+  },
+  computed: {
+    airportsAsString(){
+      return this.airportsList?.reduce((a,b)=>a+b.name+"\n","");
+    }
+  },
 }
 </script>
