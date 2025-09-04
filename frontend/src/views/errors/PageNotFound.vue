@@ -2,12 +2,17 @@
 import {RouterLink} from 'vue-router';
 </script>
 
-
-<template >
+<template>
     <div class="d-flex flex-center flex-column gap-15 h-80vh">
         <div class="svg-not-found-container">
             <NotFoundSvg />
         </div>
+        
+        <!-- 404 Text -->
+        <div class="not-found-text">
+            404 - {{ $t('ERROR.NOT_FOUND') }}
+        </div>t
+
         <router-link to="/">
             <PrimaryBtn>
                 <v-icon>mdi-keyboard-backspace</v-icon>
@@ -16,11 +21,11 @@ import {RouterLink} from 'vue-router';
         </router-link>
     </div>
 </template>
+
 <script lang="ts">
-export default {
-    
-}
+export default {}
 </script>
+
 <style lang="css" scoped>
     .svg-not-found-container{
         display: flex;
@@ -32,21 +37,12 @@ export default {
     .not-found-text {
         font-size: 3em;
         font-weight: bold;
-        animation: notFoundAnimation 2s infinite;
+        color: #333;
     }
 
     @keyframes notFoundAnimation {
-        0% {
-            color: red;
-        }
-        33.33% {
-            color: yellow;
-        }
-        66.66% {
-            color: blue;
-        }
-        100% {
-            color: red;
-        }
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
     }
 </style>

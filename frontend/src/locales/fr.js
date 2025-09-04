@@ -801,7 +801,8 @@ export default {
   ERROR:{
     TICKET_NOT_FOUND: "Billet non trouvé, vérifiez s'il a été supprimé par nos administrateurs ou si l'ID est incorrecte.",
     TICKET_ERROR: "Quelque chose s'est mal passé lors de la récupération de ce billet.",
-    ACCESS_DENIED_TEXT: "Oups ! Vous n'avez pas accès à cette page. Veuillez contacter le support si cela n'aurait pas dû arriver."
+    ACCESS_DENIED_TEXT: "Oups ! Vous n'avez pas accès à cette page. Veuillez contacter le support si cela n'aurait pas dû arriver.",
+    NOT_FOUND: "Non Trouvée",
   },
   FAQ:{
     QF1: "Qu'est-ce que le service Fast Track à l'aéroport ?",

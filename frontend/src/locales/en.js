@@ -803,7 +803,8 @@ export default {
   ERROR:{
     TICKET_NOT_FOUND: "Ticket not found, check if it is deleted by our admins or ID is wrong.",
     TICKET_ERROR: "Something went wrong while getting this ticket.",
-    ACCESS_DENIED_TEXT: "Oops! You don't have access to this page. Please contact support if this wasn't supposed to happen."
+    ACCESS_DENIED_TEXT: "Oops! You don't have access to this page. Please contact support if this wasn't supposed to happen.",
+    NOT_FOUND: "Not Found",
   },
   FAQ: {
     QF1: "What is the Fast Track service at the airport?",

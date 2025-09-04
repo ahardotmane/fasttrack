@@ -7,6 +7,8 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AccesDenaiSvg: typeof import('./src/components/icons/common/AccesDenaiSvg.vue')['default']
+    AccessDeniedSvg: typeof import('./src/components/icons/common/AccessDeniedSvg.vue')['default']
     ActiveBtn: typeof import('./src/components/buttons/ActiveBtn.vue')['default']
     ActiveIcon: typeof import('./src/components/icons/common/ActiveIcon.vue')['default']
     AddNewElementBtn: typeof import('./src/components/buttons/AddNewElementBtn.vue')['default']

@@ -35,6 +35,7 @@ import Currency from '@/views/internal/currency/Currency.vue';
 import BasePublic from '@/views/BasePublic.vue';
 import UpdateProfile from '@/views/internal/profile/UpdateProfile.vue';
 import Dashboard from '@/views/internal/Dashboard/Dashboard.vue';
+import Welcome from '@/views/internal/Welcome.vue';
 import SignUp from '@/views/SignUp.vue';
 import ResetPassword from '@/views/ResetPassword.vue';
 import ReservationPage from '@/views/public/ReservationPage.vue';
@@ -50,6 +51,7 @@ const router = baseUrl => {
      history: createWebHistory(baseUrl.value),
     routes: [
       {
+
         path: '/dashboard',
         name: 'base',
         component: Base,
@@ -63,6 +65,11 @@ const router = baseUrl => {
               title: $t('DASHBOARD.TITLE'),
               roles: (roles)=>hasValue(roles,['VIEW_STATISTICS'])
             },
+          },
+          {
+            path:'/welcome',
+            name:'Welcome',
+            component: Welcome
           },
           {
             path: '/marketing',

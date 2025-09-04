@@ -11,13 +11,15 @@ onMounted(() => {
 
 
 <template >
-    <div class="d-flex flex-center flex-column gap-15">
+   <div class="d-flex flex-center flex-column gap-15 h-80vh">
         <div class="svg-access-denied-container">
-            <img src="@/assets/img/access-denied.jpg" class="svg-access-denied"/>
+            <AccessDeniedSvg />
         </div>
+        <div class="not-found-text">
         <h5 v-show="showed" class="text-center access-denied-text">
             {{ $t('ERROR.ACCESS_DENIED_TEXT') }}
         </h5>
+        </div>
         <router-link to="/">
             <PrimaryBtn>
                 <v-icon>mdi-keyboard-backspace</v-icon>
@@ -33,7 +35,6 @@ export default {
 </script>
 <style lang="css" scoped>
     .svg-access-denied-container{
-        max-width:50%;
         display: flex;
     }
     .svg-access-denied{
