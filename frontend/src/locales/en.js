@@ -187,6 +187,9 @@ export default {
     OPTIONAL: "Optional",
     WARNING: "Warning",
     CHOOSE: 'Choose',
+    WELCOME: 'Welcome to',
+    Enjoy: 'Enjoy',
+    DESCRIPTION_VIP: 'Services that save you time and make your travel more comfortable.',
   },
   REQUIRED: {
     ROLE: 'Role is required',
